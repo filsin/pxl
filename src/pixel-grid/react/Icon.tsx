@@ -1,4 +1,5 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface IconProps extends React.SVGProps<SVGSVGElement> {
   size?: number
@@ -9,22 +10,21 @@ export interface IconProps extends React.SVGProps<SVGSVGElement> {
 export function Icon({
   size = 8,
   children,
-  className = '',
+  className,
   style,
   ...props
 }: IconProps) {
-  const pixelDimension = `calc(${size} * var(--pixel))`
+  const normalizedSize = Number.isFinite(size) ? Math.max(0, Math.trunc(size)) : 8
 
   return (
     <svg
       viewBox="0 0 16 16"
       fill="currentColor"
-      className={`inline-block shrink-0 ${className}`}
+      className={cn('pixel-icon inline-block shrink-0', className)}
       style={{
-        width: pixelDimension,
-        height: pixelDimension,
+        '--pixel-icon-size': normalizedSize,
         ...style,
-      }}
+      } as React.CSSProperties}
       {...props}
     >
       {children}

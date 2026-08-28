@@ -49,11 +49,11 @@ function Home() {
       />
 
       {/* Full Width Sticky Header Navbar */}
-      <header className="sticky top-0 z-50 w-full border-b-1 border-dashed border-[#3a3a3a] bg-[#1a1a1a]/95 backdrop-blur-md px-6 lg:px-10 py-4.5">
+      <header className="sticky top-0 z-50 w-full border-b-1 border-dashed border-[#3a3a3a] bg-[#1a1a1a]/95 backdrop-blur-md px-6 lg:px-10 py-5">
         <Row justify="between" align="center">
           <a
             href="#"
-            className="font-block text-[1.35rem] font-bold text-white tracking-[0.02em] [font-smooth:never] [-webkit-font-smoothing:none]"
+            className="font-block text-[calc(14*var(--pixel))] font-bold text-white tracking-[0.02em] [font-smooth:never] [-webkit-font-smoothing:none]"
           >
             SteelMC
           </a>
@@ -88,16 +88,16 @@ function Home() {
       </header>
 
       {/* 3-Column Layout with 3D BlockCard Sidebars and Generous Breathing Space */}
-      <div className="flex flex-col md:flex-row gap-8 lg:gap-12 xl:gap-16 p-4 lg:p-8 pb-16 flex-1 w-full max-w-[1550px] mx-auto relative z-10 items-start">
+      <div className="pixel-page-layout gap-8 lg:gap-12 xl:gap-16 p-4 lg:p-8 pb-16 flex-1 w-full max-w-[calc(1033*var(--pixel))] mx-auto relative z-10 items-start">
         {/* Left Navigation Sidebar in BlockCard */}
-        <aside className="w-full md:w-[240px] lg:w-[260px] shrink-0 sticky top-[76px] self-start">
+        <aside className="w-full sticky top-[calc(51*var(--pixel))] self-start">
           <BlockCard side="left" variant="dark" padding="p-5 lg:p-6" className="w-full">
             <div className="flex flex-col gap-8">
               <div>
-                <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-3.5 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
+                <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-4 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
                   Getting Started
                 </div>
-                <ul className="flex flex-col gap-1.5 list-none p-0 m-0">
+                <ul className="flex flex-col gap-2 list-none p-0 m-0">
                   <li>
                     <a
                       href="#"
@@ -126,10 +126,10 @@ function Home() {
               </div>
 
               <div>
-                <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-3.5 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
+                <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-4 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
                   Engine & World
                 </div>
-                <ul className="flex flex-col gap-1.5 list-none p-0 m-0">
+                <ul className="flex flex-col gap-2 list-none p-0 m-0">
                   <li>
                     <a
                       href="#architecture"
@@ -158,10 +158,10 @@ function Home() {
               </div>
 
               <div>
-                <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-3.5 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
+                <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-4 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
                   Server API & Ext
                 </div>
-                <ul className="flex flex-col gap-1.5 list-none p-0 m-0">
+                <ul className="flex flex-col gap-2 list-none p-0 m-0">
                   <li>
                     <a
                       href="#"
@@ -193,7 +193,7 @@ function Home() {
         </aside>
 
         {/* Center Main Content - Lowered with pt-5 lg:pt-6 to perfectly align with sidebar/ToC content */}
-        <main className="flex-1 min-w-0 max-w-[760px] mx-auto flex flex-col gap-2 relative z-10 w-full px-1 lg:px-4 pt-5 lg:pt-6">
+        <main className="min-w-0 max-w-[calc(507*var(--pixel))] mx-auto flex flex-col gap-2 relative z-10 w-full px-1 lg:px-4 pt-5 lg:pt-6">
           {/* Breadcrumbs */}
           <Cluster gap={2} className="text-xs text-[#888888] mb-5">
             <a href="#" className="hover:text-white transition-colors">
@@ -210,7 +210,7 @@ function Home() {
           {/* Doc Header */}
           <div className="pb-6 mb-2">
             <Cluster gap={3} className="mb-4">
-              <span className="inline-block text-xs font-semibold bg-[#242424] text-[#a3a3a3] border-1 border-dashed border-[#3a3a3a] px-2.5 py-1 rounded">
+              <span className="inline-block text-xs font-semibold bg-[#242424] text-[#a3a3a3] border-1 border-dashed border-[#3a3a3a] px-3 py-1 rounded">
                 v0.4.2
               </span>
               <Badge variant="emerald">RUST MINECRAFT ENGINE</Badge>
@@ -218,7 +218,7 @@ function Home() {
             <h1 className="font-block text-3xl lg:text-4xl font-bold text-white leading-tight mt-2 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               SteelMC Server Engine
             </h1>
-            <Paragraph className="text-[1.05rem] text-[#a3a3a3] leading-relaxed mb-0">
+            <Paragraph className="text-[calc(11*var(--pixel))] text-[#a3a3a3] leading-relaxed mb-0">
               High-performance Minecraft Java Edition server written in Rust with parallel chunk pipelines, lock-free entity scheduling, and negligible memory footprint.
             </Paragraph>
           </div>
@@ -231,7 +231,7 @@ function Home() {
               1. Quickstart & Installation
             </h2>
 
-            <Paragraph className="text-[0.975rem] text-[#e5e5e5] leading-relaxed mb-6">
+            <Paragraph className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed mb-6">
               Install <Code>steel-server</Code> directly using Cargo or pull the official lightweight container image:
             </Paragraph>
 
@@ -242,7 +242,7 @@ function Home() {
                 </p>
                 <BlockButton
                   variant="white"
-                  padding="py-0.5 px-3"
+                  padding="py-1 px-3"
                   onClick={() => {
                     navigator.clipboard.writeText('cargo install steel-server')
                     setIsCopied(true)
@@ -252,7 +252,7 @@ function Home() {
                   {isCopied ? 'Copied!' : 'Copy'}
                 </BlockButton>
               </div>
-              <div className="px-4 py-3.5 text-xs font-mono">
+              <div className="px-4 py-4 text-xs font-mono">
                 <p>cargo install steel-server</p>
                 <p className="text-[#888888]"># or run with docker</p>
                 <p>docker run -p 25565:25565 ghcr.io/steelmc/steel:latest</p>
@@ -266,7 +266,7 @@ function Home() {
             <h2 className="font-block text-xl lg:text-2xl font-bold text-white mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               2. Configuration
             </h2>
-            <Paragraph className="text-[0.975rem] text-[#e5e5e5] leading-relaxed mb-6">
+            <Paragraph className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed mb-6">
               Create a <Code>steel.toml</Code> file at the root of your server directory to configure multithreaded workers and networking:
             </Paragraph>
 
@@ -277,7 +277,7 @@ function Home() {
                 </p>
                 <BlockButton
                   variant="white"
-                  padding="py-0.5 px-3"
+                  padding="py-1 px-3"
                   onClick={() => {
                     navigator.clipboard.writeText(`[server]\nmotd = "SteelMC - Ultra Fast Rust Minecraft Server"\nport = 25565\nmax_players = 500\nview_distance = 16\ntick_rate = 20\n\n[threading]\nworker_threads = 16\nchunk_gen_threads = 8\nio_threads = 4`)
                     setIsConfigCopied(true)
@@ -287,7 +287,7 @@ function Home() {
                   {isConfigCopied ? 'Copied!' : 'Copy'}
                 </BlockButton>
               </div>
-              <div className="px-4 py-3.5 text-xs font-mono whitespace-pre leading-relaxed text-[#e5e5e5]">
+              <div className="px-4 py-4 text-xs font-mono whitespace-pre leading-relaxed text-[#e5e5e5]">
                 <span className="text-[#888888]">[server]</span>{'\n'}
                 <span className="text-cyan-400">motd</span> = <span className="text-emerald-300">&quot;SteelMC - Ultra Fast Rust Minecraft Server&quot;</span>{'\n'}
                 <span className="text-cyan-400">port</span> = <span className="text-amber-300">25565</span>{'\n'}
@@ -313,23 +313,23 @@ function Home() {
             </Paragraph>
 
             <div className="flex flex-col gap-6 mt-5 mb-7">
-              <Card variant="flat" padding={5} className="border-1 border-dashed border-[#3a3a3a] border-l-1 border-l-solid border-l-[#60a5fa] bg-[rgba(96,165,250,0.06)]">
-                <div className="flex flex-col gap-2.5">
+              <Card variant="flat" padding={5} className="border-1 border-dashed border-[#3a3a3a] border-l-1 pixel-border-l-solid border-l-[#60a5fa] bg-[rgba(96,165,250,0.06)]">
+                <div className="flex flex-col gap-3">
                   <div className="font-block font-bold text-white flex items-center gap-2 mb-1 [font-smooth:never] [-webkit-font-smoothing:none]">
                     💡 Tokio Concurrency Model
                   </div>
-                  <p className="text-[0.95rem] text-[#e5e5e5] leading-relaxed m-0">
+                  <p className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed m-0">
                     Unlike single-threaded vanilla Java servers, SteelMC offloads chunk generation, packet encryption, and block physics across work-stealing async worker threads without GC pauses.
                   </p>
                 </div>
               </Card>
 
-              <Card variant="flat" padding={5} className="border-1 border-dashed border-[#3a3a3a] border-l-1 border-l-solid border-l-[#fbbf24] bg-[rgba(251,191,36,0.06)]">
-                <div className="flex flex-col gap-2.5">
+              <Card variant="flat" padding={5} className="border-1 border-dashed border-[#3a3a3a] border-l-1 pixel-border-l-solid border-l-[#fbbf24] bg-[rgba(251,191,36,0.06)]">
+                <div className="flex flex-col gap-3">
                   <div className="font-block font-bold text-white flex items-center gap-2 mb-1 [font-smooth:never] [-webkit-font-smoothing:none]">
                     ⚠️ Plugin Compatibility
                   </div>
-                  <p className="text-[0.95rem] text-[#e5e5e5] leading-relaxed m-0">
+                  <p className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed m-0">
                     Traditional Java bytecode plugins (.jar) require the WebAssembly runtime bridge. Native Rust plugins compiled to WASM provide near-native performance.
                   </p>
                 </div>
@@ -344,7 +344,7 @@ function Home() {
             <h2 className="font-block text-xl lg:text-2xl font-bold text-white mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               4. Server Benchmark Simulator
             </h2>
-            <Paragraph className="text-[0.975rem] text-[#e5e5e5] leading-relaxed mb-6">
+            <Paragraph className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed mb-6">
               Adjust player loads and view distances below to simulate SteelMC runtime resource consumption:
             </Paragraph>
 
@@ -354,10 +354,10 @@ function Home() {
                   SteelServerMetrics
                 </p>
                 <Cluster gap={3} align="center">
-                  <div className="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 border-1 border-emerald-700/50">
+                  <div className="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-2 py-1 border-1 border-emerald-700/50">
                     TPS: {tps.toFixed(1)}
                   </div>
-                  <div className="text-xs font-mono text-cyan-400 bg-cyan-950/60 px-2 py-0.5 border-1 border-cyan-700/50">
+                  <div className="text-xs font-mono text-cyan-400 bg-cyan-950/60 px-2 py-1 border-1 border-cyan-700/50">
                     RAM: {estimatedMemoryMB} MB
                   </div>
                 </Cluster>
@@ -433,7 +433,7 @@ function Home() {
             <h2 className="font-block text-xl lg:text-2xl font-bold text-[#ffffff] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               5. Configuration Reference
             </h2>
-            <Paragraph className="text-[0.975rem] text-[#e5e5e5] leading-relaxed mb-6">
+            <Paragraph className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed mb-6">
               Summary table of server parameters accepted in <Code>steel.toml</Code>:
             </Paragraph>
 
@@ -461,7 +461,7 @@ function Home() {
                       <Code>worker_threads</Code>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
-                      <span className="font-mono text-xs text-[#a3a3a3] bg-[#282828] px-2 py-0.5 rounded border-1 border-solid border-[#3a3a3a]">integer</span>
+                      <span className="font-mono text-xs text-[#a3a3a3] bg-[#282828] px-2 py-1 rounded border-1 border-solid border-[#3a3a3a]">integer</span>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
                       <Code>auto</Code>
@@ -475,7 +475,7 @@ function Home() {
                       <Code>chunk_gen_threads</Code>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
-                      <span className="font-mono text-xs text-[#a3a3a3] bg-[#282828] px-2 py-0.5 rounded border-1 border-solid border-[#3a3a3a]">integer</span>
+                      <span className="font-mono text-xs text-[#a3a3a3] bg-[#282828] px-2 py-1 rounded border-1 border-solid border-[#3a3a3a]">integer</span>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
                       <Code>8</Code>
@@ -489,7 +489,7 @@ function Home() {
                       <Code>view_distance</Code>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
-                      <span className="font-mono text-xs text-[#a3a3a3] bg-[#282828] px-2 py-0.5 rounded border-1 border-solid border-[#3a3a3a]">integer</span>
+                      <span className="font-mono text-xs text-[#a3a3a3] bg-[#282828] px-2 py-1 rounded border-1 border-solid border-[#3a3a3a]">integer</span>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
                       <Code>16</Code>
@@ -520,10 +520,10 @@ function Home() {
           <Divider dashed />
 
           {/* Pagination Links */}
-          <Row gap={5} className="mt-8 pt-4">
+          <Row gap={5} distribute className="mt-8 pt-4">
             <a
               href="#"
-              className="flex-1 flex flex-col p-5 bg-[#1e1e1e] border-1 border-dashed border-[#3a3a3a] rounded hover:border-[#666666] hover:bg-[#242424] transition-all text-left no-underline gap-1.5"
+              className="flex-1 flex flex-col p-5 bg-[#1e1e1e] border-1 border-dashed border-[#3a3a3a] rounded hover:border-[#666666] hover:bg-[#242424] transition-all text-left no-underline gap-2"
             >
               <span className="text-xs text-[#888888]">Previous</span>
               <PixelText size="base" bold className="text-white">
@@ -532,7 +532,7 @@ function Home() {
             </a>
             <a
               href="#"
-              className="flex-1 flex flex-col p-5 bg-[#1e1e1e] border-1 border-dashed border-[#3a3a3a] rounded hover:border-[#666666] hover:bg-[#242424] transition-all text-right no-underline gap-1.5"
+              className="flex-1 flex flex-col p-5 bg-[#1e1e1e] border-1 border-dashed border-[#3a3a3a] rounded hover:border-[#666666] hover:bg-[#242424] transition-all text-right no-underline gap-2"
             >
               <span className="text-xs text-[#888888]">Next</span>
               <PixelText size="base" bold className="text-white">
@@ -543,13 +543,13 @@ function Home() {
         </main>
 
         {/* Right Sidebar: Table of Contents (ToC) in BlockCard */}
-        <aside className="w-full md:w-[220px] lg:w-[240px] shrink-0 sticky top-[76px] self-start">
+        <aside className="w-full sticky top-[calc(51*var(--pixel))] self-start">
           <BlockCard side="right" variant="dark" padding="p-5 lg:p-6" className="w-full">
             <div className="flex flex-col gap-4">
-              <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-3.5 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
+              <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-4 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
                 On this page
               </div>
-              <ul className="flex flex-col gap-2.5 list-none p-0 m-0">
+              <ul className="flex flex-col gap-3 list-none p-0 m-0">
                 <li>
                   <a href="#quickstart" className="block text-xs text-[#888888] hover:text-white transition-colors py-1 leading-snug">
                     1. Quickstart

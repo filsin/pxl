@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { EffectComposer, EffectPass, RenderPass, Effect } from 'postprocessing';
+import { cn } from '../utils/cn';
 
 export type PixelBlastVariant = 'square' | 'circle' | 'triangle' | 'diamond';
 
@@ -181,10 +182,11 @@ void main(){
 }
 `;
 
-function getVirtualPixel(): number {
+function getVirtualPixel(element?: HTMLElement | null): number {
   if (typeof window === 'undefined') return 1.5;
-  const val = window.getComputedStyle(document.documentElement).getPropertyValue('--pixel').trim();
-  const parsed = parseFloat(val);
+  const source = element?.closest<HTMLElement>('[data-pixel-canvas="true"]') ?? document.documentElement;
+  const val = window.getComputedStyle(source).getPropertyValue('--pixel').trim();
+  const parsed = Number.parseFloat(val);
   return isNaN(parsed) || parsed <= 0 ? 1.5 : parsed;
 }
 
@@ -207,13 +209,14 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const visibilityRef = useRef({ visible: true });
   const speedRef = useRef(speed);
+  const autoPauseOffscreenRef = useRef(autoPauseOffscreen);
 
   const threeRef = useRef<{
     renderer: THREE.WebGLRenderer;
     scene: THREE.Scene;
     camera: THREE.OrthographicCamera;
     material: THREE.ShaderMaterial;
-    clock: THREE.Clock;
+    timer: THREE.Timer;
     uniforms: {
       uResolution: { value: THREE.Vector2 };
       uTime: { value: number };
@@ -237,8 +240,14 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
   }, [speed]);
 
   useEffect(() => {
+    autoPauseOffscreenRef.current = autoPauseOffscreen;
+  }, [autoPauseOffscreen]);
+
+  useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+
+    visibilityRef.current.visible = true;
 
     if (threeRef.current) {
       const t = threeRef.current;
@@ -247,6 +256,7 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
       t.quad?.geometry.dispose();
       t.material.dispose();
       t.composer?.dispose();
+      t.timer.dispose();
       t.renderer.dispose();
       if (t.renderer.domElement.parentElement === container) container.removeChild(t.renderer.domElement);
       threeRef.current = null;
@@ -269,7 +279,7 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
     if (transparent) renderer.setClearAlpha(0);
     else renderer.setClearColor(0x000000, 1);
 
-    const computedPixel = getVirtualPixel();
+    const computedPixel = getVirtualPixel(container);
     const effectivePixelSize = pixelSize * computedPixel;
 
     const uniforms = {
@@ -297,7 +307,8 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
     const quadGeom = new THREE.PlaneGeometry(2, 2);
     const quad = new THREE.Mesh(quadGeom, material);
     scene.add(quad);
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
+    timer.connect(document);
 
     const setSize = () => {
       const w = container.clientWidth || window.innerWidth;
@@ -307,12 +318,20 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
       if (threeRef.current?.composer)
         threeRef.current.composer.setSize(renderer.domElement.width, renderer.domElement.height);
       
-      const vPixel = getVirtualPixel();
+      const vPixel = getVirtualPixel(container);
       uniforms.uPixelSize.value = pixelSize * vPixel * renderer.getPixelRatio();
     };
     setSize();
     const ro = new ResizeObserver(setSize);
     ro.observe(container);
+
+    let visibilityObserver: IntersectionObserver | undefined;
+    if (autoPauseOffscreenRef.current && typeof IntersectionObserver !== 'undefined') {
+      visibilityObserver = new IntersectionObserver(([entry]) => {
+        visibilityRef.current.visible = entry?.isIntersecting ?? true;
+      });
+      visibilityObserver.observe(container);
+    }
 
     const randomFloat = (): number => {
       if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
@@ -353,12 +372,14 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
     if (composer) composer.setSize(renderer.domElement.width, renderer.domElement.height);
 
     let raf = 0;
-    const animate = () => {
-      if (autoPauseOffscreen && !visibilityRef.current.visible) {
+    const animate = (timestamp?: number) => {
+      if (autoPauseOffscreenRef.current && !visibilityRef.current.visible) {
         raf = requestAnimationFrame(animate);
+        if (threeRef.current) threeRef.current.raf = raf;
         return;
       }
-      uniforms.uTime.value = timeOffset + clock.getElapsedTime() * speedRef.current;
+      timer.update(timestamp);
+      uniforms.uTime.value = timeOffset + timer.getElapsed() * speedRef.current;
       if (composer) {
         composer.passes.forEach(p => {
           const pass = p as { effects?: Array<Effect & { uniforms: Map<string, THREE.Uniform> }> };
@@ -372,6 +393,7 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
         composer.render();
       } else renderer.render(scene, camera);
       raf = requestAnimationFrame(animate);
+      if (threeRef.current) threeRef.current.raf = raf;
     };
     raf = requestAnimationFrame(animate);
     threeRef.current = {
@@ -379,7 +401,7 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
       scene,
       camera,
       material,
-      clock,
+      timer,
       uniforms,
       resizeObserver: ro,
       raf,
@@ -392,10 +414,12 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
       if (!threeRef.current) return;
       const t = threeRef.current;
       t.resizeObserver?.disconnect();
-      cancelAnimationFrame(t.raf!);
+      visibilityObserver?.disconnect();
+      cancelAnimationFrame(t.raf ?? raf);
       t.quad?.geometry.dispose();
       t.material.dispose();
       t.composer?.dispose();
+      t.timer.dispose();
       t.renderer.dispose();
       if (t.renderer.domElement.parentElement === container) container.removeChild(t.renderer.domElement);
       threeRef.current = null;
@@ -406,7 +430,7 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
   useEffect(() => {
     if (!threeRef.current) return;
     const t = threeRef.current;
-    const vPixel = getVirtualPixel();
+    const vPixel = getVirtualPixel(containerRef.current);
     t.uniforms.uShapeType.value = SHAPE_MAP[variant] ?? 0;
     t.uniforms.uPixelSize.value = pixelSize * vPixel * t.renderer.getPixelRatio();
     t.uniforms.uColor.value.set(color);
@@ -421,9 +445,10 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`w-full h-full overflow-hidden ${className ?? ''}`}
+      className={cn('w-full h-full overflow-hidden', className)}
       style={style}
-      aria-label="PixelBlast background"
+      aria-hidden="true"
+      data-pixel-ignore="true"
     />
   );
 };

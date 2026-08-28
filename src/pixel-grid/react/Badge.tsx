@@ -1,4 +1,5 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode
@@ -9,7 +10,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 export function Badge({
   children,
   variant = 'emerald',
-  className = '',
+  className,
   style,
   ...props
 }: BadgeProps) {
@@ -22,13 +23,13 @@ export function Badge({
 
   return (
     <span
-      className={`font-block font-bold tracking-wider inline-flex items-center pixel-border select-none [font-smooth:never] [-webkit-font-smoothing:none] ${variantClasses[variant]} ${className}`}
-      style={{
-        fontSize: 'calc(8 * var(--pixel))',
-        lineHeight: 'calc(10 * var(--pixel))',
-        padding: 'calc(1 * var(--pixel)) calc(3 * var(--pixel))',
-        ...style,
-      }}
+      className={cn(
+        'pixel-badge font-block font-bold tracking-wider inline-flex items-center pixel-border select-none [font-smooth:never] [-webkit-font-smoothing:none]',
+        variantClasses[variant],
+        className,
+      )}
+      data-pixel-badge="true"
+      style={style}
       {...props}
     >
       {children}

@@ -1,21 +1,25 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface CodeBlockProps extends React.HTMLAttributes<HTMLDivElement> {
   children: string
   title?: string
+  contentStyle?: React.CSSProperties
   className?: string
 }
 
 export function CodeBlock({
   children,
   title,
+  contentStyle,
   className = '',
   style,
   ...props
 }: CodeBlockProps) {
   return (
     <div
-      className={`border-1 border-[#3a3a3a] bg-[#1e1e1e] overflow-hidden my-5 ${className}`}
+      className={cn('border-1 border-[#3a3a3a] bg-[#1e1e1e] overflow-hidden my-5', className)}
+      style={style}
       {...props}
     >
       {title && (
@@ -35,7 +39,7 @@ export function CodeBlock({
           fontSize: 'var(--font-pixel-base)',
           lineHeight: 'calc(15 * var(--pixel))',
           padding: 'calc(6 * var(--pixel)) calc(7 * var(--pixel))',
-          ...style,
+          ...contentStyle,
         }}
       >
         <code>{children}</code>

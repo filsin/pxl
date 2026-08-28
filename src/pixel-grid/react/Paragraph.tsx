@@ -1,4 +1,5 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface ParagraphProps extends React.HTMLAttributes<HTMLParagraphElement> {
   children: React.ReactNode
@@ -7,18 +8,14 @@ export interface ParagraphProps extends React.HTMLAttributes<HTMLParagraphElemen
 
 export function Paragraph({
   children,
-  className = '',
+  className,
   style,
   ...props
 }: ParagraphProps) {
   return (
     <p
-      className={`font-inter text-base text-zinc-300 ${className}`}
-      style={{
-        lineHeight: 'calc(13 * var(--pixel))',
-        marginBottom: 'calc(8 * var(--pixel))',
-        ...style,
-      }}
+      className={cn('pixel-paragraph font-inter text-base text-zinc-300', className)}
+      style={style}
       {...props}
     >
       {children}

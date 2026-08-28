@@ -13,6 +13,7 @@ export function Button({
   variant = 'primary',
   size = 'base',
   className,
+  type = 'button',
   style,
   ...props
 }: ButtonProps) {
@@ -24,32 +25,16 @@ export function Button({
     danger: 'bg-rose-500 text-white border-rose-400 pixel-shadow',
   }
 
-  const sizeStyles = {
-    sm: {
-      fontSize: 'calc(8 * var(--pixel))',
-      lineHeight: 'calc(10 * var(--pixel))',
-      padding: 'calc(2 * var(--pixel)) calc(3 * var(--pixel))',
-    },
-    base: {
-      fontSize: 'var(--font-pixel-base)',
-      lineHeight: 'var(--leading-pixel-base)',
-      padding: 'calc(3 * var(--pixel)) calc(5 * var(--pixel))',
-    },
-    lg: {
-      fontSize: 'calc(14 * var(--pixel))',
-      lineHeight: 'calc(18 * var(--pixel))',
-      padding: 'calc(4 * var(--pixel)) calc(7 * var(--pixel))',
-    },
-  }
-
   return (
     <button
+      type={type}
       className={cn(
-        'font-block font-bold tracking-wider inline-flex items-center justify-center pixel-border pixel-pressable cursor-pointer [font-smooth:never] [-webkit-font-smoothing:none]',
+        'pixel-button font-block font-bold tracking-wider inline-flex items-center justify-center pixel-border pixel-pressable cursor-pointer [font-smooth:never] [-webkit-font-smoothing:none]',
         variantClasses[variant],
         className
       )}
-      style={{ ...sizeStyles[size], ...style }}
+      data-pixel-size={size}
+      style={style}
       {...props}
     >
       {children}

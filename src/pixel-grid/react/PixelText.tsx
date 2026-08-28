@@ -1,4 +1,5 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface PixelTextProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode
@@ -13,20 +14,20 @@ export function PixelText({
   size = 'base',
   bold = false,
   italic = false,
-  className = '',
+  className,
   style,
   ...props
 }: PixelTextProps) {
-  const sizeStyles = {
-    base: { fontSize: 'var(--font-pixel-base)', lineHeight: 'var(--leading-pixel-base)' },
-    lg: { fontSize: 'var(--font-pixel-lg)', lineHeight: 'var(--leading-pixel-lg)' },
-    xl: { fontSize: 'var(--font-pixel-xl)', lineHeight: 'var(--leading-pixel-xl)' },
-  }
-
   return (
     <span
-      className={`font-block [font-smooth:never] [-webkit-font-smoothing:none] ${bold ? 'font-bold' : ''} ${italic ? 'italic' : ''} ${className}`}
-      style={{ ...sizeStyles[size], ...style }}
+      className={cn(
+        'pixel-text font-block [font-smooth:never] [-webkit-font-smoothing:none]',
+        bold && 'font-bold',
+        italic && 'italic',
+        className,
+      )}
+      data-pixel-size={size}
+      style={style}
       {...props}
     >
       {children}

@@ -18,17 +18,17 @@ Rendering pixel art accurately on the modern web faces several critical hurdles:
 - **Typographic Desynchronization:** Vector and bitmap fonts often have unaligned metrics (`font-size`, `line-height`, `baseline`) that float out of sync with the global virtual pixel grid.
 
 **This laboratory explores a zero-compromise approach:**
-Every interface element (containers, borders, spacings, fonts, bevels, and shaders) is **strictly quantized** and **snapped to a unified virtual pixel grid (`--pixel`)**.
+Strict layout surfaces (containers, borders, spacings, fonts, and bevels) are **snapped to a unified virtual pixel grid (`--pixel`)**. Intrinsic text widths and decorative shader pixels stay outside that contract unless a component explicitly opts into strict validation.
 
 ---
 
 ## 🔬 Core Pillars & Architecture
 
 ### 1. 📐 Pixel Grid Engine & Quantization
-- **Root Token `--pixel`:** Defines the virtual pixel scale (e.g., `1.5px` or `2px`), modifiable globally.
+- **Root Token `--pixel`:** Defines the virtual pixel scale. The package defaults to `1.5px`; `PixelCanvas pixelSize={...}` can override it for an isolated canvas.
 - **Container Quantization (`PixelCanvas`):** Width computed with `round(down, 100%, var(--pixel))` to eliminate viewport subpixel bleeding.
-- **Interactive Debug Grid Overlay:** Toggleable SVG/CSS grid overlay (via hotkey `P` or UI button) for inspecting physical vs. virtual pixel alignment.
-- **Alignment Validator (`validateLayoutAlignment`):** DOM inspection utility calculating modulus on `BoundingClientRect` coordinates across all nodes to detect subpixel leaks.
+- **Interactive Debug Grid Overlay:** Toggleable CSS grid overlay (via hotkey `P` or UI button) for inspecting physical vs. virtual pixel alignment.
+- **Alignment Validator (`validateLayoutAlignment`):** DOM inspection utility that reads the canvas token, uses the canvas as its origin, and validates only strict layout nodes instead of unrelated devtools or decorative effects.
 
 ### 2. 🔤 Typographic Synchronization (BlockFont)
 - **Custom Bitmap Typography (`BlockFont`):** Regular, Bold, Italic, and BoldItalic variants with `font-smooth: never` and `-webkit-font-smoothing: none`.
@@ -36,7 +36,8 @@ Every interface element (containers, borders, spacings, fonts, bevels, and shade
 - **Baseline & Grid Alignment:** Snapped line heights ensuring text containers match button and card dimensions perfectly.
 
 ### 3. 🎨 Pixel Art UI Primitives & 3D Block Effects
-- **Dynamic Tailwind v4 Utilities:** Custom `@utility border-*` engine scaling border widths strictly in pixel units (`calc(N * var(--pixel))`).
+- **Dynamic Tailwind v4 Utilities:** Custom `@utility` rules quantize numeric borders and spacing to the virtual pixel (`calc(N * var(--pixel))`, rounded at the utility boundary).
+- **Reusable CSS entry point:** Import `src/pixel-grid/css/index.css` after `tailwindcss` in a consumer stylesheet; it includes the grid, flex, component metrics, debug overlay, and Tailwind source registration.
 - **Dedicated UI Primitives:**
   - Layout: `Row`, `Column`, `Stack`, `Cluster`, `Grid`.
   - Primitives: `BlockCard` (isometric/extruded 3D pixel art cards), `BlockButton`, `Button`, `Badge`, `Tag`, `CodeBlock`, `Divider`.
@@ -51,7 +52,7 @@ Every interface element (containers, borders, spacings, fonts, bevels, and shade
 - **UI Runtime:** [React 19](https://react.dev/)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) & CSS Custom Properties with custom grid math
 - **Graphics & Shaders:** [Three.js](https://threejs.org/) & [postprocessing](https://github.com/pmndrs/postprocessing)
-- **Server & Bundler:** [Vite 8](https://vite.dev/) & [Nitro](https://nitro.build/)
+- **Server & Bundler:** [Vite 8](https://vite.dev/) with the TanStack Start Cloudflare adapter
 
 ---
 
@@ -72,6 +73,17 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Importing the pixel-grid CSS
+
+The current application wires the design-system CSS into Tailwind like this:
+
+```css
+@import "tailwindcss";
+@import "./pixel-grid/css/index.css";
+```
+
+When the primitives are extracted to a package, the second line becomes the package CSS subpath (for example `@steelmc/pixel-grid/css`).
 
 ### Shortcuts
 - Press **`P`** or click **`GRID DEBUG`** in the header navigation to toggle the subpixel alignment grid overlay.

@@ -1,36 +1,44 @@
-# Walkthrough: Pixel Grid Engine & Root Route Border Adaptation
+# Pixel Grid Engine: current contract
 
-We updated all border declarations in the root route (`src/routes/index.tsx`) and components to utilize the new custom Tailwind v4 utility `@utility border-*`:
+The design system uses a virtual pixel token, currently `1.5px`. The public
+CSS entry point is `src/pixel-grid/css/index.css`; the app imports it after
+Tailwind in `src/styles.css`:
 
 ```css
-@utility border-* {
-    border-width: calc(--value(integer) * var(--pixel));
-}
+@import "tailwindcss";
+@import "./pixel-grid/css/index.css";
 ```
 
----
+`PixelCanvas` owns the runtime value. It writes `--pixel` on the canvas and
+exposes the resolved number through `usePixelGrid()`. This keeps CSS layout,
+React helpers, and effects such as `PixelBlast` on the same scale.
 
-## Changes Applied
+## Quantization rules
 
-- Replaced all default border utilities (`border`, `border-b`, `border-t`, `border-l-2`, `border-r`, `border-l-4`, etc.) in `src/routes/index.tsx` with single-pixel-unit utilities:
-  - `border-1` (`calc(1 * var(--pixel))` = 2px)
-  - `border-b-1`
-  - `border-t-1`
-  - `border-l-1`
-  - `border-r-1`
-- Updated `CodeBlock.tsx` to use `border-1` and `border-b-1`.
+- `PixelCanvas` rounds its width down and its viewport minimum height up.
+- Plain and numeric border utilities resolve to `N * var(--pixel)`.
+- Numeric Tailwind padding, margin, and gap utilities are rounded down to the
+  nearest virtual pixel.
+- `Grid` uses explicit rounded tracks instead of `1fr`.
+- `Row`/`Column` with `distribute` use explicit rounded tracks and report their
+  item count to CSS.
+- Component defaults are in the component layer, so caller utilities and
+  direct style props can override them.
 
----
+## Debugging alignment
 
-## Verification Results
+`validateLayoutAlignment()` reads `--pixel` from the nearest canvas and measures
+coordinates relative to that canvas. It ignores nodes marked
+`data-pixel-ignore="true"` and only checks the canvas, layout primitives, and
+components explicitly marked strict. Intrinsic text widths and decorative
+effects are not false positives for the strict report.
 
-### Build Compilation
-```bash
-$ npm run build
-vite v8.2.2 building client environment for production...
-✓ 146 modules transformed.
-vite v8.2.2 building ssr environment for production...
-✓ 72 modules transformed.
-[nitro] ✔ Generated public .output/public
-```
-- **Exit Code**: `0` (Success)
+The `P` shortcut and the header button toggle the visual grid overlay.
+
+## Current page shell
+
+The documentation route keeps its original content and visual palette. Its
+desktop three-column shell is a pixel-grid layout with fixed sidebar rails and
+a quantized central track. Mobile stacking remains intentionally minimal for
+now; the next responsive pass can choose a mobile information hierarchy rather
+than pretending the desktop navigation is already designed for small screens.

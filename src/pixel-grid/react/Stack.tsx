@@ -1,4 +1,5 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface StackProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
@@ -17,8 +18,8 @@ export function Stack({
 
   return (
     <div
-      className={`pixel-stack ${className}`}
-      style={{ ...gapStyle, ...style }}
+      className={cn('pixel-stack', className)}
+      style={{ ...gapStyle, ...style } as React.CSSProperties}
       {...props}
     >
       {children}

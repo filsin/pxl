@@ -1,4 +1,5 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface ClusterProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
@@ -35,8 +36,8 @@ export function Cluster({
 
   return (
     <div
-      className={`pixel-cluster ${alignMap[align]} ${justifyMap[justify]} ${className}`}
-      style={{ ...gapStyle, ...style }}
+      className={cn('pixel-cluster', alignMap[align], justifyMap[justify], className)}
+      style={{ ...gapStyle, ...style } as React.CSSProperties}
       {...props}
     >
       {children}

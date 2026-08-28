@@ -1,4 +1,5 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface GridColumnsResponsive {
   base?: number
@@ -15,6 +16,13 @@ export interface GridProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string
 }
 
+const SUPPORTED_COLUMN_COUNT = 16
+
+function normalizeColumnCount(value: number | undefined) {
+  if (value === undefined || !Number.isFinite(value)) return 1
+  return Math.min(SUPPORTED_COLUMN_COUNT, Math.max(1, Math.trunc(value)))
+}
+
 export function Grid({
   children,
   columns = 1,
@@ -23,24 +31,25 @@ export function Grid({
   style,
   ...props
 }: GridProps) {
-  let colClasses = ''
+  const columnClasses: string[] = []
 
   if (typeof columns === 'number') {
-    colClasses = `pixel-grid-cols-${columns}`
+    columnClasses.push(`pixel-grid-cols-${normalizeColumnCount(columns)}`)
   } else if (typeof columns === 'object') {
-    if (columns.base) colClasses += `pixel-grid-cols-${columns.base} `
-    if (columns.sm) colClasses += `sm:pixel-grid-cols-${columns.sm} `
-    if (columns.md) colClasses += `md:pixel-grid-cols-${columns.md} `
-    if (columns.lg) colClasses += `lg:pixel-grid-cols-${columns.lg} `
-    if (columns.xl) colClasses += `xl:pixel-grid-cols-${columns.xl} `
+    if (columns.base !== undefined) columnClasses.push(`pixel-grid-cols-${normalizeColumnCount(columns.base)}`)
+    if (columns.sm !== undefined) columnClasses.push(`sm:pixel-grid-cols-${normalizeColumnCount(columns.sm)}`)
+    if (columns.md !== undefined) columnClasses.push(`md:pixel-grid-cols-${normalizeColumnCount(columns.md)}`)
+    if (columns.lg !== undefined) columnClasses.push(`lg:pixel-grid-cols-${normalizeColumnCount(columns.lg)}`)
+    if (columns.xl !== undefined) columnClasses.push(`xl:pixel-grid-cols-${normalizeColumnCount(columns.xl)}`)
   }
 
   const gapStyle = { '--pixel-gap': `calc(${gap} * var(--pixel))`, gap: `var(--pixel-gap)` }
 
   return (
     <div
-      className={`pixel-grid ${colClasses.trim()} ${className}`}
-      style={{ ...gapStyle, ...style }}
+      className={cn('pixel-grid', columnClasses, className)}
+      style={{ ...gapStyle, ...style } as React.CSSProperties}
+      data-pixel-axis="row"
       {...props}
     >
       {children}

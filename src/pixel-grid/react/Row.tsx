@@ -1,4 +1,5 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface RowProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
@@ -37,13 +38,23 @@ export function Row({
     around: 'justify-around',
   }
 
-  const gapStyle = gap !== undefined ? { '--pixel-gap': `calc(${gap} * var(--pixel))`, gap: `var(--pixel-gap)` } : {}
+  const itemCount = React.Children.count(children)
+  const gapStyle = gap !== undefined
+    ? { '--pixel-gap': `calc(${gap} * var(--pixel))`, gap: `var(--pixel-gap)` }
+    : {}
+  const layoutStyle = {
+    ...gapStyle,
+    ...(distribute && !wrap ? { '--pixel-item-count': itemCount } : {}),
+    ...style,
+  } as React.CSSProperties
 
   return (
     <div
-      className={`pixel-row ${alignMap[align]} ${justifyMap[justify]} ${wrap ? 'flex-wrap' : ''} ${className}`}
-      style={{ ...gapStyle, ...style }}
-      data-pixel-distribute={distribute ? 'true' : undefined}
+      className={cn('pixel-row', alignMap[align], justifyMap[justify], wrap && 'flex-wrap', className)}
+      style={layoutStyle}
+      data-pixel-distribute={distribute && !wrap ? 'true' : undefined}
+      data-pixel-axis="row"
+      data-pixel-item-count={itemCount}
       {...props}
     >
       {children}

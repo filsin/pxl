@@ -1,0 +1,318 @@
+@import "./grid.css";
+@import "./flex.css";
+@import "./components.css";
+
+/*
+ * Public entry point for the pixel-grid package.
+ *
+ * A consuming Tailwind stylesheet only needs:
+ *
+ *   @import "tailwindcss";
+ *   @import "@steelmc/pixel-grid/css";
+ *
+ * The application can still override --pixel on PixelCanvas when it needs a
+ * different scale, but 1.5px is the stable default used by the design system.
+ */
+@source "../react";
+
+:root {
+    --pixel: 1.5px;
+
+    --font-pixel-base: calc(10 * var(--pixel));
+    --font-pixel-lg: calc(20 * var(--pixel));
+    --font-pixel-xl: calc(30 * var(--pixel));
+
+    --leading-pixel-base: calc(12 * var(--pixel));
+    --leading-pixel-lg: calc(22 * var(--pixel));
+    --leading-pixel-xl: calc(32 * var(--pixel));
+}
+
+@theme inline {
+    --spacing: var(--pixel);
+
+    /* The defaults stay visually close to Tailwind while landing on P. */
+    --text-xs: calc(8 * var(--pixel));
+    --text-xs--line-height: calc(10 * var(--pixel));
+    --text-sm: calc(9 * var(--pixel));
+    --text-sm--line-height: calc(12 * var(--pixel));
+    --text-base: calc(11 * var(--pixel));
+    --text-base--line-height: calc(16 * var(--pixel));
+    --text-lg: calc(12 * var(--pixel));
+    --text-lg--line-height: calc(18 * var(--pixel));
+    --text-xl: calc(14 * var(--pixel));
+    --text-xl--line-height: calc(18 * var(--pixel));
+    --text-2xl: calc(16 * var(--pixel));
+    --text-2xl--line-height: calc(20 * var(--pixel));
+    --text-3xl: calc(20 * var(--pixel));
+    --text-3xl--line-height: calc(24 * var(--pixel));
+    --text-4xl: calc(24 * var(--pixel));
+    --text-4xl--line-height: calc(30 * var(--pixel));
+    --leading-snug: calc(11 * var(--pixel));
+    --leading-relaxed: calc(18 * var(--pixel));
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.pixel-canvas {
+    width: round(down, 100%, var(--pixel));
+    min-height: round(up, 100vh, var(--pixel));
+    margin-inline: auto;
+    position: relative;
+}
+
+/* Dev-only grid overlays. They remain opt-in through PixelCanvas.debug. */
+.pixel-grid-debug {
+    background-image:
+        linear-gradient(to right, rgba(0, 255, 170, 0.08) 0 var(--pixel), transparent var(--pixel)),
+        linear-gradient(to bottom, rgba(0, 255, 170, 0.08) 0 var(--pixel), transparent var(--pixel));
+    background-size: var(--pixel) var(--pixel);
+}
+
+.pixel-grid-debug-major {
+    background-image:
+        linear-gradient(to right, rgba(0, 255, 170, 0.15) 0 var(--pixel), transparent var(--pixel)),
+        linear-gradient(to bottom, rgba(0, 255, 170, 0.15) 0 var(--pixel), transparent var(--pixel));
+    background-size: calc(10 * var(--pixel)) calc(10 * var(--pixel));
+}
+
+/* Numeric border widths are virtual-pixel widths, including plain `border`. */
+@utility border {
+    border-width: var(--pixel);
+}
+
+@utility border-t {
+    border-top-width: var(--pixel);
+}
+
+@utility border-r {
+    border-right-width: var(--pixel);
+}
+
+@utility border-b {
+    border-bottom-width: var(--pixel);
+}
+
+@utility border-l {
+    border-left-width: var(--pixel);
+}
+
+@utility border-x {
+    border-inline-width: var(--pixel);
+}
+
+@utility border-y {
+    border-block-width: var(--pixel);
+}
+
+@utility border-* {
+    border-width: calc(--value(integer) * var(--pixel));
+}
+
+@utility border-t-* {
+    border-top-width: calc(--value(integer) * var(--pixel));
+}
+
+@utility border-b-* {
+    border-bottom-width: calc(--value(integer) * var(--pixel));
+}
+
+@utility border-l-* {
+    border-left-width: calc(--value(integer) * var(--pixel));
+}
+
+@utility border-r-* {
+    border-right-width: calc(--value(integer) * var(--pixel));
+}
+
+@utility border-x-* {
+    border-inline-width: calc(--value(integer) * var(--pixel));
+}
+
+@utility border-y-* {
+    border-block-width: calc(--value(integer) * var(--pixel));
+}
+
+/* Numeric spacing utilities are rounded at the utility boundary. This keeps
+ * ordinary Tailwind classes such as p-4.5 and gap-1.5 composable while making
+ * their resolved geometry land on the virtual grid. */
+@utility p-* {
+    padding: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility px-* {
+    padding-inline: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility py-* {
+    padding-block: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility ps-* {
+    padding-inline-start: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility pe-* {
+    padding-inline-end: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility pt-* {
+    padding-top: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility pr-* {
+    padding-right: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility pb-* {
+    padding-bottom: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility pl-* {
+    padding-left: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility m-* {
+    margin: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility mx-* {
+    margin-inline: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility my-* {
+    margin-block: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility mt-* {
+    margin-top: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility mr-* {
+    margin-right: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility mb-* {
+    margin-bottom: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility ml-* {
+    margin-left: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility gap-* {
+    gap: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+    --pixel-gap: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility gap-x-* {
+    column-gap: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+    --pixel-gap: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility gap-y-* {
+    row-gap: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility rounded {
+    border-radius: round(down, 0.25rem, var(--pixel));
+}
+
+@utility outline-1 {
+    outline-width: var(--pixel);
+}
+
+/* Tailwind emits the built-in rounded value after custom utilities. Keep the
+ * public `rounded` class on the same grid without affecting rounded-lg/etc. */
+.rounded {
+    border-radius: round(down, 0.25rem, var(--pixel));
+}
+
+/* Tailwind has no side-specific border-style utility in this form. */
+@utility border-t-solid { border-top-style: solid; }
+@utility border-r-solid { border-right-style: solid; }
+@utility border-b-solid { border-bottom-style: solid; }
+@utility border-l-solid { border-left-style: solid; }
+@utility border-t-dashed { border-top-style: dashed; }
+@utility border-r-dashed { border-right-style: dashed; }
+@utility border-b-dashed { border-bottom-style: dashed; }
+@utility border-l-dashed { border-left-style: dashed; }
+
+/* Stable names for side styles that survive tailwind-merge in cn(). */
+@utility pixel-border-t-solid { border-top-style: solid; }
+@utility pixel-border-r-solid { border-right-style: solid; }
+@utility pixel-border-b-solid { border-bottom-style: solid; }
+@utility pixel-border-l-solid { border-left-style: solid; }
+@utility pixel-border-t-dashed { border-top-style: dashed; }
+@utility pixel-border-r-dashed { border-right-style: dashed; }
+@utility pixel-border-b-dashed { border-bottom-style: dashed; }
+@utility pixel-border-l-dashed { border-left-style: dashed; }
+
+/* Custom virtual-pixel dashed borders (5P dash, 3P gap). */
+.pixel-dashed-b,
+.pixel-dashed-t,
+.pixel-dashed-r,
+.pixel-dashed-l {
+    background-repeat: no-repeat;
+}
+
+.pixel-dashed-b,
+.pixel-dashed-t {
+    background-image: repeating-linear-gradient(
+        to right,
+        #3a3a3a 0,
+        #3a3a3a calc(5 * var(--pixel)),
+        transparent calc(5 * var(--pixel)),
+        transparent calc(8 * var(--pixel))
+    );
+    background-size: 100% var(--pixel);
+}
+
+.pixel-dashed-b { background-position: bottom left; }
+.pixel-dashed-t { background-position: top left; }
+
+.pixel-dashed-r,
+.pixel-dashed-l {
+    background-image: repeating-linear-gradient(
+        to bottom,
+        #3a3a3a 0,
+        #3a3a3a calc(5 * var(--pixel)),
+        transparent calc(5 * var(--pixel)),
+        transparent calc(8 * var(--pixel))
+    );
+    background-size: var(--pixel) 100%;
+}
+
+.pixel-dashed-r { background-position: top right; }
+.pixel-dashed-l { background-position: top left; }
+
+@media (min-width: 768px) {
+    .md\:pixel-dashed-r {
+        background-image: repeating-linear-gradient(
+            to bottom,
+            #3a3a3a 0,
+            #3a3a3a calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel))
+        );
+        background-position: top right;
+        background-size: var(--pixel) 100%;
+        background-repeat: no-repeat;
+    }
+
+    .md\:pixel-dashed-l {
+        background-image: repeating-linear-gradient(
+            to bottom,
+            #3a3a3a 0,
+            #3a3a3a calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel))
+        );
+        background-position: top left;
+        background-size: var(--pixel) 100%;
+        background-repeat: no-repeat;
+    }
+}

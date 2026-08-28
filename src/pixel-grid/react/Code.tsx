@@ -1,4 +1,5 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface CodeProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode
@@ -7,20 +8,17 @@ export interface CodeProps extends React.HTMLAttributes<HTMLElement> {
 
 export function Code({
   children,
-  className = '',
+  className,
   style,
   ...props
 }: CodeProps) {
   return (
     <code
-      className={`font-block text-emerald-300 bg-zinc-950/80 border-1 border-solid border-zinc-700/70 inline-block [font-smooth:never] [-webkit-font-smoothing:none] ${className}`}
-      style={{
-        fontSize: 'var(--font-pixel-base)',
-        lineHeight: 'var(--leading-pixel-base)',
-        padding: 'calc(1 * var(--pixel)) calc(3 * var(--pixel))',
-        marginInline: 'calc(1 * var(--pixel))',
-        ...style,
-      }}
+      className={cn(
+        'pixel-code font-block text-emerald-300 bg-zinc-950/80 border-1 border-solid border-zinc-700/70 inline-block [font-smooth:never] [-webkit-font-smoothing:none]',
+        className,
+      )}
+      style={style}
       {...props}
     >
       {children}

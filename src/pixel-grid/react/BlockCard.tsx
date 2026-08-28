@@ -26,7 +26,7 @@ export function BlockCard({
   const contentFace = (
     <div
       className={cn(
-        'font-block border-1',
+        'pixel-block-card__face font-block border-1 min-w-0',
         side === 'right' || side === 'left' ? 'flex-1' : '',
         padding,
         isWhite
@@ -42,7 +42,8 @@ export function BlockCard({
   const extrusionStrip = (
     <div
       className={cn(
-        side === 'right' || side === 'left' ? 'w-2' : 'h-3',
+        'pixel-block-card__extrusion shrink-0',
+        side === 'right' || side === 'left' ? 'w-2' : 'h-2',
         isWhite ? 'bg-[#565859]' : 'bg-[#222222]',
         bottomClassName
       )}
@@ -53,9 +54,11 @@ export function BlockCard({
     <div
       className={cn(
         'border-1 border-black font-block [font-smooth:never] [-webkit-font-smoothing:none]',
+        'min-w-0',
         side === 'right' || side === 'left' ? 'flex flex-row' : 'flex flex-col',
         className
       )}
+      data-pixel-align="strict"
       {...props}
     >
       {side === 'left' || side === 'top' ? (

@@ -1,4 +1,5 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
@@ -22,13 +23,14 @@ export function Card({
   }
 
   const paddingStyle = {
-    padding: `calc(${padding} * var(--pixel))`,
-  }
+    '--pixel-card-padding': `calc(${padding} * var(--pixel))`,
+  } as React.CSSProperties
 
   return (
     <div
-      className={`border-1 ${variantClasses[variant]} ${className}`}
+      className={cn('pixel-card border-1', variantClasses[variant], className)}
       style={{ ...paddingStyle, ...style }}
+      data-pixel-align="strict"
       {...props}
     >
       {children}

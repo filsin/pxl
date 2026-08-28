@@ -1,4 +1,5 @@
 import React from 'react'
+import { cn } from '../utils/cn'
 
 export interface ColumnProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
@@ -34,13 +35,21 @@ export function Column({
     around: 'justify-around',
   }
 
+  const itemCount = React.Children.count(children)
   const gapStyle = gap !== undefined ? { '--pixel-gap': `calc(${gap} * var(--pixel))`, gap: `var(--pixel-gap)` } : {}
+  const layoutStyle = {
+    ...gapStyle,
+    ...(distribute ? { '--pixel-item-count': itemCount } : {}),
+    ...style,
+  } as React.CSSProperties
 
   return (
     <div
-      className={`pixel-column ${alignMap[align]} ${justifyMap[justify]} ${className}`}
-      style={{ ...gapStyle, ...style }}
+      className={cn('pixel-column', alignMap[align], justifyMap[justify], className)}
+      style={layoutStyle}
       data-pixel-distribute={distribute ? 'true' : undefined}
+      data-pixel-axis="column"
+      data-pixel-item-count={itemCount}
       {...props}
     >
       {children}
