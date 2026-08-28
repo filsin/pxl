@@ -49,29 +49,29 @@ function Home() {
       />
 
       {/* Full Width Sticky Header Navbar */}
-      <header className="sticky top-0 z-50 w-full border-b-1 border-dashed border-[#3a3a3a] bg-[#1a1a1a]/95 backdrop-blur-md px-6 lg:px-10 py-5">
-        <Row justify="between" align="center">
+      <header className="sticky top-0 z-50 w-full pixel-border-dashed-b bg-[#1a1a1a]/95 backdrop-blur-md px-6 lg:px-10 py-5">
+        <Row justify="between" align="start">
           <a
             href="#"
-            className="font-block text-[calc(14*var(--pixel))] font-bold text-white tracking-[0.02em] [font-smooth:never] [-webkit-font-smoothing:none]"
+            className="font-block text-[calc(15*var(--pixel))] leading-[calc(21*var(--pixel))] font-bold text-white tracking-normal [font-smooth:never] [-webkit-font-smoothing:none]"
           >
             SteelMC
           </a>
-          <nav className="flex items-center gap-6 lg:gap-7">
-            <a href="#" className="text-sm font-semibold text-white">
+          <nav className="flex items-center gap-6 lg:gap-7 mt-2 font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))]">
+            <a href="#" className="font-semibold text-white">
               Docs
             </a>
-            <a href="#" className="text-sm text-[#888888] hover:text-white transition-colors">
+            <a href="#" className="text-[#888888] hover:text-white transition-colors">
               Architecture
             </a>
-            <a href="#" className="text-sm text-[#888888] hover:text-white transition-colors">
+            <a href="#" className="text-[#888888] hover:text-white transition-colors">
               Benchmarks
             </a>
             <a
               href="https://github.com/steelmc/steel"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-[#888888] hover:text-white transition-colors"
+              className="text-[#888888] hover:text-white transition-colors"
             >
               GitHub ↗
             </a>
@@ -94,7 +94,7 @@ function Home() {
           <BlockCard side="left" variant="dark" padding="p-5 lg:p-6" className="w-full">
             <div className="flex flex-col gap-8">
               <div>
-                <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-4 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
+                <div className="font-block text-[calc(10*var(--pixel))] leading-[calc(16*var(--pixel))] font-bold text-white pixel-border-dashed-b [--pixel-dash-color:#444444] pb-2 mb-4 tracking-[var(--pixel)] [font-smooth:never] [-webkit-font-smoothing:none]">
                   Getting Started
                 </div>
                 <ul className="flex flex-col gap-2 list-none p-0 m-0">
@@ -126,7 +126,7 @@ function Home() {
               </div>
 
               <div>
-                <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-4 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
+                <div className="font-block text-[calc(10*var(--pixel))] leading-[calc(16*var(--pixel))] font-bold text-white pixel-border-dashed-b [--pixel-dash-color:#444444] pb-2 mb-4 tracking-[var(--pixel)] [font-smooth:never] [-webkit-font-smoothing:none]">
                   Engine & World
                 </div>
                 <ul className="flex flex-col gap-2 list-none p-0 m-0">
@@ -158,7 +158,7 @@ function Home() {
               </div>
 
               <div>
-                <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-4 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
+                <div className="font-block text-[calc(10*var(--pixel))] leading-[calc(16*var(--pixel))] font-bold text-white pixel-border-dashed-b [--pixel-dash-color:#444444] pb-2 mb-4 tracking-[var(--pixel)] [font-smooth:never] [-webkit-font-smoothing:none]">
                   Server API & Ext
                 </div>
                 <ul className="flex flex-col gap-2 list-none p-0 m-0">
@@ -210,12 +210,12 @@ function Home() {
           {/* Doc Header */}
           <div className="pb-6 mb-2">
             <Cluster gap={3} className="mb-4">
-              <span className="inline-block text-xs font-semibold bg-[#242424] text-[#a3a3a3] border-1 border-dashed border-[#3a3a3a] px-3 py-1 rounded">
+              <span className="inline-block font-block text-[calc(10*var(--pixel))] leading-[calc(10*var(--pixel))] font-bold bg-[#242424] text-[#a3a3a3] pixel-border-dashed px-3 py-1 rounded">
                 v0.4.2
               </span>
               <Badge variant="emerald">RUST MINECRAFT ENGINE</Badge>
             </Cluster>
-            <h1 className="font-block text-3xl lg:text-4xl font-bold text-white leading-tight mt-2 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h1 className="font-block text-[calc(20*var(--pixel))] lg:text-[calc(25*var(--pixel))] font-bold text-white leading-[calc(24*var(--pixel))] lg:leading-[calc(30*var(--pixel))] mt-2 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               SteelMC Server Engine
             </h1>
             <Paragraph className="text-[calc(11*var(--pixel))] text-[#a3a3a3] leading-relaxed mb-0">
@@ -227,7 +227,7 @@ function Home() {
 
           {/* Doc Sections */}
           <section id="quickstart" className="py-4">
-            <h2 className="font-block text-xl lg:text-2xl font-bold text-white mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h2 className="font-block text-[calc(15*var(--pixel))] lg:text-[calc(15*var(--pixel))] font-bold text-white leading-[calc(18*var(--pixel))] lg:leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               1. Quickstart & Installation
             </h2>
 
@@ -237,7 +237,7 @@ function Home() {
 
             <BlockCard variant="dark" padding="p-0">
               <div className="flex flex-row justify-between items-center px-4 py-2 border-b-1 border-[#404040]">
-                <p className="font-block text-sm font-bold text-white [font-smooth:never] [-webkit-font-smoothing:none] m-0">
+                <p className="font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] font-bold text-white [font-smooth:never] [-webkit-font-smoothing:none] m-0">
                   Terminal
                 </p>
                 <BlockButton
@@ -263,7 +263,7 @@ function Home() {
           <Divider dashed />
 
           <section id="configuration" className="py-4">
-            <h2 className="font-block text-xl lg:text-2xl font-bold text-white mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h2 className="font-block text-[calc(15*var(--pixel))] lg:text-[calc(15*var(--pixel))] font-bold text-white leading-[calc(18*var(--pixel))] lg:leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               2. Configuration
             </h2>
             <Paragraph className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed mb-6">
@@ -272,7 +272,7 @@ function Home() {
 
             <BlockCard variant="dark" padding="p-0">
               <div className="flex flex-row justify-between items-center px-4 py-2 border-b-1 border-[#404040]">
-                <p className="font-block text-sm font-bold text-white [font-smooth:never] [-webkit-font-smoothing:none] m-0">
+                <p className="font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] font-bold text-white [font-smooth:never] [-webkit-font-smoothing:none] m-0">
                   steel.toml
                 </p>
                 <BlockButton
@@ -305,7 +305,7 @@ function Home() {
           <Divider dashed />
 
           <section id="architecture" className="py-4">
-            <h2 className="font-block text-xl lg:text-2xl font-bold text-white mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h2 className="font-block text-[calc(15*var(--pixel))] lg:text-[calc(15*var(--pixel))] font-bold text-white leading-[calc(18*var(--pixel))] lg:leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               3. Architecture & Safety
             </h2>
             <Paragraph className="text-[0.975rem] text-[#e5e5e5] leading-relaxed mb-6">
@@ -313,7 +313,7 @@ function Home() {
             </Paragraph>
 
             <div className="flex flex-col gap-6 mt-5 mb-7">
-              <Card variant="flat" padding={5} className="border-1 border-dashed border-[#3a3a3a] border-l-1 pixel-border-l-solid border-l-[#60a5fa] bg-[rgba(96,165,250,0.06)]">
+              <Card variant="flat" padding={5} className="pixel-border-dashed-left [--pixel-dash-solid-color:#60a5fa] bg-[rgba(96,165,250,0.06)]">
                 <div className="flex flex-col gap-3">
                   <div className="font-block font-bold text-white flex items-center gap-2 mb-1 [font-smooth:never] [-webkit-font-smoothing:none]">
                     💡 Tokio Concurrency Model
@@ -324,7 +324,7 @@ function Home() {
                 </div>
               </Card>
 
-              <Card variant="flat" padding={5} className="border-1 border-dashed border-[#3a3a3a] border-l-1 pixel-border-l-solid border-l-[#fbbf24] bg-[rgba(251,191,36,0.06)]">
+              <Card variant="flat" padding={5} className="pixel-border-dashed-left [--pixel-dash-solid-color:#fbbf24] bg-[rgba(251,191,36,0.06)]">
                 <div className="flex flex-col gap-3">
                   <div className="font-block font-bold text-white flex items-center gap-2 mb-1 [font-smooth:never] [-webkit-font-smoothing:none]">
                     ⚠️ Plugin Compatibility
@@ -341,7 +341,7 @@ function Home() {
 
           {/* Embedded Interactive Benchmark Component in BlockCard */}
           <section id="benchmark" className="py-4">
-            <h2 className="font-block text-xl lg:text-2xl font-bold text-white mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h2 className="font-block text-[calc(15*var(--pixel))] lg:text-[calc(15*var(--pixel))] font-bold text-white leading-[calc(18*var(--pixel))] lg:leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               4. Server Benchmark Simulator
             </h2>
             <Paragraph className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed mb-6">
@@ -350,7 +350,7 @@ function Home() {
 
             <BlockCard variant="dark" padding="p-0">
               <div className="flex flex-row justify-between items-center px-4 py-2 border-b-1 border-[#404040]">
-                <p className="font-block text-sm font-bold text-white [font-smooth:never] [-webkit-font-smoothing:none] m-0">
+                <p className="font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] font-bold text-white [font-smooth:never] [-webkit-font-smoothing:none] m-0">
                   SteelServerMetrics
                 </p>
                 <Cluster gap={3} align="center">
@@ -430,7 +430,7 @@ function Home() {
 
           {/* API Table */}
           <section id="parameters" className="py-4">
-            <h2 className="font-block text-xl lg:text-2xl font-bold text-[#ffffff] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h2 className="font-block text-[calc(15*var(--pixel))] lg:text-[calc(15*var(--pixel))] font-bold text-[#ffffff] leading-[calc(18*var(--pixel))] lg:leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               5. Configuration Reference
             </h2>
             <Paragraph className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed mb-6">
@@ -438,7 +438,13 @@ function Home() {
             </Paragraph>
 
             <div className="overflow-x-auto mt-6 mb-8">
-              <table className="w-full border-collapse text-sm border-1 border-solid border-[#3a3a3a]">
+              <table className="w-full table-fixed border-separate border-spacing-0 text-sm border-1 border-solid border-[#3a3a3a]">
+                <colgroup>
+                  <col style={{ width: 'calc(118 * var(--pixel))' }} />
+                  <col style={{ width: 'calc(49 * var(--pixel))' }} />
+                  <col style={{ width: 'calc(48 * var(--pixel))' }} />
+                  <col style={{ width: 'calc(247 * var(--pixel))' }} />
+                </colgroup>
                 <thead>
                   <tr>
                     <th className="p-4 lg:p-4.5 text-left font-block font-bold text-white bg-[#222222] border-b-1 border-r-1 border-solid border-[#3a3a3a] [font-smooth:never] [-webkit-font-smoothing:none]">
@@ -523,7 +529,7 @@ function Home() {
           <Row gap={5} distribute className="mt-8 pt-4">
             <a
               href="#"
-              className="flex-1 flex flex-col p-5 bg-[#1e1e1e] border-1 border-dashed border-[#3a3a3a] rounded hover:border-[#666666] hover:bg-[#242424] transition-all text-left no-underline gap-2"
+              className="flex-1 flex flex-col p-5 bg-[#1e1e1e] pixel-border-dashed pixel-border-dashed-hover rounded hover:bg-[#242424] transition-all text-left no-underline gap-2"
             >
               <span className="text-xs text-[#888888]">Previous</span>
               <PixelText size="base" bold className="text-white">
@@ -532,7 +538,7 @@ function Home() {
             </a>
             <a
               href="#"
-              className="flex-1 flex flex-col p-5 bg-[#1e1e1e] border-1 border-dashed border-[#3a3a3a] rounded hover:border-[#666666] hover:bg-[#242424] transition-all text-right no-underline gap-2"
+              className="flex-1 flex flex-col p-5 bg-[#1e1e1e] pixel-border-dashed pixel-border-dashed-hover rounded hover:bg-[#242424] transition-all text-right no-underline gap-2"
             >
               <span className="text-xs text-[#888888]">Next</span>
               <PixelText size="base" bold className="text-white">
@@ -546,7 +552,7 @@ function Home() {
         <aside className="w-full sticky top-[calc(51*var(--pixel))] self-start">
           <BlockCard side="right" variant="dark" padding="p-5 lg:p-6" className="w-full">
             <div className="flex flex-col gap-4">
-              <div className="font-block text-sm lg:text-base font-bold text-white border-b-1 border-dashed border-[#444444] pb-2 mb-4 tracking-[0.04em] [font-smooth:never] [-webkit-font-smoothing:none]">
+              <div className="font-block text-[calc(10*var(--pixel))] leading-[calc(16*var(--pixel))] font-bold text-white pixel-border-dashed-b [--pixel-dash-color:#444444] pb-2 mb-4 tracking-[var(--pixel)] [font-smooth:never] [-webkit-font-smoothing:none]">
                 On this page
               </div>
               <ul className="flex flex-col gap-3 list-none p-0 m-0">
@@ -582,7 +588,7 @@ function Home() {
       </div>
 
       {/* Full Width Footer */}
-      <footer className="w-full border-t-1 border-dashed border-[#3a3a3a] px-6 lg:px-10 py-5 flex items-center justify-between text-xs text-[#666666] bg-[#181818]/90 backdrop-blur-sm relative z-10">
+      <footer className="w-full pixel-border-dashed-t px-6 lg:px-10 py-5 flex items-center justify-between text-xs text-[#666666] bg-[#181818]/90 backdrop-blur-sm relative z-10">
         <span>Last updated for SteelMC v0.4.2</span>
         <a href="https://github.com/steelmc/steel" target="_blank" rel="noopener noreferrer" className="text-[#888888] hover:text-white transition-colors">
           Edit this page on GitHub ↗

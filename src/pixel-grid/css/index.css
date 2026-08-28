@@ -60,7 +60,12 @@
 .pixel-canvas {
     width: round(down, 100%, var(--pixel));
     min-height: round(up, 100vh, var(--pixel));
-    margin-inline: auto;
+    /* Keep the canonical grid origin on the viewport's device-pixel edge.
+     * Centering a 1279.5px canvas in a 1280px viewport would move every
+     * virtual-pixel boundary to x=.25px and make a 2x-DPR raster half-pixel
+     * soft, even though the CSS measurements are mathematically aligned. */
+    margin-inline-start: 0;
+    margin-inline-end: auto;
     position: relative;
 }
 
@@ -80,6 +85,10 @@
         linear-gradient(to right, var(--pixel-debug-color) 0 var(--pixel-debug-line), transparent var(--pixel-debug-line)),
         linear-gradient(to bottom, var(--pixel-debug-color) 0 var(--pixel-debug-line), transparent var(--pixel-debug-line));
     background-size: var(--pixel) var(--pixel);
+    /* The stroke is a guide over the boundary, not an extra grid track. */
+    background-position:
+        calc(-0.5 * var(--pixel-debug-line)) 0,
+        0 calc(-0.5 * var(--pixel-debug-line));
 }
 
 .pixel-grid-debug-major {
@@ -97,6 +106,19 @@
         linear-gradient(to right, var(--pixel-debug-color) 0 var(--pixel-debug-line), transparent var(--pixel-debug-line)),
         linear-gradient(to bottom, var(--pixel-debug-color) 0 var(--pixel-debug-line), transparent var(--pixel-debug-line));
     background-size: calc(10 * var(--pixel)) calc(10 * var(--pixel));
+    background-position:
+        calc(-0.5 * var(--pixel-debug-line)) 0,
+        0 calc(-0.5 * var(--pixel-debug-line));
+}
+
+/* At 2x density, half a CSS pixel is one physical pixel. Keeping the debug
+ * stroke at that width leaves the other two physical pixels of a 1.5px cell
+ * visible, so the overlay reads as a grid instead of a striped veil. */
+@media (min-resolution: 2dppx) {
+    .pixel-grid-debug,
+    .pixel-grid-debug-major {
+        --pixel-debug-line: 0.5px;
+    }
 }
 
 /* Numeric border widths are virtual-pixel widths, including plain `border`. */
@@ -308,6 +330,108 @@
 
 .pixel-dashed-r { background-position: top right; }
 .pixel-dashed-l { background-position: top left; }
+
+/* Border-bearing variants keep the border box in the layout, but paint the
+ * dash cadence ourselves so it is expressed in virtual pixels instead of the
+ * browser's implementation-defined border-dashed algorithm. */
+.pixel-border-dashed-b,
+.pixel-border-dashed-t {
+    background-image: repeating-linear-gradient(
+        to right,
+        var(--pixel-dash-color, #3a3a3a) 0,
+        var(--pixel-dash-color, #3a3a3a) calc(5 * var(--pixel)),
+        transparent calc(5 * var(--pixel)),
+        transparent calc(8 * var(--pixel))
+    );
+    background-size: 100% var(--pixel);
+    background-origin: border-box;
+    background-repeat: no-repeat;
+}
+
+.pixel-border-dashed-b {
+    border-bottom: var(--pixel) solid transparent;
+}
+
+.pixel-border-dashed-t { border-top: var(--pixel) solid transparent; }
+.pixel-border-dashed-b { background-position: bottom left; }
+.pixel-border-dashed-t { background-position: top left; }
+
+.pixel-border-dashed,
+.pixel-border-dashed-left {
+    border: var(--pixel) solid transparent;
+    background-repeat: no-repeat;
+    background-origin: border-box;
+}
+
+.pixel-border-dashed {
+    background-image:
+        repeating-linear-gradient(
+            to right,
+            var(--pixel-dash-color, #3a3a3a) 0,
+            var(--pixel-dash-color, #3a3a3a) calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel))
+        ),
+        repeating-linear-gradient(
+            to right,
+            var(--pixel-dash-color, #3a3a3a) 0,
+            var(--pixel-dash-color, #3a3a3a) calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel))
+        ),
+        repeating-linear-gradient(
+            to bottom,
+            var(--pixel-dash-color, #3a3a3a) 0,
+            var(--pixel-dash-color, #3a3a3a) calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel))
+        ),
+        repeating-linear-gradient(
+            to bottom,
+            var(--pixel-dash-color, #3a3a3a) 0,
+            var(--pixel-dash-color, #3a3a3a) calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel))
+        );
+    background-size:
+        100% var(--pixel),
+        100% var(--pixel),
+        var(--pixel) 100%,
+        var(--pixel) 100%;
+    background-position: top left, bottom left, top left, top right;
+}
+
+.pixel-border-dashed-left {
+    border-left-color: var(--pixel-dash-solid-color, transparent);
+    background-image:
+        repeating-linear-gradient(
+            to right,
+            var(--pixel-dash-color, #3a3a3a) 0,
+            var(--pixel-dash-color, #3a3a3a) calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel))
+        ),
+        repeating-linear-gradient(
+            to right,
+            var(--pixel-dash-color, #3a3a3a) 0,
+            var(--pixel-dash-color, #3a3a3a) calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel))
+        ),
+        repeating-linear-gradient(
+            to bottom,
+            var(--pixel-dash-color, #3a3a3a) 0,
+            var(--pixel-dash-color, #3a3a3a) calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel))
+        );
+    background-size: 100% var(--pixel), 100% var(--pixel), var(--pixel) 100%;
+    background-position: top left, bottom left, top right;
+}
+
+.pixel-border-dashed-hover:hover {
+    --pixel-dash-color: #666666;
+}
 
 @media (min-width: 768px) {
     .md\:pixel-dashed-r {

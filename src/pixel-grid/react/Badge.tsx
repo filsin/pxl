@@ -24,7 +24,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'pixel-badge font-block font-bold tracking-wider inline-flex items-center pixel-border select-none [font-smooth:never] [-webkit-font-smoothing:none]',
+        'pixel-badge font-block font-bold inline-flex items-center pixel-border select-none [font-smooth:never] [-webkit-font-smoothing:none]',
         variantClasses[variant],
         className,
       )}

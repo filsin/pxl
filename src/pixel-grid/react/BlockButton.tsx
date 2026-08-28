@@ -26,7 +26,7 @@ export function BlockButton({
   const isWhite = variant === 'white'
 
   return (
-    <div className={cn('pixel-block-button', wrapperClassName)} data-pixel-align="intrinsic">
+    <div className={cn('pixel-block-button', wrapperClassName)} data-pixel-align="strict">
       <button
         type={type}
         className={cn(

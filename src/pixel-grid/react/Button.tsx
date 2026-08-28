@@ -29,12 +29,13 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'pixel-button font-block font-bold tracking-wider inline-flex items-center justify-center pixel-border pixel-pressable cursor-pointer [font-smooth:never] [-webkit-font-smoothing:none]',
+        'pixel-button font-block font-bold inline-flex items-center justify-center pixel-border pixel-pressable cursor-pointer [font-smooth:never] [-webkit-font-smoothing:none]',
         variantClasses[variant],
         className
       )}
       data-pixel-size={size}
       style={style}
+      data-pixel-align="strict"
       {...props}
     >
       {children}

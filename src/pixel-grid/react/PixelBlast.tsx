@@ -49,6 +49,7 @@ precision highp float;
 
 uniform vec3  uColor;
 uniform vec2  uResolution;
+uniform vec2  uPixelOrigin;
 uniform float uTime;
 uniform float uPixelSize;
 uniform float uScale;
@@ -134,7 +135,11 @@ float maskDiamond(vec2 p, float cov){
 
 void main(){
   float pixelSize = uPixelSize;
-  vec2 fragCoord = gl_FragCoord.xy - uResolution * .5;
+  // CSS background images use a top-left origin. WebGL uses a bottom-left
+  // origin, so convert first and then measure the virtual grid from the
+  // PixelCanvas origin rather than from the effect's visual center.
+  vec2 localFragCoord = vec2(gl_FragCoord.x, uResolution.y - gl_FragCoord.y);
+  vec2 fragCoord = localFragCoord + uPixelOrigin;
   float aspectRatio = uResolution.x / uResolution.y;
 
   vec2 pixelId = floor(fragCoord / pixelSize);
@@ -163,7 +168,7 @@ void main(){
   else                                   M = coverage;
 
   if (uEdgeFade > 0.0) {
-    vec2 norm = gl_FragCoord.xy / uResolution;
+    vec2 norm = localFragCoord / uResolution;
     float edge = min(min(norm.x, norm.y), min(1.0 - norm.x, 1.0 - norm.y));
     float fade = smoothstep(0.0, uEdgeFade, edge);
     M *= fade;
@@ -188,6 +193,21 @@ function getVirtualPixel(element?: HTMLElement | null): number {
   const val = window.getComputedStyle(source).getPropertyValue('--pixel').trim();
   const parsed = Number.parseFloat(val);
   return isNaN(parsed) || parsed <= 0 ? 1.5 : parsed;
+}
+
+function getPixelGridOrigin(element: HTMLElement | null, pixelRatio: number): THREE.Vector2 {
+  if (typeof window === 'undefined' || !element) return new THREE.Vector2(0, 0);
+
+  const source = element.closest<HTMLElement>('[data-pixel-canvas="true"]');
+  if (!source) return new THREE.Vector2(0, 0);
+
+  const sourceRect = source.getBoundingClientRect();
+  const elementRect = element.getBoundingClientRect();
+
+  return new THREE.Vector2(
+    (elementRect.left - sourceRect.left) * pixelRatio,
+    (elementRect.top - sourceRect.top) * pixelRatio,
+  );
 }
 
 export const PixelBlast: React.FC<PixelBlastProps> = ({
@@ -219,6 +239,7 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
     timer: THREE.Timer;
     uniforms: {
       uResolution: { value: THREE.Vector2 };
+      uPixelOrigin: { value: THREE.Vector2 };
       uTime: { value: number };
       uColor: { value: THREE.Color };
       uShapeType: { value: number };
@@ -284,6 +305,7 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
 
     const uniforms = {
       uResolution: { value: new THREE.Vector2(0, 0) },
+      uPixelOrigin: { value: new THREE.Vector2(0, 0) },
       uTime: { value: 0 },
       uColor: { value: new THREE.Color(color) },
       uShapeType: { value: SHAPE_MAP[variant] ?? 0 },
@@ -311,8 +333,9 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
     timer.connect(document);
 
     const setSize = () => {
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || window.innerHeight;
+      const rect = container.getBoundingClientRect();
+      const w = rect.width || window.innerWidth;
+      const h = rect.height || window.innerHeight;
       renderer.setSize(w, h, false);
       uniforms.uResolution.value.set(renderer.domElement.width, renderer.domElement.height);
       if (threeRef.current?.composer)
@@ -320,10 +343,16 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
       
       const vPixel = getVirtualPixel(container);
       uniforms.uPixelSize.value = pixelSize * vPixel * renderer.getPixelRatio();
+      uniforms.uPixelOrigin.value.copy(getPixelGridOrigin(container, renderer.getPixelRatio()));
     };
     setSize();
     const ro = new ResizeObserver(setSize);
     ro.observe(container);
+
+    const updateGridOrigin = () => {
+      uniforms.uPixelOrigin.value.copy(getPixelGridOrigin(container, renderer.getPixelRatio()));
+    };
+    window.addEventListener('scroll', updateGridOrigin, { passive: true });
 
     let visibilityObserver: IntersectionObserver | undefined;
     if (autoPauseOffscreenRef.current && typeof IntersectionObserver !== 'undefined') {
@@ -414,6 +443,7 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
       if (!threeRef.current) return;
       const t = threeRef.current;
       t.resizeObserver?.disconnect();
+      window.removeEventListener('scroll', updateGridOrigin);
       visibilityObserver?.disconnect();
       cancelAnimationFrame(t.raf ?? raf);
       t.quad?.geometry.dispose();
@@ -433,6 +463,7 @@ export const PixelBlast: React.FC<PixelBlastProps> = ({
     const vPixel = getVirtualPixel(containerRef.current);
     t.uniforms.uShapeType.value = SHAPE_MAP[variant] ?? 0;
     t.uniforms.uPixelSize.value = pixelSize * vPixel * t.renderer.getPixelRatio();
+    t.uniforms.uPixelOrigin.value.copy(getPixelGridOrigin(containerRef.current, t.renderer.getPixelRatio()));
     t.uniforms.uColor.value.set(color);
     t.uniforms.uScale.value = patternScale;
     t.uniforms.uDensity.value = patternDensity;
