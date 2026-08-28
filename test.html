@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockFont Engine — Documentation MDX (Blueprint Grid)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'BlockFont';
+            src: url('./generated/BlockFont-Regular.woff') format('woff'),
+                url('./generated/BlockFont-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'BlockFont';
+            src: url('./generated/BlockFont-Italic.woff') format('woff'),
+                url('./generated/BlockFont-Italic.ttf') format('truetype');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'BlockFont';
+            src: url('./generated/BlockFont-Bold.woff') format('woff'),
+                url('./generated/BlockFont-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'BlockFont';
+            src: url('./generated/BlockFont-BoldItalic.woff') format('woff'),
+                url('./generated/BlockFont-BoldItalic.ttf') format('truetype');
+            font-weight: 700;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #1A1A1A;
+            color: #e5e5e5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Fullscreen Layout Container */
+        .blueprint-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #1A1A1A;
+        }
+
+        /* Full Width Header / Navbar */
+        .site-header {
+            width: 100%;
+            border-bottom: 1px dashed #3a3a3a;
+            padding: 18px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .site-logo {
+            font-family: 'BlockFont', monospace;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            -webkit-font-smoothing: none;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            color: #888888;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffffff;
+        }
+
+        /* 3-Column Fullscreen Grid Layout */
+        .doc-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr 240px;
+            flex: 1;
+            width: 100%;
+        }
+
+        @media (max-width: 1024px) {
+            .doc-grid {
+                grid-template-columns: 220px 1fr 200px;
+            }
+        }
+
+        @media (max-width: 840px) {
+            .doc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .doc-sidebar-left,
+            .doc-sidebar-right {
+                border-right: none;
+                border-left: none;
+                border-bottom: 1px dashed #3a3a3a;
+            }
+        }
+
+        /* Left Navigation Sidebar */
+        .doc-sidebar-left {
+            border-right: 1px dashed #3a3a3a;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            background-color: #181818;
+        }
+
+        .sidebar-group-title {
+            font-family: 'BlockFont', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #666666;
+            margin-bottom: 10px;
+            -webkit-font-smoothing: none;
+        }
+
+        .sidebar-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sidebar-link {
+            color: #888888;
+            text-decoration: none;
+            font-size: 0.875rem;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: block;
+        }
+
+        .sidebar-link:hover {
+            color: #ffffff;
+            background-color: #222222;
+        }
+
+        .sidebar-link.active {
+            color: #ffffff;
+            background-color: #262626;
+            font-weight: 600;
+            border-left: 2px solid #ffffff;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Center Main Content Area */
+        .doc-main-content {
+            padding: 40px 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            max-width: 860px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8125rem;
+            color: #888888;
+        }
+
+        .breadcrumbs a {
+            color: #888888;
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            color: #ffffff;
+        }
+
+        .breadcrumbs .sep {
+            color: #444444;
+        }
+
+        .breadcrumbs .current {
+            color: #a3a3a3;
+        }
+
+        /* Doc Header */
+        .doc-header {
+            padding-bottom: 24px;
+            border-bottom: 1px dashed #3a3a3a;
+        }
+
+        .doc-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: #242424;
+            color: #a3a3a3;
+            border: 1px dashed #3a3a3a;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'BlockFont', monospace;
+            -webkit-font-smoothing: none;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1.doc-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        p.doc-subtitle {
+            font-size: 1.05rem;
+            color: #a3a3a3;
+            line-height: 1.6;
+        }
+
+        /* Headings & Paragraphs */
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px dashed #3a3a3a;
+        }
+
+        h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #e5e5e5;
+            margin-top: 12px;
+        }
+
+        p {
+            font-size: 0.975rem;
+            color: #e5e5e5;
+        }
+
+        /* Callout / MDX Alert Boxes with Dashed Blueprint Border */
+        .callout {
+            border-radius: 6px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            font-size: 0.9375rem;
+            border: 1px dashed #3a3a3a;
+            background-color: #202020;
+        }
+
+        .callout-info {
+            border-left: 3px solid #60a5fa;
+            background-color: rgba(96, 165, 250, 0.06);
+        }
+
+        .callout-warning {
+            border-left: 3px solid #fbbf24;
+            background-color: rgba(251, 191, 36, 0.06);
+        }
+
+        .callout-title {
+            font-family: 'BlockFont', monospace;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            -webkit-font-smoothing: none;
+        }
+
+        /* Code Blocks & Headers */
+        code {
+            font-family: 'BlockFont', monospace;
+            background-color: #242424;
+            color: #e5e5e5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px dashed #3a3a3a;
+        }
+
+        .code-wrapper {
+            background-color: #1e1e1e;
+            border: 1px dashed #3a3a3a;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background-color: #181818;
+            border-bottom: 1px dashed #3a3a3a;
+            font-size: 0.8125rem;
+            color: #888888;
+        }
+
+        .code-filename {
+            font-family: monospace;
+            color: #a3a3a3;
+        }
+
+        .code-lang {
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            color: #666666;
+        }
+
+        pre {
+            padding: 16px;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        pre code {
+            background-color: transparent;
+            border: none;
+            padding: 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Markdown Tables */
+        table.doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.875rem;
+            border: 1px dashed #3a3a3a;
+        }
+
+        table.doc-table th,
+        table.doc-table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px dashed #3a3a3a;
+            border-right: 1px dashed #3a3a3a;
+        }
+
+        table.doc-table th:last-child,
+        table.doc-table td:last-child {
+            border-right: none;
+        }
+
+        table.doc-table th {
+            color: #ffffff;
+            font-family: 'BlockFont', monospace;
+            font-weight: 700;
+            background-color: #222222;
+            -webkit-font-smoothing: none;
+        }
+
+        /* Type Badges */
+        .type-badge {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #a3a3a3;
+            background-color: #282828;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px dashed #3a3a3a;
+        }
+
+        /* Embedded MDX Interactive Component */
+        .mdx-component {
+            background-color: #202020;
+            border: 1px dashed #3a3a3a;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+
+        .mdx-component-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-family: monospace;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 12px;
+        }
+
+        .size-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.875rem;
+            color: #888888;
+        }
+
+        .size-control input[type="range"] {
+            accent-color: #e5e5e5;
+            cursor: pointer;
+        }
+
+        textarea.demo-textarea {
+            width: 100%;
+            min-height: 85px;
+            background-color: #141414;
+            color: #e5e5e5;
+            font-family: 'BlockFont', monospace;
+            font-size: 24px;
+            line-height: 1.2;
+            padding: 14px;
+            border: 1px dashed #3a3a3a;
+            border-radius: 4px;
+            outline: none;
+            resize: vertical;
+            margin-top: 12px;
+            font-synthesis: none;
+            -webkit-font-smoothing: none;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        textarea.demo-textarea:focus {
+            border-color: #666666;
+        }
+
+        .demo-controls {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .checkbox-label {
+            font-size: 0.8125rem;
+            color: #888888;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            user-select: none;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            accent-color: #e5e5e5;
+            cursor: pointer;
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Right ToC Sidebar */
+        .doc-sidebar-right {
+            border-left: 1px dashed #3a3a3a;
+            padding: 32px 24px;
+            background-color: #181818;
+        }
+
+        .toc-sticky {
+            position: sticky;
+            top: 24px;
+        }
+
+        .toc-title {
+            font-family: 'BlockFont', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #666666;
+            margin-bottom: 12px;
+            -webkit-font-smoothing: none;
+        }
+
+        .toc-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toc-link {
+            color: #888888;
+            text-decoration: none;
+            font-size: 0.8125rem;
+            line-height: 1.4;
+            transition: color 0.2s ease;
+            display: block;
+        }
+
+        .toc-link:hover {
+            color: #ffffff;
+        }
+
+        /* Doc Pagination */
+        .doc-pagination {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px dashed #3a3a3a;
+        }
+
+        .pagination-link {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            padding: 12px 16px;
+            background-color: #1e1e1e;
+            border: 1px dashed #3a3a3a;
+            border-radius: 6px;
+            flex: 1;
+            transition: all 0.2s ease;
+        }
+
+        .pagination-link:hover {
+            border-color: #666666;
+            background-color: #242424;
+        }
+
+        .pagination-link.next {
+            text-align: right;
+        }
+
+        .pagination-link .sub {
+            font-size: 0.75rem;
+            color: #888888;
+            margin-bottom: 2px;
+        }
+
+        .pagination-link .title {
+            font-family: 'BlockFont', monospace;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: #ffffff;
+            -webkit-font-smoothing: none;
+        }
+
+        /* Blueprint Outer Footer */
+        .site-footer {
+            width: 100%;
+            border-top: 1px dashed #3a3a3a;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8125rem;
+            color: #666666;
+            background-color: #181818;
+        }
+
+        .site-footer a {
+            color: #888888;
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main Blueprint Grid Frame -->
+    <div class="blueprint-container">
+
+        <!-- Top Header / Navbar (Same width as Blueprint Container) -->
+        <header class="site-header">
+            <a href="#" class="site-logo">BlockFont</a>
+            <nav class="site-nav">
+                <a href="#" class="nav-link active">Docs</a>
+                <a href="#" class="nav-link">Guides</a>
+                <a href="#" class="nav-link">API</a>
+                <a href="https://github.com" target="_blank" rel="noopener" class="nav-link">GitHub ↗</a>
+            </nav>
+        </header>
+
+        <!-- 3-Column Documentation Grid -->
+        <div class="doc-grid">
+
+            <!-- Left Sidebar: Doc Pages -->
+            <aside class="doc-sidebar-left">
+                <div>
+                    <div class="sidebar-group-title">Commencer</div>
+                    <ul class="sidebar-links">
+                        <li><a href="#" class="sidebar-link active">Overview</a></li>
+                        <li><a href="#" class="sidebar-link">Installation</a></li>
+                        <li><a href="#" class="sidebar-link">Configuration</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="sidebar-group-title">Moteur & Rendu</div>
+                    <ul class="sidebar-links">
+                        <li><a href="#" class="sidebar-link">Pixel Grid Engine</a></li>
+                        <li><a href="#" class="sidebar-link">Glyphs & OpenType</a></li>
+                        <li><a href="#" class="sidebar-link">Anti-Aliasing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="sidebar-group-title">Intégration API</div>
+                    <ul class="sidebar-links">
+                        <li><a href="#" class="sidebar-link">React / MDX</a></li>
+                        <li><a href="#" class="sidebar-link">Vue Adapter</a></li>
+                        <li><a href="#" class="sidebar-link">CLI Tools</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="doc-main-content">
+                <!-- Breadcrumbs -->
+                <div class="breadcrumbs">
+                    <a href="#">Docs</a>
+                    <span class="sep">/</span>
+                    <a href="#">Core Engine</a>
+                    <span class="sep">/</span>
+                    <span class="current">BlockFont Overview</span>
+                </div>
+
+                <!-- Doc Header -->
+                <div class="doc-header">
+                    <span class="doc-badge">v1.2.0</span>
+                    <h1 class="doc-title">BlockFont Engine</h1>
+                    <p class="doc-subtitle">Guide d'installation, configuration et référence complète des paramètres pour le rendu typographique pixel-grid.</p>
+                </div>
+
+                <!-- Doc Sections -->
+                <h2 id="installation">1. Installation</h2>
+                <p>
+                    Pour intégrer <code>BlockFont</code> dans votre projet, installez le package via votre gestionnaire de paquets préféré :
+                </p>
+
+                <div class="code-wrapper">
+                    <div class="code-header">
+                        <span class="code-filename">Terminal</span>
+                        <span class="code-lang">bash</span>
+                    </div>
+                    <pre><code>npm install @blockfont/core
+# ou avec pnpm
+pnpm add @blockfont/core</code></pre>
+                </div>
+
+                <h2 id="configuration">2. Configuration</h2>
+                <p>
+                    Créez un fichier <code>blockfont.config.js</code> à la racine de votre projet pour personnaliser le comportement du moteur de rendu :
+                </p>
+
+                <div class="code-wrapper">
+                    <div class="code-header">
+                        <span class="code-filename">blockfont.config.js</span>
+                        <span class="code-lang">javascript</span>
+                    </div>
+                    <pre><code>import { defineConfig } from '@blockfont/core';
+
+export default defineConfig({
+    fontFamily: 'BlockFont',
+    antiAliasing: false,
+    styles: ['regular', 'italic', 'bold', 'bold-italic'],
+    display: 'swap'
+});</code></pre>
+                </div>
+
+                <h2 id="notes">3. Notes et Recommandations</h2>
+                
+                <div class="callout callout-info">
+                    <div class="callout-title">💡 Note importante</div>
+                    Pour garantir un rendu net sans flou sur les écrans haute densité (Retina), appliquez <code>-webkit-font-smoothing: none;</code> sur l'élément conteneur.
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">⚠️ Avertissement</div>
+                    Les polices pixel-grid nécessitent un dimensionnement en nombres entiers (ex: <code>16px</code>, <code>24px</code>). Les valeurs décimales peuvent déformer les glyphes.
+                </div>
+
+                <h2 id="interactive-playground">4. Composant MDX: &lt;FontPlayground /&gt;</h2>
+                <p>
+                    Voici un aperçu du composant MDX interactif <code>&lt;FontPlayground /&gt;</code> embarqué directement dans cette page :
+                </p>
+
+                <!-- Embedded MDX Interactive Component -->
+                <div class="mdx-component">
+                    <span class="mdx-component-tag">&lt;FontPlayground defaultSize={24} /&gt;</span>
+                    <div class="size-control">
+                        <span>Taille :</span>
+                        <input type="range" id="sizeSlider" min="14" max="48" value="24">
+                        <span id="sizeValue">24px</span>
+                    </div>
+                    <textarea id="demoTextarea" class="demo-textarea" spellcheck="false">Pack my box with five dozen liquor jugs. 0123456789
+Portez ce vieux whisky au juge blond qui fume.
+abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</textarea>
+                    <div class="demo-controls">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="underlineToggle"> Souligné
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="italicToggle"> Italique
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="boldToggle"> Gras
+                        </label>
+                    </div>
+                </div>
+
+                <h2 id="api-reference">5. Référence de l'API</h2>
+                <p>
+                    Tableau récapitulatif des options de configuration acceptées par l'instance <code>BlockFontEngine</code> :
+                </p>
+
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th>Option</th>
+                            <th>Type</th>
+                            <th>Défaut</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>fontFamily</code></td>
+                            <td><span class="type-badge">string</span></td>
+                            <td><code>'BlockFont'</code></td>
+                            <td>Nom de la famille de polices déclarée dans le <code>@font-face</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>pixelSize</code></td>
+                            <td><span class="type-badge">number</span></td>
+                            <td><code>24</code></td>
+                            <td>Taille de la grille en pixels (valeur entière recommandée).</td>
+                        </tr>
+                        <tr>
+                            <td><code>antiAliasing</code></td>
+                            <td><span class="type-badge">boolean</span></td>
+                            <td><code>false</code></td>
+                            <td>Activer ou désactiver le lissage du navigateur.</td>
+                        </tr>
+                        <tr>
+                            <td><code>featureSettings</code></td>
+                            <td><span class="type-badge">string</span></td>
+                            <td><code>'normal'</code></td>
+                            <td>Feature tags OpenType (ex: <code>"ss01" 1</code> pour le mode Bold).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Pagination Links -->
+                <div class="doc-pagination">
+                    <a href="#" class="pagination-link prev">
+                        <span class="sub">Précédent</span>
+                        <span class="title">← Overview</span>
+                    </a>
+                    <a href="#" class="pagination-link next">
+                        <span class="sub">Suivant</span>
+                        <span class="title">Rendu Pixel-Grid →</span>
+                    </a>
+                </div>
+            </main>
+
+            <!-- Right Sidebar: Table of Contents (ToC) -->
+            <aside class="doc-sidebar-right">
+                <div class="toc-sticky">
+                    <div class="toc-title">Sur cette page</div>
+                    <ul class="toc-links">
+                        <li><a href="#installation" class="toc-link">1. Installation</a></li>
+                        <li><a href="#configuration" class="toc-link">2. Configuration</a></li>
+                        <li><a href="#notes" class="toc-link">3. Recommandations</a></li>
+                        <li><a href="#interactive-playground" class="toc-link">4. FontPlayground MDX</a></li>
+                        <li><a href="#api-reference" class="toc-link">5. Référence API</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Blueprint Footer -->
+        <footer class="site-footer">
+            <span>Dernière mise à jour le 27 août 2026</span>
+            <a href="#">Éditer cette page sur GitHub ↗</a>
+        </footer>
+
+    </div>
+
+    <script>
+        const slider = document.getElementById('sizeSlider');
+        const sizeValue = document.getElementById('sizeValue');
+        const textarea = document.getElementById('demoTextarea');
+        const underlineToggle = document.getElementById('underlineToggle');
+        const italicToggle = document.getElementById('italicToggle');
+        const boldToggle = document.getElementById('boldToggle');
+
+        slider.addEventListener('input', (e) => {
+            const size = e.target.value + 'px';
+            sizeValue.textContent = size;
+            textarea.style.fontSize = size;
+        });
+
+        underlineToggle.addEventListener('change', () => {
+            textarea.style.textDecoration = underlineToggle.checked ? 'underline' : 'none';
+        });
+
+        italicToggle.addEventListener('change', () => {
+            textarea.style.fontStyle = italicToggle.checked ? 'italic' : 'normal';
+        });
+
+        boldToggle.addEventListener('change', () => {
+            textarea.style.fontWeight = boldToggle.checked ? '700' : '400';
+        });
+    </script>
+</body>
+
+</html>

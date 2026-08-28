@@ -1,0 +1,68 @@
+/* Flex integer distribution rules for Row & Column */
+
+.pixel-row {
+  display: flex;
+  flex-direction: row;
+  --pixel-gap: 0px;
+  gap: var(--pixel-gap);
+}
+
+.pixel-column {
+  display: flex;
+  flex-direction: column;
+  --pixel-gap: 0px;
+  gap: var(--pixel-gap);
+}
+
+.pixel-stack {
+  display: flex;
+  flex-direction: column;
+  --pixel-gap: 0px;
+  gap: var(--pixel-gap);
+}
+
+.pixel-cluster {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  --pixel-gap: 0px;
+  gap: var(--pixel-gap);
+}
+
+/* Equal flex child distribution */
+[data-pixel-distribute="true"] > * {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+/* Pixel borders & shadows */
+.pixel-border {
+  border: calc(1 * var(--pixel)) solid currentColor;
+}
+
+.pixel-border-2 {
+  border: calc(2 * var(--pixel)) solid currentColor;
+}
+
+.pixel-shadow {
+  box-shadow: calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0 0 rgba(0, 0, 0, 0.7);
+}
+
+.pixel-shadow-sm {
+  box-shadow: calc(1 * var(--pixel)) calc(1 * var(--pixel)) 0 0 rgba(0, 0, 0, 0.7);
+}
+
+.pixel-shadow-accent {
+  box-shadow: calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0 0 currentColor;
+}
+
+.pixel-pressable {
+  transition: transform 0.05s step-end, box-shadow 0.05s step-end;
+  user-select: none;
+}
+
+.pixel-pressable:active {
+  transform: translate(calc(1 * var(--pixel)), calc(1 * var(--pixel)));
+  box-shadow: calc(1 * var(--pixel)) calc(1 * var(--pixel)) 0 0 currentColor;
+}

@@ -1,0 +1,42 @@
+/* Grid integer quantization distribution rules */
+
+.pixel-grid {
+  display: grid;
+  --pixel-gap: 0px;
+  gap: var(--pixel-gap);
+}
+
+.pixel-grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.pixel-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pixel-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pixel-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pixel-grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pixel-grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pixel-grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.pixel-grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.pixel-grid-cols-16 { grid-template-columns: repeat(16, minmax(0, 1fr)); }
+
+/* Responsive column distributions */
+@media (min-width: 640px) {
+  .sm\:pixel-grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .sm\:pixel-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:pixel-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:pixel-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) {
+  .md\:pixel-grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .md\:pixel-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:pixel-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:pixel-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .md\:pixel-grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .lg\:pixel-grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .lg\:pixel-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:pixel-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:pixel-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:pixel-grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .lg\:pixel-grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
