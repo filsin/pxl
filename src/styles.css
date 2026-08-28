@@ -142,52 +142,44 @@ body {
 
 /* Custom Virtual Pixel Dashed Borders (5P dash, 3P gap) */
 .pixel-dashed-b {
-    background-image: repeating-linear-gradient(
-        to right,
-        #3a3a3a 0,
-        #3a3a3a calc(5 * var(--pixel)),
-        transparent calc(5 * var(--pixel)),
-        transparent calc(8 * var(--pixel))
-    );
+    background-image: repeating-linear-gradient(to right,
+            #3a3a3a 0,
+            #3a3a3a calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel)));
     background-position: bottom left;
     background-size: 100% calc(1 * var(--pixel));
     background-repeat: no-repeat;
 }
 
 .pixel-dashed-t {
-    background-image: repeating-linear-gradient(
-        to right,
-        #3a3a3a 0,
-        #3a3a3a calc(5 * var(--pixel)),
-        transparent calc(5 * var(--pixel)),
-        transparent calc(8 * var(--pixel))
-    );
+    background-image: repeating-linear-gradient(to right,
+            #3a3a3a 0,
+            #3a3a3a calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel)));
     background-position: top left;
     background-size: 100% calc(1 * var(--pixel));
     background-repeat: no-repeat;
 }
 
 .pixel-dashed-r {
-    background-image: repeating-linear-gradient(
-        to bottom,
-        #3a3a3a 0,
-        #3a3a3a calc(5 * var(--pixel)),
-        transparent calc(5 * var(--pixel)),
-        transparent calc(8 * var(--pixel))
-    );
+    background-image: repeating-linear-gradient(to bottom,
+            #3a3a3a 0,
+            #3a3a3a calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel)));
     background-position: top right;
     background-size: calc(1 * var(--pixel)) 100%;
     background-repeat: no-repeat;
 }
 
 .pixel-dashed-l {
-    background-image: repeating-linear-gradient(
-        to bottom,
-        #3a3a3a 0,
-        #3a3a3a calc(5 * var(--pixel)),
-        transparent calc(5 * var(--pixel)),
-        transparent calc(8 * var(--pixel))
-    );
+    background-image: repeating-linear-gradient(to bottom,
+            #3a3a3a 0,
+            #3a3a3a calc(5 * var(--pixel)),
+            transparent calc(5 * var(--pixel)),
+            transparent calc(8 * var(--pixel)));
     background-position: top left;
     background-size: calc(1 * var(--pixel)) 100%;
     background-repeat: no-repeat;
@@ -195,26 +187,22 @@ body {
 
 @media (min-width: 768px) {
     .md\:pixel-dashed-r {
-        background-image: repeating-linear-gradient(
-            to bottom,
-            #3a3a3a 0,
-            #3a3a3a calc(5 * var(--pixel)),
-            transparent calc(5 * var(--pixel)),
-            transparent calc(8 * var(--pixel))
-        );
+        background-image: repeating-linear-gradient(to bottom,
+                #3a3a3a 0,
+                #3a3a3a calc(5 * var(--pixel)),
+                transparent calc(5 * var(--pixel)),
+                transparent calc(8 * var(--pixel)));
         background-position: top right;
         background-size: calc(1 * var(--pixel)) 100%;
         background-repeat: no-repeat;
     }
 
     .md\:pixel-dashed-l {
-        background-image: repeating-linear-gradient(
-            to bottom,
-            #3a3a3a 0,
-            #3a3a3a calc(5 * var(--pixel)),
-            transparent calc(5 * var(--pixel)),
-            transparent calc(8 * var(--pixel))
-        );
+        background-image: repeating-linear-gradient(to bottom,
+                #3a3a3a 0,
+                #3a3a3a calc(5 * var(--pixel)),
+                transparent calc(5 * var(--pixel)),
+                transparent calc(8 * var(--pixel)));
         background-position: top left;
         background-size: calc(1 * var(--pixel)) 100%;
         background-repeat: no-repeat;
