@@ -66,16 +66,36 @@
 
 /* Dev-only grid overlays. They remain opt-in through PixelCanvas.debug. */
 .pixel-grid-debug {
+    --pixel-debug-color: rgba(0, 255, 170, 0.08);
+    --pixel-debug-line: 1px;
+}
+
+.pixel-grid-debug::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
     background-image:
-        linear-gradient(to right, rgba(0, 255, 170, 0.08) 0 var(--pixel), transparent var(--pixel)),
-        linear-gradient(to bottom, rgba(0, 255, 170, 0.08) 0 var(--pixel), transparent var(--pixel));
+        linear-gradient(to right, var(--pixel-debug-color) 0 var(--pixel-debug-line), transparent var(--pixel-debug-line)),
+        linear-gradient(to bottom, var(--pixel-debug-color) 0 var(--pixel-debug-line), transparent var(--pixel-debug-line));
     background-size: var(--pixel) var(--pixel);
 }
 
 .pixel-grid-debug-major {
+    --pixel-debug-color: rgba(0, 255, 170, 0.15);
+    --pixel-debug-line: 1px;
+}
+
+.pixel-grid-debug-major::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
     background-image:
-        linear-gradient(to right, rgba(0, 255, 170, 0.15) 0 var(--pixel), transparent var(--pixel)),
-        linear-gradient(to bottom, rgba(0, 255, 170, 0.15) 0 var(--pixel), transparent var(--pixel));
+        linear-gradient(to right, var(--pixel-debug-color) 0 var(--pixel-debug-line), transparent var(--pixel-debug-line)),
+        linear-gradient(to bottom, var(--pixel-debug-color) 0 var(--pixel-debug-line), transparent var(--pixel-debug-line));
     background-size: calc(10 * var(--pixel)) calc(10 * var(--pixel));
 }
 
