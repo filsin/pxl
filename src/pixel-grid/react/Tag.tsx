@@ -21,7 +21,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        'pixel-tag font-block font-bold inline-flex items-center pixel-border select-none cursor-pointer [font-smooth:never] [-webkit-font-smoothing:none]',
+        'pixel-tag font-block font-bold inline-flex items-center pixel-border select-none cursor-pointer',
         active
           ? 'bg-emerald-400 text-zinc-950 border-emerald-300 pixel-shadow-sm'
           : 'bg-zinc-900 text-zinc-300 border-zinc-700 hover:bg-zinc-800',

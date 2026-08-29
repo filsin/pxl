@@ -34,7 +34,7 @@ export function CodeBlock({
         </div>
       )}
       <pre
-        className="font-block text-[#e5e5e5] overflow-x-auto whitespace-pre [font-smooth:never] [-webkit-font-smoothing:none] m-0"
+        className="font-block text-[#e5e5e5] overflow-x-auto whitespace-pre m-0"
         style={{
           fontSize: 'var(--font-pixel-base)',
           lineHeight: 'calc(15 * var(--pixel))',

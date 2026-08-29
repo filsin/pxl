@@ -1,62 +1,23 @@
 /* Default component metrics live in the component layer so consumer-supplied
  * Tailwind utilities and direct style props can intentionally override them. */
 @layer components {
-  .pixel-paragraph {
-    line-height: calc(13 * var(--pixel));
+  /* Text owns semantic element defaults. Font size and line-height come from
+   * Tailwind's pixel-quantized text-* tokens; these rules only add behavior
+   * that cannot be expressed by a text utility alone. */
+  .pixel-text-flow {
     margin-bottom: calc(8 * var(--pixel));
   }
 
-  .pixel-heading[data-pixel-level="1"] {
-    font-size: var(--font-pixel-xl);
-    line-height: var(--leading-pixel-xl);
+  .pixel-text[data-pixel-element="h1"] {
     margin-bottom: calc(4 * var(--pixel));
   }
 
-  .pixel-heading[data-pixel-level="2"] {
-    font-size: var(--font-pixel-lg);
-    line-height: var(--leading-pixel-lg);
+  .pixel-text[data-pixel-element="h2"] {
     margin-bottom: calc(3 * var(--pixel));
   }
 
-  .pixel-heading[data-pixel-level="3"] {
-    font-size: var(--font-pixel-base);
-    line-height: var(--leading-pixel-base);
+  .pixel-text[data-pixel-element="h3"] {
     margin-bottom: calc(2 * var(--pixel));
-  }
-
-  .pixel-text[data-pixel-size="sm"] {
-    font-size: var(--font-pixel-base);
-    line-height: var(--leading-pixel-base);
-  }
-
-  .pixel-text[data-pixel-size="base"] {
-    font-size: var(--font-pixel-base);
-    line-height: var(--leading-pixel-base);
-  }
-
-  .pixel-text[data-pixel-size="lg"] {
-    font-size: var(--font-pixel-lg);
-    line-height: var(--leading-pixel-lg);
-  }
-
-  .pixel-text[data-pixel-size="xl"] {
-    font-size: var(--font-pixel-xl);
-    line-height: var(--leading-pixel-xl);
-  }
-
-  .pixel-body-text[data-pixel-size="sm"] {
-    font-size: calc(9 * var(--pixel));
-    line-height: calc(9 * var(--pixel));
-  }
-
-  .pixel-body-text[data-pixel-size="base"] {
-    font-size: calc(11 * var(--pixel));
-    line-height: calc(10 * var(--pixel));
-  }
-
-  .pixel-body-text[data-pixel-size="lg"] {
-    font-size: calc(12 * var(--pixel));
-    line-height: calc(12 * var(--pixel));
   }
 
   .pixel-button[data-pixel-size="sm"] {

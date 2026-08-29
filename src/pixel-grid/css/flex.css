@@ -57,24 +57,16 @@
   min-height: 0;
 }
 
-/* OreUI-style block controls. The active state changes paint, not layout. */
+/* OreUI-style block controls base display */
 .pixel-block-button {
   display: inline-flex;
   flex-direction: column;
-}
-
-.pixel-block-button>button:active {
-  transform: translateY(calc(2 * var(--pixel)));
 }
 
 .pixel-block-button__face,
 .pixel-block-button__layer,
 .pixel-block-button__extrusion {
   display: block;
-}
-
-.pixel-block-button>button:active .pixel-block-button__extrusion {
-  height: calc(1 * var(--pixel));
 }
 
 @layer components {

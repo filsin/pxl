@@ -28,25 +28,40 @@
 }
 
 @theme inline {
+    /* This drives spacing, sizing and numeric `leading-*` utilities. */
     --spacing: var(--pixel);
 
-    /* The defaults stay visually close to Tailwind while landing on P. */
+    --font-block: 'BlockFont', monospace;
+    --font-sans: 'Space Grotesk', sans-serif;
+    --font-inter: 'Space Grotesk', sans-serif;
+
+    /* Every built-in text size is an integer number of virtual pixels. */
     --text-xs: calc(8 * var(--pixel));
     --text-xs--line-height: calc(10 * var(--pixel));
-    --text-sm: calc(9 * var(--pixel));
+    --text-sm: calc(10 * var(--pixel));
     --text-sm--line-height: calc(12 * var(--pixel));
     --text-base: calc(11 * var(--pixel));
-    --text-base--line-height: calc(16 * var(--pixel));
+    --text-base--line-height: calc(18 * var(--pixel));
     --text-lg: calc(12 * var(--pixel));
     --text-lg--line-height: calc(18 * var(--pixel));
     --text-xl: calc(14 * var(--pixel));
     --text-xl--line-height: calc(18 * var(--pixel));
-    --text-2xl: calc(16 * var(--pixel));
-    --text-2xl--line-height: calc(20 * var(--pixel));
-    --text-3xl: calc(20 * var(--pixel));
-    --text-3xl--line-height: calc(24 * var(--pixel));
-    --text-4xl: calc(24 * var(--pixel));
-    --text-4xl--line-height: calc(30 * var(--pixel));
+    --text-2xl: calc(20 * var(--pixel));
+    --text-2xl--line-height: calc(22 * var(--pixel));
+    --text-3xl: calc(30 * var(--pixel));
+    --text-3xl--line-height: calc(32 * var(--pixel));
+    --text-4xl: calc(40 * var(--pixel));
+    --text-4xl--line-height: calc(44 * var(--pixel));
+    --text-5xl: calc(48 * var(--pixel));
+    --text-5xl--line-height: calc(52 * var(--pixel));
+    --text-6xl: calc(60 * var(--pixel));
+    --text-6xl--line-height: calc(64 * var(--pixel));
+    --text-7xl: calc(72 * var(--pixel));
+    --text-7xl--line-height: calc(76 * var(--pixel));
+    --text-8xl: calc(96 * var(--pixel));
+    --text-8xl--line-height: calc(100 * var(--pixel));
+    --text-9xl: calc(128 * var(--pixel));
+    --text-9xl--line-height: calc(132 * var(--pixel));
     --leading-snug: calc(11 * var(--pixel));
     --leading-relaxed: calc(18 * var(--pixel));
 }
@@ -109,6 +124,16 @@
     background-position:
         calc(-0.5 * var(--pixel-debug-line)) 0,
         0 calc(-0.5 * var(--pixel-debug-line));
+}
+
+/* BlockFont is a raster-like face. Keep browser text smoothing off wherever
+ * the font utility is used so every component shares the same glyph policy. */
+@layer components {
+    .font-block {
+        font-synthesis: none;
+        -webkit-font-smoothing: none;
+        -moz-osx-font-smoothing: grayscale;
+    }
 }
 
 /* At 2x density, half a CSS pixel is one physical pixel. Keeping the debug
@@ -257,6 +282,10 @@
 
 @utility gap-y-* {
     row-gap: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
+}
+
+@utility tracking-pixel {
+    letter-spacing: var(--pixel);
 }
 
 /* Pixel-art border radius via CSS masks (quantized stepped corners).

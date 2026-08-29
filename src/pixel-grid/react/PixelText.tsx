@@ -1,36 +1,26 @@
-import React from 'react'
+import { Text, type TextProps } from './Text'
 import { cn } from '../utils/cn'
 
-export interface PixelTextProps extends React.HTMLAttributes<HTMLSpanElement> {
-  children: React.ReactNode
-  size?: 'base' | 'lg' | 'xl'
+export interface PixelTextProps extends TextProps {
   bold?: boolean
   italic?: boolean
-  className?: string
 }
 
 export function PixelText({
-  children,
-  size = 'base',
   bold = false,
   italic = false,
   className,
-  style,
   ...props
 }: PixelTextProps) {
   return (
-    <span
+    <Text
+      {...props}
       className={cn(
-        'pixel-text font-block [font-smooth:never] [-webkit-font-smoothing:none]',
+        'font-block',
         bold && 'font-bold',
         italic && 'italic',
         className,
       )}
-      data-pixel-size={size}
-      style={style}
-      {...props}
-    >
-      {children}
-    </span>
+    />
   )
 }

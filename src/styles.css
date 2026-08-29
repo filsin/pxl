@@ -1,12 +1,6 @@
 @import "tailwindcss";
 @import "./pixel-grid/css/index.css";
 
-@theme inline {
-    --font-block: 'BlockFont', monospace;
-    --font-sans: 'Space Grotesk', sans-serif;
-    --font-inter: 'Space Grotesk', sans-serif;
-}
-
 @font-face {
     font-family: 'BlockFont';
     src: url('/generated/BlockFont-Regular.woff') format('woff'),
@@ -41,17 +35,6 @@
     font-weight: 700;
     font-style: italic;
     font-display: swap;
-}
-
-.font-block {
-    font-family: 'BlockFont', monospace;
-    -webkit-font-smoothing: none;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-.font-sans,
-.font-inter {
-    font-family: 'Space Grotesk', sans-serif;
 }
 
 html,

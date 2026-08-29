@@ -53,7 +53,7 @@ export function BlockCard({
   return (
     <div
       className={cn(
-        'pixel-block-card border-1 border-black font-block [font-smooth:never] [-webkit-font-smoothing:none]',
+        'pixel-block-card border-1 border-black font-block',
         'min-w-0',
         side === 'right' || side === 'left' ? 'flex flex-row' : 'flex flex-col',
         className
