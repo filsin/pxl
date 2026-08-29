@@ -331,11 +331,11 @@ function QuickstartSection() {
         </BlockCard>
       </section>
 
-      <PixelFrame radius="xs" borderColor="white" className="my-4">
+      <PixelFrame radius="md" borderColor="white" className="my-4">
         <img
           src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
           alt="Random Unsplash"
-          className="w-full h-auto block"
+          className="w-full h-50 object-cover block"
         />
       </PixelFrame>
     </>
