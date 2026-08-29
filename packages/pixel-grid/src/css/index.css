@@ -14,9 +14,9 @@
  * The application can still override --pixel on PixelCanvas when it needs a
  * different scale, but 1.5px is the stable default used by the design system.
  */
-/* Scan the emitted package modules so component-owned Tailwind classes are
- * generated for consumers after npm packing, without publishing source files
- * solely for Tailwind's scanner. */
+/* Scan the emitted package modules so component-owned Tailwind classes
+ * remain available after npm packing, without publishing source files solely
+ * for Tailwind's scanner. */
 @source "../../dist";
 
 :root {

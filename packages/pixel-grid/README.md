@@ -1,7 +1,8 @@
 # @pxl/pixel-grid
 
 The reusable part of `pxl`: React layout primitives, OreUI-inspired surfaces,
-the virtual pixel CSS entry point, BlockFont assets and the PixelBlast effect.
+the virtual pixel CSS entry point, the metric-stable BlockFont TTF assets and
+the PixelBlast effect.
 
 ## Install
 

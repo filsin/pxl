@@ -1,14 +1,6 @@
 /* Default component metrics live in the component layer so consumer-supplied
  * Tailwind utilities and direct style props can intentionally override them. */
 @layer components {
-  /* Button labels have intrinsic glyph advances. The outer control owns a
-   * snapped width so strict alignment measures the control, not a fraction
-   * left behind by the text run. */
-  .pixel-button {
-    width: max-content;
-    width: calc-size(max-content, round(up, size, var(--pixel)));
-  }
-
   /* Text owns semantic element defaults. Font size and line-height come from
    * Tailwind's pixel-quantized text-* tokens; these rules only add behavior
    * that cannot be expressed by a text utility alone. */
@@ -82,8 +74,6 @@
   }
 
   .pixel-code[data-pixel-code-mode="block"] {
-    width: max-content;
-    width: calc-size(max-content, round(up, size, var(--pixel)));
     margin-inline: 0;
   }
 

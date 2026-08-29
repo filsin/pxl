@@ -70,19 +70,6 @@
 }
 
 @layer components {
-  /* Intrinsic labels can have fractional glyph advances. Snap the outer
-   * surface upward so it never clips a label, then let the button fill that
-   * resolved width. The max-content declaration is the fallback for engines
-   * that do not implement calc-size() yet. */
-  .pixel-block-button {
-    width: max-content;
-    width: calc-size(max-content, round(up, size, var(--pixel)));
-  }
-
-  .pixel-block-button > button {
-    width: 100%;
-  }
-
   .pixel-card {
     padding: var(--pixel-card-padding, 0px);
   }

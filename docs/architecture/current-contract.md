@@ -10,7 +10,7 @@ while the laboratory evolves.
 
 - `src/react/` contains layout primitives, typography and visual components.
 - `src/css/` contains the Tailwind v4 entry point and its specialized stylesheets.
-- `fonts/` contains the BlockFont assets shipped by the package.
+- `fonts/` contains the metric-stable BlockFont TTF assets shipped by the package.
 - `src/utils/cn.ts` is the single class-merging helper used by components.
 
 `apps/docs` owns only the application shell, route composition, documentation
@@ -30,6 +30,11 @@ The CSS package is responsible for:
 - rounding Grid and distributed Row/Column tracks with `round(down, …)`;
 - defining the debug overlay on the virtual-pixel boundaries;
 - keeping BlockFont smoothing policy centralized in `.font-block`.
+
+The BlockFont TTF files are part of the visual contract. Do not replace them
+with a converted webfont format without comparing the archive screenshot and
+intrinsic text widths: a font with the same CSS size can still produce a
+different pixel scale.
 
 Do not add an isolated `text-[calc(...)]`, `leading-[calc(...)]` or smoothing
 recipe to a component when the behavior belongs to the package contract. Add a

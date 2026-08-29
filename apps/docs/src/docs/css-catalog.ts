@@ -60,7 +60,7 @@ export const cssFiles: CssFileDoc[] = [
     slug: 'fonts',
     name: 'fonts.css',
     path: 'src/css/fonts.css',
-    summary: 'Enregistre les quatre variantes WOFF de BlockFont fournies par le package.',
+    summary: 'Enregistre les quatre variantes TTF de BlockFont fournies par le package.',
     responsibilities: [
       'Expose BlockFont en regular, italic, bold et bold italic.',
       'Garde les fichiers de police avec la librairie au lieu de les laisser dans public/.',
