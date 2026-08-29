@@ -227,7 +227,7 @@ export function SidebarViewport({ className, ...props }: ScrollAreaProps) {
       }
       {...props}
     >
-      <ScrollViewport className="p-4 overscroll-contain mask-[linear-gradient(to_bottom,transparent,white_12px,white_calc(100%-12px),transparent)]">
+      <ScrollViewport className="pxl-sidebar-viewport p-5 overscroll-contain mask-[linear-gradient(to_bottom,transparent,white_12px,white_calc(100%-12px),transparent)]">
         {props.children}
       </ScrollViewport>
     </ScrollArea>

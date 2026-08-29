@@ -19,6 +19,7 @@ import {
 import { useTreePath } from '@fumadocs/base-ui/contexts/tree';
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '../../../../components/ui/collapsible';
 import { useDocsLayout } from '../..';
+import { BlockCard, PixelText } from '@pxl/pixel-grid';
 
 export type TOCProviderProps = Base.TOCProviderProps;
 
@@ -62,27 +63,34 @@ export function TOC({ container, header, footer, style = 'normal', list }: TOCPr
       id="nd-toc"
       {...container}
       className={cn(
-        'sticky top-(--fd-docs-row-1) h-[calc(var(--fd-docs-height)-var(--fd-docs-row-1))] flex flex-col [grid-area:toc] w-(--fd-toc-width) pt-12 pe-4 pb-2 xl:layout:[--fd-toc-width:268px] max-xl:hidden',
+        'sticky top-(--fd-docs-row-2) h-[calc(var(--fd-docs-height)-var(--fd-docs-row-2))] [grid-area:toc] w-(--fd-toc-width) py-8 ps-4 pe-0 max-xl:hidden',
         container?.className,
       )}
     >
-      {header}
-      <h3
-        id="toc-title"
-        className="inline-flex items-center gap-1.5 text-sm text-fd-muted-foreground"
-      >
-        <Text className="size-4" />
-        {t('On this page')}
-      </h3>
-      <Base.TOCScrollArea className="ms-px">
-        <TOCItems {...list}>
-          {items.length === 0 && <TOCEmpty />}
-          {items.map((item) => (
-            <TOCItem key={item.url} item={item} />
-          ))}
-        </TOCItems>
-      </Base.TOCScrollArea>
-      {footer}
+      <BlockCard side="right" variant="dark" padding="p-5" className="pxl-toc-card max-h-full w-full">
+        <div className="flex min-h-0 flex-col">
+          {header}
+          <PixelText
+            as="h3"
+            id="toc-title"
+            size="sm"
+            bold
+            className="pixel-border-dashed-b [--pixel-dash-color:#444444] mb-4 inline-flex items-center gap-2 pb-3 leading-12 tracking-pixel text-white"
+          >
+            <Text className="size-7" />
+            {t('On this page')}
+          </PixelText>
+          <Base.TOCScrollArea className="pxl-toc-scroll ms-0">
+            <TOCItems {...list}>
+              {items.length === 0 && <TOCEmpty />}
+              {items.map((item) => (
+                <TOCItem key={item.url} item={item} />
+              ))}
+            </TOCItems>
+          </Base.TOCScrollArea>
+          {footer}
+        </div>
+      </BlockCard>
     </div>
   );
 }

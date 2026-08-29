@@ -22,18 +22,22 @@ export function Container(props: ComponentProps<'div'>) {
       {...props}
       style={
         {
-          gridTemplate: `"sidebar sidebar header toc toc"
+          gridTemplate: `"header header header header header"
 "sidebar sidebar toc-popover toc toc"
 "sidebar sidebar main toc toc" 1fr / minmax(min-content, 1fr) var(--fd-sidebar-col) minmax(0, calc(var(--fd-layout-width,97rem) - var(--fd-sidebar-width) - var(--fd-toc-width))) var(--fd-toc-width) minmax(min-content, 1fr)`,
-          '--fd-docs-row-1': 'var(--fd-banner-height, 0px)',
+          '--fd-docs-row-1': '0px',
           '--fd-docs-row-2': 'calc(var(--fd-docs-row-1) + var(--fd-header-height))',
           '--fd-docs-row-3': 'calc(var(--fd-docs-row-2) + var(--fd-toc-popover-height))',
           '--fd-sidebar-col': collapsed ? '0px' : 'var(--fd-sidebar-width)',
+          '--fd-header-height': 'calc(52 * var(--pixel))',
+          '--fd-sidebar-width': 'calc(176 * var(--pixel))',
+          '--fd-toc-width': 'calc(164 * var(--pixel))',
+          '--fd-layout-width': 'calc(1024 * var(--pixel))',
           ...props.style,
         } as object
       }
       className={cn(
-        'grid overflow-x-clip min-h-(--fd-docs-height) [--fd-docs-height:100dvh] [--fd-header-height:0px] [--fd-toc-popover-height:0px] [--fd-sidebar-width:0px] [--fd-toc-width:0px] data-[column-changed=true]:transition-[grid-template-columns]',
+        'pxl-docs-layout relative z-10 grid min-h-(--fd-docs-height) overflow-x-clip [--fd-docs-height:100dvh] [--fd-toc-popover-height:0px] data-[column-changed=true]:transition-[grid-template-columns]',
         props.className,
       )}
     >

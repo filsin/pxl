@@ -69,14 +69,14 @@ export function TOCItems({ ref, className, thumbBox = true, children, ...props }
       if (item._step !== undefined) {
         output.push(
           <g key={i} transform={`translate(${x}, ${(top + bottom) / 2})`}>
-            <circle cx="0" cy="0" r="8" className="fill-fd-primary" />
+            <circle cx="0" cy="0" r="8" className="fill-white" />
             <text
               cx="0"
               cy="0"
               textAnchor="middle"
               alignmentBaseline="central"
               dominantBaseline="middle"
-              className="fill-fd-primary-foreground font-medium text-xs leading-none font-mono rtl:-scale-x-100"
+              className="fill-black font-block text-xs leading-none rtl:-scale-x-100"
             >
               {item._step}
             </text>
@@ -88,7 +88,7 @@ export function TOCItems({ ref, className, thumbBox = true, children, ...props }
     }
 
     output.unshift(
-      <path key="path" d={d} className="stroke-fd-primary" strokeWidth="1" fill="none" />,
+      <path key="path" d={d} className="stroke-white" strokeWidth="1.5" fill="none" />,
     );
 
     const itemLineLengths: [top: number, bottom: number][] = [];
@@ -225,7 +225,7 @@ function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: b
       </svg>
       {thumbBox && (
         <div
-          className="absolute left-0 size-1 bg-fd-primary rounded-full [offset-distance:var(--offset-distance,0)] opacity-(--opacity,0) transition-[opacity,offset-distance]"
+          className="absolute left-0 size-2 bg-white [offset-distance:var(--offset-distance,0)] opacity-(--opacity,0) transition-[opacity,offset-distance]"
           style={{
             offsetPath: `path("${computed.d}")`,
           }}
@@ -283,7 +283,7 @@ export function TOCItem({
               stroke="black"
               strokeWidth="1"
               fill="none"
-              className="stroke-fd-foreground/10"
+              className="stroke-[#444444]"
             />
           )}
           <line
@@ -292,18 +292,18 @@ export function TOCItem({
             x2={l1 + 0.5}
             y2="100%"
             strokeWidth="1"
-            className="stroke-fd-foreground/10"
+            className="stroke-[#444444]"
           />
           {item._step !== undefined && (
             <g transform={`translate(${l1 + 0.5}, ${l1 === l2 ? '3' : '6'})`}>
-              <circle cx="0" cy="50%" r="8" className="fill-fd-muted" />
+              <circle cx="0" cy="50%" r="8" className="fill-[#242424]" />
               <text
                 x="0"
                 y="50%"
                 textAnchor="middle"
                 alignmentBaseline="central"
                 dominantBaseline="middle"
-                className="fill-fd-muted-foreground font-medium text-xs leading-none font-mono rtl:-scale-x-100"
+                className="fill-[#a3a3a3] font-block text-xs leading-none rtl:-scale-x-100"
               >
                 {item._step}
               </text>
@@ -319,7 +319,7 @@ export function TOCItem({
       href={item.url}
       {...props}
       className={cn(
-        'prose relative py-1.5 text-sm scroll-m-4 text-fd-muted-foreground hover:text-fd-accent-foreground transition-colors wrap-anywhere data-[active=true]:text-fd-primary',
+        'relative scroll-m-4 py-2 font-block text-sm text-[#888888] transition-colors wrap-anywhere hover:text-white data-[active=true]:font-bold data-[active=true]:text-white',
         isFirst && 'pt-0',
         isLast && 'pb-0',
         props.className,

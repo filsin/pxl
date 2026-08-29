@@ -15,8 +15,8 @@ export function Container(props: ComponentProps<'article'>) {
         data-full={full}
         {...props}
         className={cn(
-          'flex flex-col min-w-0 w-full max-w-[900px] px-4 py-6 gap-4 md:px-6 md:pt-8 xl:px-8 xl:pt-14',
-          full && 'max-w-[1168px]',
+          'flex min-w-0 w-full max-w-[calc(507*var(--pixel))] flex-col gap-5 px-5 py-10 md:px-8 md:pt-12 xl:px-10',
+          full && 'max-w-[calc(778*var(--pixel))]',
           props.className,
         )}
       >

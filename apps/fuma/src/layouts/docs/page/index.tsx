@@ -177,7 +177,7 @@ export function EditOnGitHub(props: ComponentProps<'a'>) {
  */
 export function DocsBody({ children, className, ...props }: ComponentProps<'div'>) {
   return (
-    <div {...props} className={cn('prose flex-1', className)}>
+    <div {...props} className={cn('prose pxl-prose flex-1', className)}>
       {children}
     </div>
   );
@@ -188,7 +188,7 @@ export function DocsDescription({ children, className, ...props }: ComponentProp
   if (children === undefined) return null;
 
   return (
-    <p {...props} className={cn('mb-8 text-lg text-fd-muted-foreground', className)}>
+    <p {...props} className={cn('mb-6 text-base leading-18 text-[#a3a3a3]', className)}>
       {children}
     </p>
   );
@@ -196,7 +196,7 @@ export function DocsDescription({ children, className, ...props }: ComponentProp
 
 export function DocsTitle({ children, className, ...props }: ComponentProps<'h1'>) {
   return (
-    <h1 {...props} className={cn('text-[1.75em] font-semibold', className)}>
+    <h1 {...props} className={cn('font-block text-3xl font-normal tracking-normal text-white', className)}>
       {children}
     </h1>
   );

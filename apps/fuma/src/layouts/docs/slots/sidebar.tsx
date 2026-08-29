@@ -19,18 +19,19 @@ import { usePathname } from 'fumadocs-core/framework';
 import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/popover';
 import Link from 'fumadocs-core/link';
 import { useTreePath } from '@fumadocs/base-ui/contexts/tree';
+import { BlockCard } from '@pxl/pixel-grid';
 
 const itemVariants = cva(
-  'relative flex flex-row items-center gap-2 rounded-lg p-2 text-start text-fd-muted-foreground wrap-anywhere [&_svg]:size-4 [&_svg]:shrink-0',
+  'relative flex flex-row items-center gap-2 border-l-2 border-solid border-transparent px-3 py-2 font-block text-sm text-start text-[#a3a3a3] wrap-anywhere [&_svg]:size-7 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        link: 'transition-colors hover:bg-fd-accent/50 hover:text-fd-accent-foreground/80 hover:transition-none data-[active=true]:bg-fd-primary/10 data-[active=true]:text-fd-primary data-[active=true]:hover:transition-colors',
+        link: 'transition-colors hover:bg-[#222222] hover:text-white data-[active=true]:border-l-white data-[active=true]:bg-[#1e1e1e] data-[active=true]:font-bold data-[active=true]:text-white',
         button:
-          'transition-colors hover:bg-fd-accent/50 hover:text-fd-accent-foreground/80 hover:transition-none',
+          'font-bold text-white transition-colors hover:bg-[#222222]',
       },
       highlight: {
-        true: "data-[active=true]:before:content-[''] data-[active=true]:before:bg-fd-primary data-[active=true]:before:absolute data-[active=true]:before:w-px data-[active=true]:before:inset-y-2.5 data-[active=true]:before:inset-s-2.5",
+        true: '',
       },
     },
   },
@@ -66,7 +67,7 @@ export function Sidebar({ footer, banner, collapsible = true, components, ...res
   const iconLinks = menuItems.filter((item) => item.type === 'icon');
   const viewport = (
     <Base.SidebarViewport>
-      <div className="flex flex-col gap-0.5">
+      <div className="flex flex-col gap-1">
         {menuItems
           .filter((v) => v.type !== 'icon')
           .map((item, i, list) => (
@@ -81,9 +82,9 @@ export function Sidebar({ footer, banner, collapsible = true, components, ...res
     <>
       <SidebarContent {...rest}>
         <div className="flex flex-col gap-3 p-4 pb-2">
-          <div className="flex">
+          <div className="flex justify-end">
             {slots.navTitle && (
-              <slots.navTitle className="inline-flex text-[0.9375rem] items-center gap-2.5 font-medium me-auto" />
+              <slots.navTitle className="sr-only" />
             )}
             {nav?.children}
             {collapsible && (
@@ -207,7 +208,7 @@ function SidebarContent({ ref: refProp, className, children, ...props }: Compone
         <>
           <div
             data-sidebar-placeholder=""
-            className="sticky top-(--fd-docs-row-1) z-20 [grid-area:sidebar] pointer-events-none *:pointer-events-auto h-[calc(var(--fd-docs-height)-var(--fd-docs-row-1))] md:layout:[--fd-sidebar-width:268px] max-md:hidden"
+            className="sticky top-(--fd-docs-row-2) z-20 [grid-area:sidebar] pointer-events-none *:pointer-events-auto h-[calc(var(--fd-docs-height)-var(--fd-docs-row-2))] max-md:hidden"
           >
             {collapsed && <div className="absolute inset-s-0 inset-y-0 w-4" {...rest} />}
             <aside
@@ -216,9 +217,9 @@ function SidebarContent({ ref: refProp, className, children, ...props }: Compone
               data-collapsed={collapsed}
               data-hovered={collapsed && hovered}
               className={cn(
-                'absolute flex flex-col w-full inset-s-0 inset-y-0 items-end bg-fd-card text-sm border-e duration-250 *:w-(--fd-sidebar-width)',
+                'pxl-sidebar-shell absolute inset-s-0 inset-y-0 flex w-full flex-col items-end text-sm duration-250 *:w-(--fd-sidebar-width)',
                 collapsed && [
-                  'inset-y-2 rounded-xl transition-transform border w-(--fd-sidebar-width)',
+                  'inset-y-4 w-(--fd-sidebar-width) transition-transform',
                   hovered
                     ? 'shadow-lg translate-x-2 rtl:-translate-x-2'
                     : '-translate-x-(--fd-sidebar-width) rtl:translate-x-full',
@@ -231,7 +232,11 @@ function SidebarContent({ ref: refProp, className, children, ...props }: Compone
               {...props}
               {...rest}
             >
-              {children}
+              <BlockCard side="left" variant="dark" padding="p-0" className="pxl-sidebar-card">
+                <div className="pxl-sidebar-card-content flex min-h-0 flex-1 flex-col">
+                  {children}
+                </div>
+              </BlockCard>
             </aside>
           </div>
           <div
@@ -287,7 +292,7 @@ function SidebarSeparator({ className, style, children, ...props }: ComponentPro
   return (
     <Base.SidebarSeparator
       className={cn(
-        'inline-flex items-center gap-2 mb-1 px-2 mt-6 empty:mb-0 [&_svg]:size-4 [&_svg]:shrink-0',
+        'pixel-border-dashed-b [--pixel-dash-color:#444444] mb-3 mt-8 inline-flex items-center gap-2 px-3 pb-3 font-block text-sm font-bold leading-12 tracking-pixel text-white empty:mb-0 [&_svg]:size-7 [&_svg]:shrink-0',
         depth === 0 && 'first:mt-0',
         className,
       )}
@@ -383,9 +388,8 @@ function SidebarFolderContent({
     <Base.SidebarFolderContent
       className={(state) =>
         cn(
-          'relative flex flex-col gap-0.5 pt-0.5',
-          depth === 1 &&
-            "before:content-[''] before:absolute before:w-px before:inset-y-1 before:bg-fd-border before:inset-s-2.5",
+          'relative flex flex-col gap-1 pt-1',
+          depth === 1 && 'pixel-dashed-l',
           typeof className === 'function' ? className(state) : className,
         )
       }

@@ -9,6 +9,7 @@ import Link from 'fumadocs-core/link';
 import type * as PageTree from 'fumadocs-core/page-tree';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { type ComponentProps, useMemo } from 'react';
+import { BlockCard } from '@pxl/pixel-grid';
 
 type Item = Pick<PageTree.Item, 'name' | 'description' | 'url'>;
 
@@ -41,7 +42,7 @@ export function Footer({ items, children, className, ...props }: FooterProps) {
     <>
       <div
         className={cn(
-          '@container grid gap-4',
+          '@container mt-8 grid gap-6',
           previous && next ? 'grid-cols-2' : 'grid-cols-1',
           className,
         )}
@@ -63,22 +64,31 @@ function FooterItem({ item, index }: { item: Item; index: 0 | 1 }) {
     <Link
       href={item.url}
       className={cn(
-        'flex flex-col gap-2 rounded-lg border p-4 text-sm transition-colors hover:bg-fd-accent/80 hover:text-fd-accent-foreground @max-lg:col-span-full',
+        'group block text-sm @max-lg:col-span-full',
         index === 1 && 'text-end',
       )}
     >
-      <div
-        className={cn(
-          'inline-flex items-center gap-1.5 font-medium',
-          index === 1 && 'flex-row-reverse',
-        )}
+      <BlockCard
+        side={index === 0 ? 'left' : 'right'}
+        variant="dark"
+        padding="p-5"
+        className="h-full transition-colors group-hover:[&_.pixel-block-card__face]:bg-[#303030]"
       >
-        <Icon className="-mx-1 size-4 shrink-0 rtl:rotate-180" />
-        <p>{item.name}</p>
-      </div>
-      <p className="text-fd-muted-foreground truncate">
-        {item.description ?? (index === 0 ? t('Previous Page') : t('Next Page'))}
-      </p>
+        <div className="flex flex-col gap-2">
+          <div
+            className={cn(
+              'inline-flex items-center gap-2 font-block font-bold text-white',
+              index === 1 && 'flex-row-reverse',
+            )}
+          >
+            <Icon className="size-7 shrink-0 rtl:rotate-180" />
+            <p>{item.name}</p>
+          </div>
+          <p className="truncate text-xs text-[#888888]">
+            {item.description ?? (index === 0 ? t('Previous Page') : t('Next Page'))}
+          </p>
+        </div>
+      </BlockCard>
     </Link>
   );
 }
