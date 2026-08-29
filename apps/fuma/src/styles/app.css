@@ -5,7 +5,7 @@
 
 :root {
   color-scheme: light;
-  --pxl-bg: #ffffff;
+  --pxl-bg: #F1FDFA;
   --pxl-surface: #d1d2d4;
   --pxl-surface-deep: #f2f2f2;
   --pxl-line: #b6b7b9;
@@ -100,7 +100,7 @@ html {
   background: var(--pxl-bg);
 }
 
-html > body[data-scroll-locked] {
+html>body[data-scroll-locked] {
   margin-right: 0 !important;
   --removed-body-scroll-bar-size: 0px !important;
 }
@@ -253,7 +253,7 @@ a {
   margin-inline: 0;
 }
 
-.pxl-sidebar-card > .pixel-block-card__face {
+.pxl-sidebar-card>.pixel-block-card__face {
   display: flex;
   min-height: 0;
   flex: 1;
@@ -302,8 +302,8 @@ a {
   border-radius: 0;
 }
 
-#nd-sidebar [data-search-full] > div,
-#nd-sidebar-mobile [data-search-full] > div {
+#nd-sidebar [data-search-full]>div,
+#nd-sidebar-mobile [data-search-full]>div {
   gap: calc(2 * var(--pixel));
 }
 
@@ -320,7 +320,7 @@ a {
 
 /* Right table of contents -------------------------------------------------- */
 
-.pxl-toc-card > .pixel-block-card__face {
+.pxl-toc-card>.pixel-block-card__face {
   min-height: 0;
   overflow: hidden;
 }
@@ -338,7 +338,7 @@ a {
   --fd-toc-width: calc(164 * var(--pixel));
 }
 
-[data-toc-popover] > header {
+[data-toc-popover]>header {
   border-bottom: var(--pixel) solid var(--pxl-line);
   border-radius: 0;
   background-color: var(--pxl-header-bg);
@@ -362,7 +362,7 @@ a {
   border-radius: 0;
 }
 
-#nd-page > div > button {
+#nd-page>div>button {
   min-height: calc(20 * var(--pixel));
   border: var(--pixel) solid var(--pxl-line);
   background: var(--pxl-surface-deep);
@@ -398,7 +398,7 @@ a {
   color: var(--pxl-heading);
 }
 
-.pxl-prose :where(h1, h2, h3, h4, h5, h6) > a {
+.pxl-prose :where(h1, h2, h3, h4, h5, h6)>a {
   color: inherit;
 }
 
@@ -444,17 +444,15 @@ a {
   scroll-margin-top: calc(76 * var(--pixel));
 }
 
-.pxl-prose > h2 {
+.pxl-prose>h2 {
   margin-top: calc(26 * var(--pixel));
   padding-top: calc(18 * var(--pixel));
   border-top: var(--pixel) solid transparent;
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--pxl-dash) 0,
-    var(--pxl-dash) calc(5 * var(--pixel)),
-    transparent calc(5 * var(--pixel)),
-    transparent calc(8 * var(--pixel))
-  );
+  background-image: repeating-linear-gradient(to right,
+      var(--pxl-dash) 0,
+      var(--pxl-dash) calc(5 * var(--pixel)),
+      transparent calc(5 * var(--pixel)),
+      transparent calc(8 * var(--pixel)));
   background-position: top left;
   background-size: 100% var(--pixel);
   background-repeat: no-repeat;
@@ -537,14 +535,14 @@ a {
   border-inline-end: 0;
 }
 
-.pxl-prose > a:has(> h3) {
+.pxl-prose>a:has(> h3) {
   border: var(--pixel) solid var(--pxl-prose-code-border);
   border-radius: 0;
   background: var(--pxl-surface);
   box-shadow: calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0 var(--pxl-prose-shadow);
 }
 
-.pxl-prose > a:has(> h3):hover {
+.pxl-prose>a:has(> h3):hover {
   background: var(--pxl-hover);
   color: var(--pxl-heading);
 }
@@ -554,7 +552,7 @@ a {
 /* Keep the correction at the shared control boundary: 16vp doubles the
  * previous 8vp override for every dialog, menu, and icon-only button without
  * touching individual icon call sites. */
-.pxl-docs-layout button > svg,
+.pxl-docs-layout button>svg,
 [role='dialog'] svg,
 #fd-search-dialog-content svg {
   width: var(--pxl-control-icon-size);
@@ -563,14 +561,14 @@ a {
 
 /* The navbar search control is intentionally smaller than the shared icon
  * baseline so its 21px loupe fits the 30px theme button height. */
-#nd-subnav .pxl-search-trigger > svg {
+#nd-subnav .pxl-search-trigger>svg {
   width: calc(14 * var(--pixel));
   height: calc(14 * var(--pixel));
 }
 
 [role='dialog'],
 [data-popup-open],
-[data-radix-popper-content-wrapper] > * {
+[data-radix-popper-content-wrapper]>* {
   border-radius: 0;
 }
 

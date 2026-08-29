@@ -63,7 +63,7 @@ function PixelBlastBackground() {
     <PixelBlast
       variant="square"
       pixelSize={1}
-      color={resolvedTheme === 'light' ? '#ADADAD' : '#444444'}
+      color={resolvedTheme === 'light' ? '#009688' : '#444444'}
       patternScale={3}
       patternDensity={1.2}
       speed={0}
