@@ -188,7 +188,7 @@ export function DocsDescription({ children, className, ...props }: ComponentProp
   if (children === undefined) return null;
 
   return (
-    <p {...props} className={cn('mb-6 text-base leading-18 text-[#a3a3a3]', className)}>
+    <p {...props} className={cn('mb-6 text-base leading-18 text-[var(--pxl-muted)]', className)}>
       {children}
     </p>
   );
@@ -196,7 +196,10 @@ export function DocsDescription({ children, className, ...props }: ComponentProp
 
 export function DocsTitle({ children, className, ...props }: ComponentProps<'h1'>) {
   return (
-    <h1 {...props} className={cn('font-block text-3xl font-normal tracking-normal text-white', className)}>
+    <h1
+      {...props}
+      className={cn('font-block text-3xl font-normal tracking-normal text-[var(--pxl-heading)]', className)}
+    >
       {children}
     </h1>
   );

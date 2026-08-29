@@ -10,6 +10,7 @@ import type * as PageTree from 'fumadocs-core/page-tree';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { type ComponentProps, useMemo } from 'react';
 import { BlockCard } from '@pxl/pixel-grid';
+import { useTheme } from 'next-themes';
 
 type Item = Pick<PageTree.Item, 'name' | 'description' | 'url'>;
 
@@ -58,6 +59,7 @@ export function Footer({ items, children, className, ...props }: FooterProps) {
 
 function FooterItem({ item, index }: { item: Item; index: 0 | 1 }) {
   const t = useTranslations({ note: 'pagination' });
+  const { resolvedTheme } = useTheme();
   const Icon = index === 0 ? ChevronLeft : ChevronRight;
 
   return (
@@ -70,21 +72,21 @@ function FooterItem({ item, index }: { item: Item; index: 0 | 1 }) {
     >
       <BlockCard
         side={index === 0 ? 'left' : 'right'}
-        variant="dark"
+        variant={resolvedTheme === 'light' ? 'white' : 'dark'}
         padding="p-5"
-        className="h-full transition-colors group-hover:[&_.pixel-block-card__face]:bg-[#303030]"
+        className="h-full transition-colors group-hover:[&_.pixel-block-card__face]:bg-[var(--pxl-hover)]"
       >
         <div className="flex flex-col gap-2">
           <div
             className={cn(
-              'inline-flex items-center gap-2 font-block font-bold text-white',
+              'inline-flex items-center gap-2 font-block font-bold text-[var(--pxl-heading)]',
               index === 1 && 'flex-row-reverse',
             )}
           >
             <Icon className="size-7 shrink-0 rtl:rotate-180" />
             <p>{item.name}</p>
           </div>
-          <p className="truncate text-xs text-[#888888]">
+          <p className="truncate text-xs text-[var(--pxl-muted)]">
             {item.description ?? (index === 0 ? t('Previous Page') : t('Next Page'))}
           </p>
         </div>

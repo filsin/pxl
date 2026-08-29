@@ -54,7 +54,7 @@ function Content({ path, markdownUrl }: { path: string; markdownUrl: string }) {
     <DocsPage toc={toc}>
       <DocsTitle>{page.title}</DocsTitle>
       <DocsDescription>{page.description}</DocsDescription>
-      <div className="pixel-border-dashed-b [--pixel-dash-color:#444444] -mt-2 flex flex-row items-center gap-3 pb-6">
+      <div className="pixel-border-dashed-b [--pixel-dash-color:var(--pxl-dash)] -mt-2 flex flex-row items-center gap-3 pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover
           markdownUrl={markdownUrl}

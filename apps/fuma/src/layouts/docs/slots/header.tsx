@@ -29,7 +29,7 @@ export function Header(props: ComponentProps<'header'>) {
       <Row justify="between" align="start" className="pxl-shell-inner h-full w-full">
         <div className="flex min-w-0 items-center gap-6">
           {slots.navTitle && (
-            <slots.navTitle className="pxl-brand inline-flex items-center font-block text-2xl font-bold text-white" />
+            <slots.navTitle className="pxl-brand inline-flex items-center font-block text-2xl font-bold text-[var(--pxl-heading)]" />
           )}
           {nav?.children}
         </div>
@@ -37,7 +37,7 @@ export function Header(props: ComponentProps<'header'>) {
         <nav aria-label="Primary" className="mt-2 flex items-center gap-6 lg:gap-7">
           <Link
             href="/docs"
-            className="hidden font-block text-sm font-bold text-white transition-colors hover:text-white sm:inline-flex"
+            className="hidden font-block text-sm font-bold text-[var(--pxl-heading)] transition-colors hover:text-[var(--pxl-heading)] sm:inline-flex"
           >
             Docs
           </Link>
@@ -45,7 +45,7 @@ export function Header(props: ComponentProps<'header'>) {
             href="https://github.com/filsin/pxl"
             target="_blank"
             rel="noreferrer noopener"
-            className="hidden items-center gap-2 font-block text-sm text-[#888888] transition-colors hover:text-white lg:inline-flex"
+            className="hidden items-center gap-2 font-block text-sm text-[var(--pxl-muted)] transition-colors hover:text-[var(--pxl-heading)] lg:inline-flex"
           >
             GitHub <span aria-hidden="true">↗</span>
           </a>

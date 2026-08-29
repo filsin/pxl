@@ -20,6 +20,7 @@ import { useTreePath } from '@fumadocs/base-ui/contexts/tree';
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '../../../../components/ui/collapsible';
 import { useDocsLayout } from '../..';
 import { BlockCard, PixelText } from '@pxl/pixel-grid';
+import { useTheme } from 'next-themes';
 
 export type TOCProviderProps = Base.TOCProviderProps;
 
@@ -52,6 +53,7 @@ export type TOCProps = {
 export function TOC({ container, header, footer, style = 'normal', list }: TOCProps) {
   const t = useTranslations({ note: 'table of contents' });
   const items = Base.useTOCItems();
+  const { resolvedTheme } = useTheme();
   const { TOCItems, TOCEmpty, TOCItem } = style === 'clerk' ? TocClerk : TocDefault;
 
   if (items.length === 0 && !header && !footer) {
@@ -67,7 +69,12 @@ export function TOC({ container, header, footer, style = 'normal', list }: TOCPr
         container?.className,
       )}
     >
-      <BlockCard side="right" variant="dark" padding="p-5" className="pxl-toc-card max-h-full w-full">
+      <BlockCard
+        side="right"
+        variant={resolvedTheme === 'light' ? 'white' : 'dark'}
+        padding="p-5"
+        className="pxl-toc-card max-h-full w-full"
+      >
         <div className="flex min-h-0 flex-col">
           {header}
           <PixelText
@@ -75,7 +82,7 @@ export function TOC({ container, header, footer, style = 'normal', list }: TOCPr
             id="toc-title"
             size="sm"
             bold
-            className="pixel-border-dashed-b [--pixel-dash-color:#444444] mb-4 inline-flex items-center gap-2 pb-3 leading-12 tracking-pixel text-white"
+            className="pixel-border-dashed-b [--pixel-dash-color:var(--pxl-dash)] mb-4 inline-flex items-center gap-2 pb-3 leading-12 tracking-pixel text-[var(--pxl-heading)]"
           >
             <Text className="size-9" />
             {t('On this page')}

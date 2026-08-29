@@ -4,6 +4,7 @@ import appCss from '@/styles/app.css?url';
 import { RootProvider } from '@fumadocs/base-ui/provider/tanstack';
 import SearchDialog from '@/components/search';
 import { PixelBlast, PixelCanvas } from '@pxl/pixel-grid';
+import { useTheme } from 'next-themes';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -43,24 +44,32 @@ function RootComponent() {
         <HeadContent />
       </head>
       <body>
-        <PixelCanvas pixelSize={1.5} className="min-h-screen bg-[#1a1a1a] text-[#e5e5e5]">
-          <PixelBlast
-            variant="square"
-            pixelSize={1}
-            color="#444444"
-            patternScale={3}
-            patternDensity={1.2}
-            speed={0}
-            antialias={false}
-            edgeFade={0}
-            className="pxl-background-shader"
-          />
+        <PixelCanvas pixelSize={1.5} className="min-h-screen bg-[var(--pxl-bg)] text-[var(--pxl-copy)]">
           <RootProvider search={{ SearchDialog }}>
+            <PixelBlastBackground />
             <Outlet />
           </RootProvider>
         </PixelCanvas>
         <Scripts />
       </body>
     </html>
+  );
+}
+
+function PixelBlastBackground() {
+  const { resolvedTheme } = useTheme();
+
+  return (
+    <PixelBlast
+      variant="square"
+      pixelSize={1}
+      color={resolvedTheme === 'light' ? '#ADADAD' : '#444444'}
+      patternScale={3}
+      patternDensity={1.2}
+      speed={0}
+      antialias={false}
+      edgeFade={0}
+      className="pxl-background-shader"
+    />
   );
 }

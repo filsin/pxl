@@ -18,15 +18,16 @@ import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/
 import Link from 'fumadocs-core/link';
 import { useTreePath } from '@fumadocs/base-ui/contexts/tree';
 import { BlockCard } from '@pxl/pixel-grid';
+import { useTheme } from 'next-themes';
 
 const itemVariants = cva(
-  'relative flex flex-row items-center gap-4 border-l-2 border-solid border-transparent px-3 py-2 font-block text-sm text-start text-[#a3a3a3] wrap-anywhere [&_svg]:ml-4 [&_svg]:size-10.5 [&_svg]:shrink-0',
+  'relative flex flex-row items-center gap-4 border-l-2 border-solid border-transparent px-3 py-2 font-block text-sm text-start text-[var(--pxl-muted)] wrap-anywhere [&_svg]:ml-4 [&_svg]:size-10.5 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        link: 'transition-colors hover:bg-[#222222] hover:text-white data-[active=true]:bg-emerald-300/10 data-[active=true]:font-bold data-[active=true]:text-emerald-300',
+        link: 'transition-colors hover:bg-[var(--pxl-hover)] hover:text-[var(--pxl-heading)] data-[active=true]:bg-emerald-300/10 data-[active=true]:font-bold data-[active=true]:text-emerald-300',
         button:
-          'font-bold text-white transition-colors hover:bg-[#222222]',
+          'font-bold text-[var(--pxl-heading)] transition-colors hover:bg-[var(--pxl-hover)]',
       },
       highlight: {
         true: '',
@@ -154,6 +155,7 @@ export function SidebarTrigger(props: ComponentProps<'button'>) {
 
 function SidebarContent({ ref: refProp, className, children, ...props }: ComponentProps<'aside'>) {
   const ref = useRef<HTMLElement>(null);
+  const { resolvedTheme } = useTheme();
 
   return (
     <Base.SidebarContent>
@@ -185,7 +187,12 @@ function SidebarContent({ ref: refProp, className, children, ...props }: Compone
               {...props}
               {...rest}
             >
-              <BlockCard side="left" variant="dark" padding="p-0" className="pxl-sidebar-card">
+              <BlockCard
+                side="left"
+                variant={resolvedTheme === 'light' ? 'white' : 'dark'}
+                padding="p-0"
+                className="pxl-sidebar-card"
+              >
                 <div className="pxl-sidebar-card-content flex min-h-0 flex-1 flex-col">
                   {children}
                 </div>
@@ -225,7 +232,7 @@ function SidebarSeparator({ className, style, children, ...props }: ComponentPro
   return (
     <Base.SidebarSeparator
       className={cn(
-        'pixel-border-dashed-b [--pixel-dash-color:#444444] mb-3 mt-8 inline-flex items-center gap-2 px-3 pb-3 font-block text-sm font-bold leading-12 tracking-pixel text-white empty:mb-0 [&_svg]:size-7 [&_svg]:shrink-0',
+        'pixel-border-dashed-b [--pixel-dash-color:var(--pxl-dash)] mb-3 mt-8 inline-flex items-center gap-2 px-3 pb-3 font-block text-sm font-bold leading-12 tracking-pixel text-[var(--pxl-heading)] empty:mb-0 [&_svg]:size-7 [&_svg]:shrink-0',
         depth === 0 && 'first:mt-0',
         className,
       )}
