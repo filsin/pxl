@@ -8,11 +8,12 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run build --workspace @pxl/pixel-grid && turbo run dev --filter=@pxl/docs...",
-    "generate-routes": "npm run generate-routes --workspace @pxl/docs",
+    "dev": "turbo run build --filter=@pxl/pixel-grid && turbo run dev --filter=@pxl/docs",
+    "dev:all": "turbo run dev",
+    "generate-routes": "turbo run generate-routes --filter=@pxl/docs",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "preview": "npm run preview --workspace @pxl/docs",
+    "preview": "turbo run preview --filter=@pxl/docs",
     "deploy": "turbo run deploy --filter=@pxl/docs",
     "deploy:pages": "turbo run deploy:pages --filter=@pxl/docs"
   },
