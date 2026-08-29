@@ -2,47 +2,21 @@
   "name": "pxl",
   "private": true,
   "type": "module",
-  "imports": {
-    "#/*": "./src/*"
-  },
+  "packageManager": "npm@11.11.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "vite dev --port 3000",
-    "generate-routes": "tsr generate",
-    "build": "vite build",
-    "preview": "vite preview",
-    "deploy": "wrangler deploy"
-  },
-  "dependencies": {
-    "@tailwindcss/vite": "^4.1.18",
-    "@tanstack/react-devtools": "latest",
-    "@tanstack/react-router": "latest",
-    "@tanstack/react-router-devtools": "latest",
-    "@tanstack/react-start": "latest",
-    "clsx": "^2.1.1",
-    "postprocessing": "^6.39.4",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwind-merge": "^3.6.0",
-    "tailwindcss": "^4.1.18",
-    "three": "^0.185.1"
+    "dev": "npm run build --workspace @pxl/pixel-grid && turbo run dev --filter=@pxl/docs...",
+    "generate-routes": "npm run generate-routes --workspace @pxl/docs",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "preview": "npm run preview --workspace @pxl/docs",
+    "deploy": "turbo run deploy --filter=@pxl/docs",
+    "deploy:pages": "turbo run deploy:pages --filter=@pxl/docs"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.54.2",
-    "@tanstack/devtools-vite": "latest",
-    "@tanstack/router-cli": "^1.132.0",
-    "@types/node": "^22.10.2",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "@types/three": "^0.185.4",
-    "@vitejs/plugin-react": "^6.0.1",
-    "typescript": "^6.0.2",
-    "vite": "^8.0.0",
-    "wrangler": "^4.127.1"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "lightningcss"
-    ]
+    "turbo": "^2.5.6"
   }
 }

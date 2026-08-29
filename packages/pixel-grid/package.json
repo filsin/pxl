@@ -1,0 +1,42 @@
+{
+  "name": "@pxl/pixel-grid",
+  "version": "0.0.0",
+  "description": "Pixel-grid layout primitives and Tailwind CSS utilities for pxl.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./css": "./src/css/index.css",
+    "./css/*": "./src/css/*"
+  },
+  "files": [
+    "dist",
+    "src/css",
+    "fonts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "postprocessing": "^6.39.4",
+    "tailwind-merge": "^3.6.0",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.185.4",
+    "typescript": "^6.0.2"
+  }
+}

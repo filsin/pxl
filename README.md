@@ -1,102 +1,133 @@
-# 👾 PXL — Pixel Art Design System Laboratory
+# pxl
 
-> [!WARNING]
-> **Experimental R&D Project**
-> This codebase is an **experimental laboratory**. It serves as a research and technical prototyping sandbox to engineer a **rigorously pixel-perfect Pixel Art Design System**.
-> 
-> **Objective:** Validate geometric primitives, typography metrics, and rendering synchronization to build the official documentation and web ecosystem for the **[SteelMC](https://github.com/Steel-Foundation/SteelMC)** project.
+`pxl` est un laboratoire de design system pixel-art pour le web. Il combine une
+grille virtuelle CSS, des primitives React et une app TanStack Start qui sert à
+la fois de documentation et d’exemple d’intégration.
 
-other warning, i asked ai to write that readme cuz i wanna focus on the project itself, people from steelmc are asking for a deployment so i had no choice but to release the repo, so don't read all that shit it's not worth it. It's just an experiment.
+Le rendu conserve la palette emerald/teal du projet SteelMC et s’inspire des
+surfaces et bevels de l’interface Bedrock/OreUI.
 
----
+## Workspace
 
-## 🎯 Vision & Technical Challenge
+```text
+apps/docs/                 TanStack Start : docs + exemple consommateur
+packages/pixel-grid/       librairie React, CSS, BlockFont et effets WebGL
+docs/                      notes d’architecture et recherche de déploiement
+```
 
-Rendering pixel art accurately on the modern web faces several critical hurdles:
-- **Subpixel Rendering & Texture Blur:** Browser rendering engines apply antialiasing and subpixel interpolation by default, compromising the crispness of pixel assets.
-- **Geometric Misalignment:** Standard flexbox, CSS grids, and fluid margins introduce fractional pixels, breaking retro grid cohesion.
-- **Typographic Desynchronization:** Vector and bitmap fonts often have unaligned metrics (`font-size`, `line-height`, `baseline`) that float out of sync with the global virtual pixel grid.
+La page d’origine a été conservée dans l’app à la route `/archive`.
 
-**This laboratory explores a zero-compromise approach:**
-Strict layout surfaces (containers, borders, spacings, fonts, and bevels) are **snapped to a unified virtual pixel grid (`--pixel`)**. Intrinsic text widths and decorative shader pixels stay outside that contract unless a component explicitly opts into strict validation.
-
----
-
-## 🔬 Core Pillars & Architecture
-
-### 1. 📐 Pixel Grid Engine & Quantization
-- **Root Token `--pixel`:** Defines the virtual pixel scale. The package defaults to `1.5px`; `PixelCanvas pixelSize={...}` can override it for an isolated canvas.
-- **Container Quantization (`PixelCanvas`):** Width computed with `round(down, 100%, var(--pixel))` to eliminate viewport subpixel bleeding.
-- **Interactive Debug Grid Overlay:** Toggleable CSS grid overlay (via hotkey `P` or UI button) for inspecting physical vs. virtual pixel alignment.
-- **Alignment Validator (`validateLayoutAlignment`):** DOM inspection utility that reads the canvas token, uses the canvas as its origin, and validates only strict layout nodes instead of unrelated devtools or decorative effects.
-
-### 2. 🔤 Typographic Synchronization (BlockFont)
-- **Custom Bitmap Typography (`BlockFont`):** Regular, Bold, Italic, and BoldItalic variants with `font-smooth: never` and `-webkit-font-smoothing: none`.
-- **Quantized Metric Scale:** Tokenized sizes and line-heights (`--font-pixel-base`, `--font-pixel-lg`, `--leading-pixel-*`) calculated in integer multiples of `var(--pixel)`.
-- **Baseline & Grid Alignment:** Snapped line heights ensuring text containers match button and card dimensions perfectly.
-
-### 3. 🎨 Pixel Art UI Primitives & 3D Block Effects
-- **Dynamic Tailwind v4 Utilities:** Custom `@utility` rules quantize numeric borders and spacing to the virtual pixel (`calc(N * var(--pixel))`, rounded at the utility boundary).
-- **Reusable CSS entry point:** Import `src/pixel-grid/css/index.css` after `tailwindcss` in a consumer stylesheet; it includes the grid, flex, component metrics, debug overlay, and Tailwind source registration.
-- **Dedicated UI Primitives:**
-  - Layout: `Row`, `Column`, `Stack`, `Cluster`, `Grid`.
-  - Primitives: `BlockCard` (isometric/extruded 3D pixel art cards), `BlockButton`, `Button`, `Badge`, `Tag`, `CodeBlock`, `Divider`.
-  - Patterns: Quantized dashed borders (`pixel-dashed-*`).
-- **WebGL Shader Effects (`PixelBlast`):** Interactive background canvas (Three.js & postprocessing) with quantized noise and pattern densities that align with the page resolution without unwanted antialiasing.
-
----
-
-## 🛠️ Tech Stack
-
-- **Framework:** [TanStack Start](https://tanstack.com/start) & [TanStack Router](https://tanstack.com/router) (RSC, SSR & File-based routing)
-- **UI Runtime:** [React 19](https://react.dev/)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) & CSS Custom Properties with custom grid math
-- **Graphics & Shaders:** [Three.js](https://threejs.org/) & [postprocessing](https://github.com/pmndrs/postprocessing)
-- **Server & Bundler:** [Vite 8](https://vite.dev/) with the TanStack Start Cloudflare adapter
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- [Node.js](https://nodejs.org/) (version 20+ recommended)
-- `pnpm` or `npm`
-
-### Installation & Development Server
+## Installation
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server on port 3000
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+La homepage est disponible sur `http://localhost:3000`. La documentation est
+sur `/docs`.
 
-### Importing the pixel-grid CSS
+## Utiliser la librairie
 
-The current application wires the design-system CSS into Tailwind like this:
+```bash
+npm install @pxl/pixel-grid
+```
+
+Dans la feuille Tailwind v4 de l’application consommatrice :
 
 ```css
 @import "tailwindcss";
-@import "./pixel-grid/css/index.css";
+@import "@pxl/pixel-grid/css";
 ```
 
-When the primitives are extracted to a package, the second line becomes the package CSS subpath (for example `@steelmc/pixel-grid/css`).
+Puis monter un canvas commun :
 
-### Shortcuts
-- Press **`P`** or click **`GRID DEBUG`** in the header navigation to toggle the subpixel alignment grid overlay.
+```tsx
+import { BlockButton, PixelCanvas } from '@pxl/pixel-grid'
 
-### Production Build
+export function App() {
+  return (
+    <PixelCanvas pixelSize={1.5}>
+      <BlockButton variant="white">PLAY</BlockButton>
+    </PixelCanvas>
+  )
+}
+```
+
+L’entrée CSS remplace les tokens `text-*`, `leading-*`, spacing et borders
+Tailwind par des valeurs exprimées en multiples de `--pixel`. Les classes
+Tailwind normales restent donc utilisables ; les composants ajoutent seulement
+les métriques nécessaires à leur contrat visuel.
+
+## Commandes du monorepo
 
 ```bash
-npm run build
-npm run preview
+npm run generate-routes  # régénère l’arbre TanStack Router
+npm run typecheck        # vérifie le package et l’app
+npm run build            # build Turbo du package puis de l’app
+npm run preview          # prévisualise l’app compilée
 ```
 
----
+`npm run dev` construit d’abord la librairie puis lance Turbo avec l’app et le
+watcher TypeScript du package. Les modifications de `packages/pixel-grid`
+restent ainsi visibles dans l’app de documentation.
 
-## 🔗 Target Project: SteelMC
+## Déploiement Cloudflare
 
-The primitives, tokens, and layout algorithms validated in this laboratory will be extracted to power the documentation portal and design system of **SteelMC**, a modern, high-performance Minecraft server implementation.
+Deux sorties sont disponibles parce que TanStack Start peut être utilisé comme
+application SSR ou comme site documentaire pré-rendu.
+
+### Cloudflare Workers — cible SSR recommandée
+
+La configuration officielle actuelle de TanStack Start pour Cloudflare utilise
+`@cloudflare/vite-plugin`, `wrangler` et l’entrée
+`@tanstack/react-start/server-entry` :
+
+```bash
+npm run deploy
+```
+
+Cette commande lance le build Turbo puis `wrangler deploy` dans `apps/docs`.
+Pour un projet Workers Builds, configure le root directory sur `apps/docs`, ou
+utilise le build filtré depuis la racine :
+
+```bash
+npx turbo run build --filter=@pxl/docs...
+```
+
+Voir la [configuration d’hébergement TanStack Start](https://tanstack.com/start/latest/docs/framework/react/guide/hosting)
+et le [guide Cloudflare TanStack Start](https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/).
+
+### Cloudflare Pages — sortie statique
+
+La documentation n’a pas besoin de server functions : le build active le
+pré-rendu des routes et écrit les pages HTML dans `apps/docs/dist/client`.
+Pour un projet Pages, configure depuis la racine du dépôt :
+
+```text
+Root directory: /
+Build command: npm run build
+Build output directory: apps/docs/dist/client
+```
+
+Ou déploie localement avec :
+
+```bash
+npm run deploy:pages
+```
+
+Cette voie est statique et ne doit pas être utilisée si l’app ajoute ensuite de
+l’authentification, des server functions ou du SSR dépendant d’une requête ;
+dans ce cas, utilise Workers. Les réglages de root directory et de build sont
+documentés dans la [configuration Pages](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+et le fonctionnement des monorepos dans la [documentation Pages monorepos](https://developers.cloudflare.com/pages/configuration/monorepos/).
+
+Les détails vérifiés et les commandes Workers Builds sont conservés dans
+[`docs/research/cloudflare-turbo-deployment.md`](docs/research/cloudflare-turbo-deployment.md).
+
+## Contribution
+
+Commence par `/docs/how-it-works`, puis lis
+[`docs/architecture/current-contract.md`](docs/architecture/current-contract.md).
+Une modification du package doit être vérifiée avec `npm run typecheck` et
+`npm run build`, puis contrôlée visuellement dans l’app.
