@@ -63,7 +63,7 @@ export function TOC({ container, header, footer, style = 'normal', list }: TOCPr
       id="nd-toc"
       {...container}
       className={cn(
-        'sticky top-(--fd-docs-row-2) h-[calc(var(--fd-docs-height)-var(--fd-docs-row-2))] [grid-area:toc] w-(--fd-toc-width) py-8 ps-8 pe-4 max-xl:hidden',
+        'sticky top-(--fd-docs-row-2) h-[calc(var(--fd-docs-height)-var(--fd-docs-row-2))] [grid-area:toc] w-(--fd-toc-width) pt-16 pb-8 ps-0 pe-0 max-xl:hidden',
         container?.className,
       )}
     >

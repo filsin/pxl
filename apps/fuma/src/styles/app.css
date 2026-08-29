@@ -13,10 +13,10 @@
   --pxl-copy: #e5e5e5;
   /* One shared envelope keeps the header and both documentation rails on
    * the same pixel-grid width at wide viewports. */
-  --pxl-shell-max-width: calc(800 * var(--pixel));
+  --pxl-shell-max-width: 1300px;
   /* Fumadocs' stock controls are too small once spacing is measured in vp;
    * 16vp is the intentional 2x correction used by every shared control. */
-  --pxl-control-icon-size: calc(12 * var(--pixel));
+  --pxl-control-icon-size: calc(16 * var(--pixel));
 }
 
 html {
@@ -56,8 +56,8 @@ a {
 
 .pxl-docs-header {
   height: var(--fd-header-height);
-  padding: calc(5 * var(--pixel)) calc(24 * var(--pixel)) calc(6 * var(--pixel));
-  background: rgb(26 26 26 / 95%);
+  padding: calc(5 * var(--pixel)) 0 calc(6 * var(--pixel));
+  background-color: rgb(26 26 26 / 95%);
   backdrop-filter: blur(calc(8 * var(--pixel)));
   --pixel-dash-color: #444444;
 }
@@ -79,12 +79,15 @@ a {
 }
 
 .pxl-search-trigger {
+  box-sizing: border-box;
   min-width: calc(112 * var(--pixel));
-  min-height: calc(22 * var(--pixel));
+  width: auto;
+  height: calc(20 * var(--pixel));
+  min-height: calc(20 * var(--pixel));
   border: var(--pixel) solid var(--pxl-line);
   border-radius: 0;
   background: #242424;
-  padding: calc(4 * var(--pixel)) calc(6 * var(--pixel));
+  padding: calc(2 * var(--pixel)) calc(6 * var(--pixel));
   color: #a3a3a3;
   font-family: 'BlockFont', monospace;
   font-size: calc(10 * var(--pixel));
@@ -99,15 +102,25 @@ a {
   color: white;
 }
 
-.pxl-search-trigger kbd {
+.pxl-search-trigger kbd,
+#nd-sidebar [data-search-full] kbd,
+#nd-sidebar-mobile [data-search-full] kbd {
+  box-sizing: border-box;
+  display: inline-flex;
+  width: calc(14 * var(--pixel));
+  min-width: calc(14 * var(--pixel));
+  height: calc(14 * var(--pixel));
+  min-height: calc(14 * var(--pixel));
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
   border: var(--pixel) solid var(--pxl-line);
   border-radius: 0;
   background: var(--pxl-surface-deep);
-  min-width: calc(8 * var(--pixel));
-  min-height: calc(10 * var(--pixel));
-  align-items: center;
-  justify-content: center;
-  padding: calc(1 * var(--pixel)) calc(3 * var(--pixel));
+  padding: calc(1 * var(--pixel));
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
   font-family: 'BlockFont', monospace;
   font-size: calc(9 * var(--pixel));
   line-height: calc(10 * var(--pixel));
@@ -128,14 +141,21 @@ a {
 }
 
 .pxl-theme-switch {
-  border: var(--pixel) solid var(--pxl-line);
+  box-sizing: border-box;
+  width: calc(20 * var(--pixel));
+  min-width: calc(20 * var(--pixel));
+  height: calc(20 * var(--pixel));
+  min-height: calc(20 * var(--pixel));
+  border: 0;
   border-radius: 0;
-  background: #242424;
-  padding: var(--pixel);
+  background: transparent;
+  padding: 0;
+  color: #a3a3a3;
 }
 
-.pxl-theme-switch > * {
-  border-radius: 0;
+.pxl-theme-switch:hover {
+  background: transparent;
+  color: white;
 }
 
 /* Left page tree ----------------------------------------------------------- */
@@ -145,17 +165,16 @@ a {
   border: 0;
   inset-block-end: auto !important;
   height: fit-content !important;
-  max-height: calc(100dvh - var(--fd-docs-row-2) - calc(16 * var(--pixel)));
+  max-height: calc(100dvh - var(--fd-docs-row-2) - calc(24 * var(--pixel)));
 }
 
 .pxl-sidebar-card {
-  width: calc(160 * var(--pixel)) !important;
+  width: calc(176 * var(--pixel)) !important;
   height: fit-content;
   max-height: inherit;
-  margin-block-start: calc(8 * var(--pixel));
+  margin-block-start: calc(16 * var(--pixel));
   margin-block-end: calc(8 * var(--pixel));
-  margin-inline-start: calc(6 * var(--pixel));
-  margin-inline-end: calc(12 * var(--pixel));
+  margin-inline: 0;
 }
 
 .pxl-sidebar-card > .pixel-block-card__face {
@@ -169,6 +188,13 @@ a {
 .pxl-sidebar-card-content {
   width: 100%;
   max-height: inherit;
+}
+
+/* The global anchor reset is intentionally unlayered, so keep the selected
+ * page's accent at the same teal used by the pixel-grid Code component. */
+#nd-sidebar a[data-active='true'],
+#nd-sidebar-mobile a[data-active='true'] {
+  color: var(--color-emerald-300);
 }
 
 .pxl-sidebar-viewport {
@@ -196,8 +222,6 @@ a {
   gap: calc(3 * var(--pixel));
 }
 
-#nd-sidebar [data-search-full] kbd,
-#nd-sidebar-mobile [data-search-full] kbd,
 #nd-sidebar [data-theme-toggle] {
   border-radius: 0;
 }
@@ -205,20 +229,6 @@ a {
 #nd-sidebar [data-search-full] > div,
 #nd-sidebar-mobile [data-search-full] > div {
   gap: calc(2 * var(--pixel));
-}
-
-#nd-sidebar [data-search-full] kbd,
-#nd-sidebar-mobile [data-search-full] kbd {
-  display: inline-flex;
-  min-width: calc(8 * var(--pixel));
-  min-height: calc(10 * var(--pixel));
-  align-items: center;
-  justify-content: center;
-  border: var(--pixel) solid var(--pxl-line);
-  padding: calc(1 * var(--pixel)) calc(3 * var(--pixel));
-  font-family: 'BlockFont', monospace;
-  font-size: calc(9 * var(--pixel));
-  line-height: calc(10 * var(--pixel));
 }
 
 #nd-sidebar-mobile {
@@ -240,7 +250,7 @@ a {
 }
 
 .pxl-toc-scroll {
-  max-height: calc(100dvh - var(--fd-header-height) - 46 * var(--pixel));
+  max-height: calc(100dvh - var(--fd-header-height) - 54 * var(--pixel));
   padding-block: calc(2 * var(--pixel));
 }
 
@@ -408,6 +418,13 @@ a {
   height: var(--pxl-control-icon-size);
 }
 
+/* The navbar search control is intentionally smaller than the shared icon
+ * baseline so its 21px loupe fits the 30px theme button height. */
+#nd-subnav .pxl-search-trigger > svg {
+  width: calc(14 * var(--pixel));
+  height: calc(14 * var(--pixel));
+}
+
 [role='dialog'],
 [data-popup-open],
 [data-radix-popper-content-wrapper] > * {
@@ -421,6 +438,13 @@ a {
 
   .pxl-docs-layout:has([data-toc-popover]) {
     --fd-toc-popover-height: calc(28 * var(--pixel)) !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  #nd-subnav .pxl-search-trigger {
+    width: var(--fd-toc-width);
+    min-width: var(--fd-toc-width);
   }
 }
 

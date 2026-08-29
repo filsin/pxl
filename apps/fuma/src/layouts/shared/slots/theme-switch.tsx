@@ -44,35 +44,29 @@ export function ThemeSwitch({ className, mode = 'light-dark', ...props }: ThemeS
     setMounted(true);
   }, []);
 
-  const container = cn(
-    'inline-flex items-center rounded-full border p-1 overflow-hidden *:rounded-full',
-    className,
-  );
-
   if (mode === 'light-dark') {
     const value = mounted ? resolvedTheme : null;
+    const Icon = value === 'dark' ? Moon : Sun;
 
     return (
       <button
-        className={container}
+        className={cn(
+          'inline-flex size-20 items-center justify-center p-0 text-fd-muted-foreground transition-colors hover:text-fd-accent-foreground',
+          className,
+        )}
         aria-label={t('Toggle Theme', { note: 'aria-label' })}
         onClick={() => handleThemeChange(value === 'light' ? 'dark' : 'light')}
         data-theme-toggle=""
       >
-        {themes.map(([key, Icon]) => {
-          if (key === 'system') return;
-
-          return (
-            <Icon
-              key={key}
-              fill="currentColor"
-              className={cn(itemVariants({ active: value === key }))}
-            />
-          );
-        })}
+        <Icon fill="currentColor" className="size-16" />
       </button>
     );
   }
+
+  const container = cn(
+    'inline-flex items-center rounded-full border p-1 overflow-hidden *:rounded-full',
+    className,
+  );
 
   const value = mounted ? theme : null;
 

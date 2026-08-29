@@ -60,7 +60,7 @@ export function FullSearchTrigger({ hideIfDisabled, ...props }: FullSearchTrigge
         props.className,
       )}
     >
-      <Search className="size-16" />
+      <Search className="size-14" />
       {t('Search')}
       <div className="ms-auto inline-flex gap-0.5">
         {hotKey.map((k, i) => (

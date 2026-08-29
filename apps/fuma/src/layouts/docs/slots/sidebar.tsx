@@ -20,11 +20,11 @@ import { useTreePath } from '@fumadocs/base-ui/contexts/tree';
 import { BlockCard } from '@pxl/pixel-grid';
 
 const itemVariants = cva(
-  'relative flex flex-row items-center gap-3 border-l-2 border-solid border-transparent px-3 py-2 font-block text-sm text-start text-[#a3a3a3] wrap-anywhere [&_svg]:size-7 [&_svg]:shrink-0',
+  'relative flex flex-row items-center gap-4 border-l-2 border-solid border-transparent px-3 py-2 font-block text-sm text-start text-[#a3a3a3] wrap-anywhere [&_svg]:ml-4 [&_svg]:size-10.5 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        link: 'transition-colors hover:bg-[#222222] hover:text-white data-[active=true]:border-l-white data-[active=true]:bg-[#1e1e1e] data-[active=true]:font-bold data-[active=true]:text-white',
+        link: 'transition-colors hover:bg-[#222222] hover:text-white data-[active=true]:bg-emerald-300/10 data-[active=true]:font-bold data-[active=true]:text-emerald-300',
         button:
           'font-bold text-white transition-colors hover:bg-[#222222]',
       },

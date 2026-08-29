@@ -1,7 +1,7 @@
 'use client';
 
 import type { ComponentProps } from 'react';
-import { Button, Row, usePixelGrid } from '@pxl/pixel-grid';
+import { Row } from '@pxl/pixel-grid';
 import Link from 'fumadocs-core/link';
 import { useDocsLayout } from '../client';
 import { cn } from '../../../lib/cn';
@@ -14,8 +14,6 @@ export function Header(props: ComponentProps<'header'>) {
     slots,
     props: { nav },
   } = useDocsLayout();
-  const { debug, toggleDebug } = usePixelGrid();
-
   if (nav?.component) return nav.component;
 
   return (
@@ -24,7 +22,7 @@ export function Header(props: ComponentProps<'header'>) {
       data-transparent={isNavTransparent}
       {...props}
       className={cn(
-        'pxl-docs-header sticky top-0 z-50 [grid-area:header] w-full pixel-border-dashed-b bg-[#1a1a1a]/95 backdrop-blur-md px-6 lg:px-10 py-5 pb-6',
+        'pxl-docs-header sticky top-0 z-50 [grid-area:header] w-full pixel-border-dashed-b',
         props.className,
       )}
     >
@@ -51,21 +49,13 @@ export function Header(props: ComponentProps<'header'>) {
           >
             GitHub <span aria-hidden="true">↗</span>
           </a>
+          {slots.themeSwitch && <slots.themeSwitch className="pxl-theme-switch hidden sm:inline-flex" />}
           {slots.searchTrigger && (
             <>
               <slots.searchTrigger.full hideIfDisabled className="pxl-search-trigger hidden md:inline-flex" />
               <slots.searchTrigger.sm hideIfDisabled className="pxl-icon-button md:hidden" />
             </>
           )}
-          {slots.themeSwitch && <slots.themeSwitch className="pxl-theme-switch hidden sm:inline-flex" />}
-          <Button
-            variant={debug ? 'primary' : 'secondary'}
-            size="sm"
-            onClick={toggleDebug}
-            className="hidden lg:inline-flex"
-          >
-            GRID: {debug ? 'ON' : 'OFF'} [P]
-          </Button>
           {slots.sidebar && (
             <slots.sidebar.trigger
               aria-label="Open navigation"

@@ -21,13 +21,14 @@ interface ComputedSVG {
   d: string;
   positions: [top: number, bottom: number, x: number][];
   itemLineLengths: [top: number, bottom: number][];
+  pathLength: number;
 }
 
 // Keep the connector in the same orthogonal, pixel-art language as the rest
-// of the layout. The value is expressed in CSS pixels because the SVG is
-// measured from the rendered DOM; it leaves a 2vp clearance before a heading
-// if two measured boxes ever overlap.
-const PATH_CLEARANCE = 3;
+// of the layout. Every row owns the middle half of its height: the vertical
+// stroke starts at 25% and ends at 75%, leaving the text edges unobstructed.
+const ROW_START_RATIO = 0.25;
+const ROW_END_RATIO = 0.75;
 
 export interface TOCItemsProps extends ComponentProps<'div'> {
   thumbBox?: boolean;
@@ -49,33 +50,72 @@ export function TOCItems({ ref, className, thumbBox = true, children, ...props }
     let h = 0;
     let d = '';
     const positions: [top: number, bottom: number, x: number][] = [];
+    const itemLineLengths: [top: number, bottom: number][] = [];
     const output: ReactNode[] = [];
+    let pathLength = 0;
+    let currentPoint: [x: number, y: number] | null = null;
+
+    const moveTo = (x: number, y: number) => {
+      currentPoint = [x, y];
+    };
+
+    const lineTo = (x: number, y: number) => {
+      if (!currentPoint) {
+        d += ` M${x} ${y}`;
+        moveTo(x, y);
+        return pathLength;
+      }
+
+      // A depth transition can keep the same x coordinate. Do not emit a
+      // zero-length segment: browsers are allowed to normalise those
+      // segments differently for SVG and CSS motion paths, which makes the
+      // animated head appear detached from the white route.
+      if (currentPoint[0] === x && currentPoint[1] === y) return pathLength;
+
+      pathLength += Math.hypot(x - currentPoint[0], y - currentPoint[1]);
+      d += ` L ${x} ${y}`;
+      currentPoint = [x, y];
+      return pathLength;
+    };
 
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
       const element: HTMLElement | null = container.querySelector(`a[href="${item.url}"]`);
       if (!element) continue;
 
-      const styles = getComputedStyle(element);
       const x = getLineOffset(item.depth) + 0.5;
-      const top = element.offsetTop + parseFloat(styles.paddingTop);
-      const bottom = element.offsetTop + element.clientHeight - parseFloat(styles.paddingBottom);
+      // Keep every item's vertical segment inside its row. Starting and
+      // ending at 25%/75% leaves the text's top and bottom edges clear while
+      // keeping all depth changes orthogonal and aligned to the same rhythm.
+      const rowTop = element.offsetTop;
+      const rowBottom = rowTop + element.clientHeight;
+      const rowHeight = rowBottom - rowTop;
+      const top = rowTop + rowHeight * ROW_START_RATIO;
+      const bottom = rowTop + rowHeight * ROW_END_RATIO;
 
       w = Math.max(x + 8, w);
-      h = Math.max(h, bottom);
+      h = Math.max(h, rowBottom);
 
-      if (i === 0) {
-        d += ` M${x} ${top} L${x} ${bottom}`;
+      if (positions.length === 0) {
+        d += ` M${x} ${top}`;
+        moveTo(x, top);
+        const topDistance = pathLength;
+        const bottomDistance = lineTo(x, bottom);
+        itemLineLengths.push([topDistance, bottomDistance]);
       } else {
         const previous = positions[positions.length - 1];
         if (!previous) continue;
 
         const [, upperBottom, upperX] = previous;
-        // Branch at the previous item’s endpoint. This keeps a depth jump
-        // from running down into the next heading before turning left.
-        const bridgeY = Math.min(upperBottom, top - PATH_CLEARANCE);
-
-        d += ` L ${upperX} ${bridgeY} L ${x} ${bridgeY} L ${x} ${top} L ${x} ${bottom}`;
+        // Route a depth change through the middle of the inter-row gap. The
+        // row-owned vertical strokes still stop at 75% and start at 25%, but
+        // the horizontal elbow no longer hugs either heading's text.
+        const bridgeY = upperBottom + (top - upperBottom) / 2;
+        lineTo(upperX, bridgeY);
+        lineTo(x, bridgeY);
+        const topDistance = lineTo(x, top);
+        const bottomDistance = lineTo(x, bottom);
+        itemLineLengths.push([topDistance, bottomDistance]);
       }
 
       if (item._step !== undefined) {
@@ -99,23 +139,6 @@ export function TOCItems({ ref, className, thumbBox = true, children, ...props }
       positions.push([top, bottom, x]);
     }
 
-    const itemLineLengths: [top: number, bottom: number][] = [];
-
-    if (thumbBox) {
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', d);
-
-      const n = path.getTotalLength();
-      for (let i = 0; i < positions.length; i++) {
-        const [top, bottom] = positions[i];
-        let l = i > 0 ? itemLineLengths[i - 1][1] + (top - positions[i - 1][1]) : top;
-        while (l < n && path.getPointAtLength(l).y < top) l++;
-
-        // vertical line distance = bottom - top
-        itemLineLengths.push([l, l + bottom - top]);
-      }
-    }
-
     setSvg({
       content: output,
       width: w,
@@ -123,6 +146,7 @@ export function TOCItems({ ref, className, thumbBox = true, children, ...props }
       d,
       itemLineLengths,
       positions,
+      pathLength,
     });
   }, [items, thumbBox]);
 
@@ -164,6 +188,7 @@ interface ThumbBoxInfo {
   startIdx: number;
   endIdx: number;
   isUp: boolean;
+  scrollY: number;
 }
 
 function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: boolean }) {
@@ -181,19 +206,24 @@ function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: b
     out['--track-bottom'] = `${computed.positions[endIdx][1]}px`;
 
     if (thumbBox) {
-      let isUp = false;
-      if (previousRef.current) {
-        const prev = previousRef.current;
-        isUp =
-          prev.startIdx > startIdx ||
-          prev.endIdx > endIdx ||
-          (prev.startIdx === startIdx && prev.endIdx === endIdx && prev.isUp);
-      }
+      // Active anchors can temporarily be non-contiguous while the
+      // IntersectionObservers settle (especially with repeated headings).
+      // Inferring direction from their indexes makes a downward scroll look
+      // like an upward one and parks the head at the beginning of the range.
+      // The document scroll position is the source of truth; preserve the
+      // last direction for callbacks fired at the same position.
+      const scrollY = typeof window === 'undefined' ? 0 : window.scrollY;
+      const previous = previousRef.current;
+      const isUp = previous
+        ? scrollY < previous.scrollY || (scrollY === previous.scrollY && previous.isUp)
+        : false;
 
-      previousRef.current = { startIdx, endIdx, isUp };
-      out['--offset-distance'] = isUp
-        ? `${computed.itemLineLengths[startIdx][0]}px`
-        : `${computed.itemLineLengths[endIdx][1]}px`;
+      previousRef.current = { startIdx, endIdx, isUp, scrollY };
+      const distance = isUp
+        ? computed.itemLineLengths[startIdx][0]
+        : computed.itemLineLengths[endIdx][1];
+      const offset = computed.pathLength > 0 ? (distance / computed.pathLength) * 100 : 0;
+      out['--offset-distance'] = `${offset}%`;
       out['--opacity'] = items[isUp ? startIdx : endIdx].original._step !== undefined ? '0' : '1';
     }
 
