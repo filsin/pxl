@@ -49,11 +49,11 @@ function Home() {
       />
 
       {/* Full Width Sticky Header Navbar */}
-      <header className="sticky top-0 z-50 w-full pixel-border-dashed-b bg-[#1a1a1a]/95 backdrop-blur-md px-6 lg:px-10 py-5">
+      <header className="sticky top-0 z-50 w-full pixel-border-dashed-b bg-[#1a1a1a]/95 backdrop-blur-md px-6 lg:px-10 py-5 pb-6">
         <Row justify="between" align="start">
           <a
             href="#"
-            className="font-block text-[calc(15*var(--pixel))] leading-[calc(21*var(--pixel))] font-bold text-white tracking-normal [font-smooth:never] [-webkit-font-smoothing:none]"
+            className="font-block text-[calc(20*var(--pixel))] leading-[calc(20*var(--pixel))] font-bold text-white tracking-normal [font-smooth:never] [-webkit-font-smoothing:none]"
           >
             SteelMC
           </a>
@@ -71,9 +71,10 @@ function Home() {
               href="https://github.com/steelmc/steel"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#888888] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-[#888888] hover:text-white transition-colors"
             >
-              GitHub ↗
+              <span>GitHub</span>
+              <span aria-hidden="true" className="inline-flex w-[calc(8*var(--pixel))] justify-center">↗</span>
             </a>
             <Button
               variant={debug ? 'primary' : 'secondary'}
@@ -101,7 +102,7 @@ function Home() {
                   <li>
                     <a
                       href="#"
-                      className="block text-sm font-semibold text-white bg-[#1e1e1e] border-l-2 border-white px-3 py-2"
+                      className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] font-semibold text-white bg-[#1e1e1e] border-l-2 border-white px-3 py-2"
                     >
                       Overview
                     </a>
@@ -109,7 +110,7 @@ function Home() {
                   <li>
                     <a
                       href="#quickstart"
-                      className="block text-sm text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
+                      className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
                     >
                       Quickstart
                     </a>
@@ -117,7 +118,7 @@ function Home() {
                   <li>
                     <a
                       href="#configuration"
-                      className="block text-sm text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
+                      className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
                     >
                       Configuration
                     </a>
@@ -133,7 +134,7 @@ function Home() {
                   <li>
                     <a
                       href="#architecture"
-                      className="block text-sm text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
+                      className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
                     >
                       Tokio Multithreading
                     </a>
@@ -141,7 +142,7 @@ function Home() {
                   <li>
                     <a
                       href="#benchmark"
-                      className="block text-sm text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
+                      className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
                     >
                       Chunk Generation
                     </a>
@@ -149,7 +150,7 @@ function Home() {
                   <li>
                     <a
                       href="#parameters"
-                      className="block text-sm text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
+                      className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
                     >
                       Zero-Copy Packets
                     </a>
@@ -165,7 +166,7 @@ function Home() {
                   <li>
                     <a
                       href="#"
-                      className="block text-sm text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
+                      className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
                     >
                       WASM Plugins
                     </a>
@@ -173,7 +174,7 @@ function Home() {
                   <li>
                     <a
                       href="#"
-                      className="block text-sm text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
+                      className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
                     >
                       Event Pipeline
                     </a>
@@ -181,7 +182,7 @@ function Home() {
                   <li>
                     <a
                       href="#"
-                      className="block text-sm text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
+                      className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#a3a3a3] hover:text-white hover:bg-[#222222] px-3 py-2 transition-all"
                     >
                       Prometheus Metrics
                     </a>
@@ -215,7 +216,7 @@ function Home() {
               </span>
               <Badge variant="emerald">RUST MINECRAFT ENGINE</Badge>
             </Cluster>
-            <h1 className="font-block text-[calc(20*var(--pixel))] lg:text-[calc(25*var(--pixel))] font-bold text-white leading-[calc(24*var(--pixel))] lg:leading-[calc(30*var(--pixel))] mt-2 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h1 className="font-block text-[calc(20*var(--pixel))] lg:text-[calc(30*var(--pixel))] font-bold text-white leading-[calc(24*var(--pixel))] lg:leading-[calc(30*var(--pixel))] mt-2 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               SteelMC Server Engine
             </h1>
             <Paragraph className="text-[calc(11*var(--pixel))] text-[#a3a3a3] leading-relaxed mb-0">
@@ -227,7 +228,7 @@ function Home() {
 
           {/* Doc Sections */}
           <section id="quickstart" className="py-4">
-            <h2 className="font-block text-[calc(15*var(--pixel))] lg:text-[calc(15*var(--pixel))] font-bold text-white leading-[calc(18*var(--pixel))] lg:leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h2 className="font-block text-[calc(20*var(--pixel))] font-bold text-white leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               1. Quickstart & Installation
             </h2>
 
@@ -260,10 +261,16 @@ function Home() {
             </BlockCard>
           </section>
 
+          <img
+            src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
+            alt="Random Unsplash"
+            className="w-full h-auto rounded my-4"
+          />
+
           <Divider dashed />
 
           <section id="configuration" className="py-4">
-            <h2 className="font-block text-[calc(15*var(--pixel))] lg:text-[calc(15*var(--pixel))] font-bold text-white leading-[calc(18*var(--pixel))] lg:leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h2 className="font-block text-[calc(20*var(--pixel))] font-bold text-white leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               2. Configuration
             </h2>
             <Paragraph className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed mb-6">
@@ -305,7 +312,7 @@ function Home() {
           <Divider dashed />
 
           <section id="architecture" className="py-4">
-            <h2 className="font-block text-[calc(15*var(--pixel))] lg:text-[calc(15*var(--pixel))] font-bold text-white leading-[calc(18*var(--pixel))] lg:leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h2 className="font-block text-[calc(20*var(--pixel))] font-bold text-white leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               3. Architecture & Safety
             </h2>
             <Paragraph className="text-[0.975rem] text-[#e5e5e5] leading-relaxed mb-6">
@@ -315,7 +322,7 @@ function Home() {
             <div className="flex flex-col gap-6 mt-5 mb-7">
               <Card variant="flat" padding={5} className="pixel-border-dashed-left [--pixel-dash-solid-color:#60a5fa] bg-[rgba(96,165,250,0.06)]">
                 <div className="flex flex-col gap-3">
-                  <div className="font-block font-bold text-white flex items-center gap-2 mb-1 [font-smooth:never] [-webkit-font-smoothing:none]">
+                  <div className="font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] font-bold text-white flex items-center gap-2 mb-1 [font-smooth:never] [-webkit-font-smoothing:none]">
                     💡 Tokio Concurrency Model
                   </div>
                   <p className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed m-0">
@@ -326,7 +333,7 @@ function Home() {
 
               <Card variant="flat" padding={5} className="pixel-border-dashed-left [--pixel-dash-solid-color:#fbbf24] bg-[rgba(251,191,36,0.06)]">
                 <div className="flex flex-col gap-3">
-                  <div className="font-block font-bold text-white flex items-center gap-2 mb-1 [font-smooth:never] [-webkit-font-smoothing:none]">
+                  <div className="font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] font-bold text-white flex items-center gap-2 mb-1 [font-smooth:never] [-webkit-font-smoothing:none]">
                     ⚠️ Plugin Compatibility
                   </div>
                   <p className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed m-0">
@@ -341,7 +348,7 @@ function Home() {
 
           {/* Embedded Interactive Benchmark Component in BlockCard */}
           <section id="benchmark" className="py-4">
-            <h2 className="font-block text-[calc(15*var(--pixel))] lg:text-[calc(15*var(--pixel))] font-bold text-white leading-[calc(18*var(--pixel))] lg:leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h2 className="font-block text-[calc(20*var(--pixel))] font-bold text-white leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               4. Server Benchmark Simulator
             </h2>
             <Paragraph className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed mb-6">
@@ -430,7 +437,7 @@ function Home() {
 
           {/* API Table */}
           <section id="parameters" className="py-4">
-            <h2 className="font-block text-[calc(15*var(--pixel))] lg:text-[calc(15*var(--pixel))] font-bold text-[#ffffff] leading-[calc(18*var(--pixel))] lg:leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
+            <h2 className="font-block text-[calc(20*var(--pixel))] font-bold text-[#ffffff] leading-[calc(20*var(--pixel))] mt-3 mb-5 [font-smooth:never] [-webkit-font-smoothing:none]">
               5. Configuration Reference
             </h2>
             <Paragraph className="text-[calc(10*var(--pixel))] text-[#e5e5e5] leading-relaxed mb-6">
@@ -447,16 +454,16 @@ function Home() {
                 </colgroup>
                 <thead>
                   <tr>
-                    <th className="p-4 lg:p-4.5 text-left font-block font-bold text-white bg-[#222222] border-b-1 border-r-1 border-solid border-[#3a3a3a] [font-smooth:never] [-webkit-font-smoothing:none]">
+                    <th className="p-4 lg:p-4.5 text-left font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] font-bold text-white bg-[#222222] border-b-1 border-r-1 border-solid border-[#3a3a3a] [font-smooth:never] [-webkit-font-smoothing:none]">
                       Option
                     </th>
-                    <th className="p-4 lg:p-4.5 text-left font-block font-bold text-white bg-[#222222] border-b-1 border-r-1 border-solid border-[#3a3a3a] [font-smooth:never] [-webkit-font-smoothing:none]">
+                    <th className="p-4 lg:p-4.5 text-left font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] font-bold text-white bg-[#222222] border-b-1 border-r-1 border-solid border-[#3a3a3a] [font-smooth:never] [-webkit-font-smoothing:none]">
                       Type
                     </th>
-                    <th className="p-4 lg:p-4.5 text-left font-block font-bold text-white bg-[#222222] border-b-1 border-r-1 border-solid border-[#3a3a3a] [font-smooth:never] [-webkit-font-smoothing:none]">
+                    <th className="p-4 lg:p-4.5 text-left font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] font-bold text-white bg-[#222222] border-b-1 border-r-1 border-solid border-[#3a3a3a] [font-smooth:never] [-webkit-font-smoothing:none]">
                       Default
                     </th>
-                    <th className="p-4 lg:p-4.5 text-left font-block font-bold text-white bg-[#222222] border-b-1 border-r-1 border-solid border-[#3a3a3a] [font-smooth:never] [-webkit-font-smoothing:none]">
+                    <th className="p-4 lg:p-4.5 text-left font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] font-bold text-white bg-[#222222] border-b-1 border-r-1 border-solid border-[#3a3a3a] [font-smooth:never] [-webkit-font-smoothing:none]">
                       Description
                     </th>
                   </tr>
@@ -464,13 +471,13 @@ function Home() {
                 <tbody>
                   <tr>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
-                      <Code>worker_threads</Code>
+                      <Code mode="block">worker_threads</Code>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
                       <span className="font-mono text-xs text-[#a3a3a3] bg-[#282828] px-2 py-1 rounded border-1 border-solid border-[#3a3a3a]">integer</span>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
-                      <Code>auto</Code>
+                      <Code mode="block">auto</Code>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-solid border-[#3a3a3a] text-[#e5e5e5] leading-relaxed">
                       Number of Tokio async worker threads for packet parsing and game ticks.
@@ -478,13 +485,13 @@ function Home() {
                   </tr>
                   <tr>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
-                      <Code>chunk_gen_threads</Code>
+                      <Code mode="block">chunk_gen_threads</Code>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
                       <span className="font-mono text-xs text-[#a3a3a3] bg-[#282828] px-2 py-1 rounded border-1 border-solid border-[#3a3a3a]">integer</span>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
-                      <Code>8</Code>
+                      <Code mode="block">8</Code>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-solid border-[#3a3a3a] text-[#e5e5e5] leading-relaxed">
                       Dedicated Rayon threadpool size for procedural terrain generation.
@@ -492,13 +499,13 @@ function Home() {
                   </tr>
                   <tr>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
-                      <Code>view_distance</Code>
+                      <Code mode="block">view_distance</Code>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
                       <span className="font-mono text-xs text-[#a3a3a3] bg-[#282828] px-2 py-1 rounded border-1 border-solid border-[#3a3a3a]">integer</span>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-r-1 border-solid border-[#3a3a3a]">
-                      <Code>16</Code>
+                      <Code mode="block">16</Code>
                     </td>
                     <td className="p-4 lg:p-4.5 border-b-1 border-solid border-[#3a3a3a] text-[#e5e5e5] leading-relaxed">
                       Chunk render distance radius sent to connected clients.
@@ -506,13 +513,13 @@ function Home() {
                   </tr>
                   <tr>
                     <td className="p-4 lg:p-4.5 border-r-1 border-solid border-[#3a3a3a]">
-                      <Code>tick_rate</Code>
+                      <Code mode="block">tick_rate</Code>
                     </td>
                     <td className="p-4 lg:p-4.5 border-r-1 border-solid border-[#3a3a3a]">
                       <span className="font-mono text-xs text-[#a3a3a3] bg-[#282828] px-2 py-0.5 rounded border-1 border-solid border-[#3a3a3a]">integer</span>
                     </td>
                     <td className="p-4 lg:p-4.5 border-r-1 border-solid border-[#3a3a3a]">
-                      <Code>20</Code>
+                      <Code mode="block">20</Code>
                     </td>
                     <td className="p-4 lg:p-4.5 text-[#e5e5e5] leading-relaxed">
                       Target server ticks per second (TPS) for world physics and entity state.
@@ -557,27 +564,27 @@ function Home() {
               </div>
               <ul className="flex flex-col gap-3 list-none p-0 m-0">
                 <li>
-                  <a href="#quickstart" className="block text-xs text-[#888888] hover:text-white transition-colors py-1 leading-snug">
+                  <a href="#quickstart" className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#888888] hover:text-white transition-colors py-1">
                     1. Quickstart
                   </a>
                 </li>
                 <li>
-                  <a href="#configuration" className="block text-xs text-[#888888] hover:text-white transition-colors py-1 leading-snug">
+                  <a href="#configuration" className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#888888] hover:text-white transition-colors py-1">
                     2. Configuration
                   </a>
                 </li>
                 <li>
-                  <a href="#architecture" className="block text-xs text-[#888888] hover:text-white transition-colors leading-snug">
+                  <a href="#architecture" className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#888888] hover:text-white transition-colors py-1">
                     3. Architecture & Safety
                   </a>
                 </li>
                 <li>
-                  <a href="#benchmark" className="block text-xs text-[#888888] hover:text-white transition-colors py-1 leading-snug">
+                  <a href="#benchmark" className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#888888] hover:text-white transition-colors py-1">
                     4. Server Benchmark
                   </a>
                 </li>
                 <li>
-                  <a href="#parameters" className="block text-xs text-[#888888] hover:text-white transition-colors py-1 leading-snug">
+                  <a href="#parameters" className="block font-block text-[calc(10*var(--pixel))] leading-[calc(12*var(--pixel))] text-[#888888] hover:text-white transition-colors py-1">
                     5. Config Reference
                   </a>
                 </li>

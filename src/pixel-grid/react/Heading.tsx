@@ -25,7 +25,7 @@ export function Heading({
   return (
     <Component
       className={cn(
-        'pixel-heading font-block font-bold tracking-wider text-white [font-smooth:never] [-webkit-font-smoothing:none]',
+        'pixel-heading font-block font-bold tracking-[var(--pixel)] text-white [font-smooth:never] [-webkit-font-smoothing:none]',
         className,
       )}
       data-pixel-level={level}
