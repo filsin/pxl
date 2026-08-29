@@ -63,7 +63,7 @@ export function TOC({ container, header, footer, style = 'normal', list }: TOCPr
       id="nd-toc"
       {...container}
       className={cn(
-        'sticky top-(--fd-docs-row-2) h-[calc(var(--fd-docs-height)-var(--fd-docs-row-2))] [grid-area:toc] w-(--fd-toc-width) py-8 ps-4 pe-0 max-xl:hidden',
+        'sticky top-(--fd-docs-row-2) h-[calc(var(--fd-docs-height)-var(--fd-docs-row-2))] [grid-area:toc] w-(--fd-toc-width) py-8 ps-8 pe-4 max-xl:hidden',
         container?.className,
       )}
     >
@@ -77,7 +77,7 @@ export function TOC({ container, header, footer, style = 'normal', list }: TOCPr
             bold
             className="pixel-border-dashed-b [--pixel-dash-color:#444444] mb-4 inline-flex items-center gap-2 pb-3 leading-12 tracking-pixel text-white"
           >
-            <Text className="size-7" />
+            <Text className="size-9" />
             {t('On this page')}
           </PixelText>
           <Base.TOCScrollArea className="pxl-toc-scroll ms-0">

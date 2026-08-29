@@ -29,10 +29,10 @@ export function Container(props: ComponentProps<'div'>) {
           '--fd-docs-row-2': 'calc(var(--fd-docs-row-1) + var(--fd-header-height))',
           '--fd-docs-row-3': 'calc(var(--fd-docs-row-2) + var(--fd-toc-popover-height))',
           '--fd-sidebar-col': collapsed ? '0px' : 'var(--fd-sidebar-width)',
-          '--fd-header-height': 'calc(52 * var(--pixel))',
+          '--fd-header-height': 'calc(36 * var(--pixel))',
           '--fd-sidebar-width': 'calc(176 * var(--pixel))',
           '--fd-toc-width': 'calc(164 * var(--pixel))',
-          '--fd-layout-width': 'calc(1024 * var(--pixel))',
+          '--fd-layout-width': 'var(--pxl-shell-max-width)',
           ...props.style,
         } as object
       }

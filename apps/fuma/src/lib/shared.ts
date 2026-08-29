@@ -1,4 +1,4 @@
-export const appName = 'PXL';
+export const appName = 'pxl';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 

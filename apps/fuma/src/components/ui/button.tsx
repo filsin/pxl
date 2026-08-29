@@ -17,9 +17,12 @@ export const buttonVariants = cva(
       color: variants,
       size: {
         sm: 'gap-1 px-2 py-1.5 text-xs',
-        icon: 'p-1.5 [&_svg]:size-5',
-        'icon-sm': 'p-1.5 [&_svg]:size-4.5',
-        'icon-xs': 'p-1 [&_svg]:size-4',
+        // Fumadocs' original values assume quarter-rem sizing. pxl maps
+        // `size-*` to virtual pixels, so keep the shared button contract but
+        // give its icons a 2x visual footprint in this design system.
+        icon: 'p-1.5 [&_svg]:size-16',
+        'icon-sm': 'p-1.5 [&_svg]:size-16',
+        'icon-xs': 'p-1 [&_svg]:size-16',
       },
     },
   },

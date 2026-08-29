@@ -9,11 +9,9 @@ import {
 } from '../../../components/docs-sidebar/page-tree';
 import { createLinkItemRenderer } from '../../../components/docs-sidebar/link-item';
 import { buttonVariants } from '../../../components/ui/button';
-import { SearchTrigger } from '../../shared/slots/search-trigger';
 import { Check, ChevronDown, ChevronsUpDown, Languages, SidebarIcon } from 'lucide-react';
 import { mergeRefs } from '../../../lib/merge-refs';
 import { useDocsLayout } from '../client';
-import { LinkItem } from '../../shared';
 import { isLayoutTabActive, type LayoutTab } from '../../shared';
 import { usePathname } from 'fumadocs-core/framework';
 import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/popover';
@@ -22,7 +20,7 @@ import { useTreePath } from '@fumadocs/base-ui/contexts/tree';
 import { BlockCard } from '@pxl/pixel-grid';
 
 const itemVariants = cva(
-  'relative flex flex-row items-center gap-2 border-l-2 border-solid border-transparent px-3 py-2 font-block text-sm text-start text-[#a3a3a3] wrap-anywhere [&_svg]:size-7 [&_svg]:shrink-0',
+  'relative flex flex-row items-center gap-3 border-l-2 border-solid border-transparent px-3 py-2 font-block text-sm text-start text-[#a3a3a3] wrap-anywhere [&_svg]:size-7 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -43,9 +41,10 @@ export interface SidebarProps extends ComponentProps<'aside'> {
   footer?: ReactNode;
 
   /**
-   * Support collapsing the sidebar on desktop mode
+   * Kept for API compatibility. The pixel-art documentation rail is always
+   * expanded on desktop, so this option is intentionally ignored.
    *
-   * @defaultValue true
+   * @defaultValue false
    */
   collapsible?: boolean;
 }
@@ -58,15 +57,22 @@ export function SidebarProvider(props: SidebarProviderProps) {
   return <Base.SidebarProvider {...props} />;
 }
 
-export function Sidebar({ footer, banner, collapsible = true, components, ...rest }: SidebarProps) {
+export function Sidebar({
+  footer,
+  banner,
+  // The desktop rail is deliberately persistent; keep accepting this prop
+  // so existing Fumadocs layout options remain type-compatible.
+  collapsible: _collapsible,
+  components,
+  ...rest
+}: SidebarProps) {
   const {
     menuItems,
     slots,
     props: { tabs, nav, tabMode },
   } = useDocsLayout();
-  const iconLinks = menuItems.filter((item) => item.type === 'icon');
   const viewport = (
-    <Base.SidebarViewport>
+    <Base.SidebarViewport className="pxl-sidebar-scroll">
       <div className="flex flex-col gap-1">
         {menuItems
           .filter((v) => v.type !== 'icon')
@@ -83,30 +89,15 @@ export function Sidebar({ footer, banner, collapsible = true, components, ...res
       <SidebarContent {...rest}>
         <div className="flex flex-col gap-3 p-4 pb-2">
           <div className="flex justify-end">
-            {slots.navTitle && (
-              <slots.navTitle className="sr-only" />
-            )}
+            {slots.navTitle && <slots.navTitle className="sr-only" />}
             {nav?.children}
-            {collapsible && (
-              <SidebarCollapseTrigger
-                className={cn(
-                  buttonVariants({
-                    color: 'ghost',
-                    size: 'icon-sm',
-                    className: 'mb-auto text-fd-muted-foreground',
-                  }),
-                )}
-              >
-                <SidebarIcon />
-              </SidebarCollapseTrigger>
-            )}
           </div>
           {slots.searchTrigger && <slots.searchTrigger.full hideIfDisabled />}
           {tabs.length > 0 && tabMode === 'auto' && <SidebarTabsDropdown tabs={tabs} />}
           {banner}
         </div>
         {viewport}
-        {(slots.languageSelect || iconLinks.length > 0 || slots.themeSwitch || footer) && (
+        {(slots.languageSelect || footer) && (
           <div className="flex flex-col p-4 pt-2">
             {slots.languageSelect && (
               <slots.languageSelect.root
@@ -118,53 +109,19 @@ export function Sidebar({ footer, banner, collapsible = true, components, ...res
                 <ChevronDown className="ms-auto size-3.5" />
               </slots.languageSelect.root>
             )}
-            <div className="flex text-fd-muted-foreground items-center border bg-fd-secondary/50 p-0.5 pe-0 rounded-lg empty:hidden">
-              {iconLinks.map((item, i) => (
-                <LinkItem
-                  key={i}
-                  item={item}
-                  className={cn(buttonVariants({ size: 'icon-sm', color: 'ghost' }))}
-                  aria-label={item.label}
-                >
-                  {item.icon}
-                </LinkItem>
-              ))}
-              {slots.themeSwitch && (
-                <slots.themeSwitch className="px-1 py-0 border-y-0 border-e-0 rounded-none ms-auto *:rounded-md" />
-              )}
-            </div>
             {footer}
           </div>
         )}
       </SidebarContent>
       <SidebarDrawer>
         <div className="flex flex-col gap-3 p-4 pb-2">
-          <div className="flex text-fd-muted-foreground items-center gap-1.5">
-            <div className="flex flex-1">
-              {iconLinks.map((item, i) => (
-                <LinkItem
-                  key={i}
-                  item={item}
-                  className={cn(
-                    buttonVariants({
-                      size: 'icon-sm',
-                      color: 'ghost',
-                      className: 'p-2',
-                    }),
-                  )}
-                  aria-label={item.label}
-                >
-                  {item.icon}
-                </LinkItem>
-              ))}
-            </div>
+          <div className="flex items-center justify-end gap-1.5 text-fd-muted-foreground">
             {slots.languageSelect && (
               <slots.languageSelect.root>
                 <Languages className="size-4.5" />
                 <slots.languageSelect.text />
               </slots.languageSelect.root>
             )}
-            {slots.themeSwitch && <slots.themeSwitch className="p-0" />}
             <SidebarTrigger
               className={cn(
                 buttonVariants({
@@ -189,10 +146,6 @@ export function Sidebar({ footer, banner, collapsible = true, components, ...res
 
 function SidebarFolder(props: ComponentProps<typeof Base.SidebarFolder>) {
   return <Base.SidebarFolder {...props} />;
-}
-
-function SidebarCollapseTrigger(props: ComponentProps<typeof Base.SidebarCollapseTrigger>) {
-  return <Base.SidebarCollapseTrigger {...props} />;
 }
 
 export function SidebarTrigger(props: ComponentProps<'button'>) {
@@ -238,26 +191,6 @@ function SidebarContent({ ref: refProp, className, children, ...props }: Compone
                 </div>
               </BlockCard>
             </aside>
-          </div>
-          <div
-            data-sidebar-panel=""
-            className={cn(
-              'fixed flex top-[calc(--spacing(4)+var(--fd-docs-row-3))] inset-s-4 shadow-lg transition-opacity rounded-xl p-0.5 border bg-fd-muted text-fd-muted-foreground z-10',
-              (!collapsed || hovered) && 'pointer-events-none opacity-0',
-            )}
-          >
-            <Base.SidebarCollapseTrigger
-              className={cn(
-                buttonVariants({
-                  color: 'ghost',
-                  size: 'icon-sm',
-                  className: 'rounded-lg',
-                }),
-              )}
-            >
-              <SidebarIcon />
-            </Base.SidebarCollapseTrigger>
-            <SearchTrigger className="rounded-lg" hideIfDisabled />
           </div>
         </>
       )}

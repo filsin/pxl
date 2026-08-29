@@ -23,6 +23,12 @@ interface ComputedSVG {
   itemLineLengths: [top: number, bottom: number][];
 }
 
+// Keep the connector in the same orthogonal, pixel-art language as the rest
+// of the layout. The value is expressed in CSS pixels because the SVG is
+// measured from the rendered DOM; it leaves a 2vp clearance before a heading
+// if two measured boxes ever overlap.
+const PATH_CLEARANCE = 3;
+
 export interface TOCItemsProps extends ComponentProps<'div'> {
   thumbBox?: boolean;
 }
@@ -61,9 +67,15 @@ export function TOCItems({ ref, className, thumbBox = true, children, ...props }
       if (i === 0) {
         d += ` M${x} ${top} L${x} ${bottom}`;
       } else {
-        const [, upperBottom, upperX] = i > 0 ? positions[i - 1] : [0, 0, 0];
+        const previous = positions[positions.length - 1];
+        if (!previous) continue;
 
-        d += ` C ${upperX} ${top - 4} ${x} ${upperBottom + 4} ${x} ${top} L${x} ${bottom}`;
+        const [, upperBottom, upperX] = previous;
+        // Branch at the previous item’s endpoint. This keeps a depth jump
+        // from running down into the next heading before turning left.
+        const bridgeY = Math.min(upperBottom, top - PATH_CLEARANCE);
+
+        d += ` L ${upperX} ${bridgeY} L ${x} ${bridgeY} L ${x} ${top} L ${x} ${bottom}`;
       }
 
       if (item._step !== undefined) {
@@ -86,10 +98,6 @@ export function TOCItems({ ref, className, thumbBox = true, children, ...props }
 
       positions.push([top, bottom, x]);
     }
-
-    output.unshift(
-      <path key="path" d={d} className="stroke-white" strokeWidth="1.5" fill="none" />,
-    );
 
     const itemLineLengths: [top: number, bottom: number][] = [];
 
@@ -214,18 +222,44 @@ function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: b
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox={`0 0 ${computed.width} ${computed.height}`}
-        className="absolute transition-[clip-path]"
+        className="absolute pointer-events-none"
+        style={{
+          width: computed.width,
+          height: computed.height,
+        }}
+      >
+        <path
+          d={computed.d}
+          className="stroke-[#444444]"
+          strokeWidth="1.5"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+          fill="none"
+        />
+      </svg>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox={`0 0 ${computed.width} ${computed.height}`}
+        className="absolute pointer-events-none transition-[clip-path]"
         style={{
           width: computed.width,
           height: computed.height,
           clipPath: `polygon(0 var(--track-top,0), 100% var(--track-top,0), 100% var(--track-bottom,0), 0 var(--track-bottom,0))`,
         }}
       >
+        <path
+          d={computed.d}
+          className="stroke-white"
+          strokeWidth="1.5"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+          fill="none"
+        />
         {computed.content}
       </svg>
       {thumbBox && (
         <div
-          className="absolute left-0 size-2 bg-white [offset-distance:var(--offset-distance,0)] opacity-(--opacity,0) transition-[opacity,offset-distance]"
+          className="absolute left-0 size-3 rounded-none bg-white [offset-distance:var(--offset-distance,0)] opacity-(--opacity,0) transition-[opacity,offset-distance]"
           style={{
             offsetPath: `path("${computed.d}")`,
           }}
@@ -236,17 +270,15 @@ function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: b
 }
 
 const BASE = 8;
+const DEPTH_STEP = 8;
+const TEXT_GAP = 12;
 
 function getItemOffset(depth: number): number {
-  if (depth <= 2) return 12 + BASE;
-  if (depth === 3) return 24 + BASE;
-  return 36 + BASE;
+  return getLineOffset(depth) + TEXT_GAP;
 }
 
 function getLineOffset(depth: number): number {
-  if (depth <= 2) return BASE;
-  if (depth === 3) return 8 + BASE;
-  return 16 + BASE;
+  return BASE + Math.max(0, depth - 2) * DEPTH_STEP;
 }
 
 export function TOCItem({
@@ -266,7 +298,7 @@ export function TOCItem({
     return {
       isFirst,
       isLast,
-      svg: (
+      svg: item._step === undefined ? null : (
         <svg
           xmlns="http://www.w3.org/2000/svg"
           className={cn(
@@ -277,23 +309,6 @@ export function TOCItem({
             width: Math.max(l0, l1) + 9,
           }}
         >
-          {l0 !== l1 && (
-            <path
-              d={`M ${l0 + 0.5} 0 C ${l0 + 0.5} 8 ${l1 + 0.5} 4 ${l1 + 0.5} 12`}
-              stroke="black"
-              strokeWidth="1"
-              fill="none"
-              className="stroke-[#444444]"
-            />
-          )}
-          <line
-            x1={l1 + 0.5}
-            y1={l0 === l1 ? '6' : '12'}
-            x2={l1 + 0.5}
-            y2="100%"
-            strokeWidth="1"
-            className="stroke-[#444444]"
-          />
           {item._step !== undefined && (
             <g transform={`translate(${l1 + 0.5}, ${l1 === l2 ? '3' : '6'})`}>
               <circle cx="0" cy="50%" r="8" className="fill-[#242424]" />

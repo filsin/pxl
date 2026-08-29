@@ -24,22 +24,19 @@ export function Header(props: ComponentProps<'header'>) {
       data-transparent={isNavTransparent}
       {...props}
       className={cn(
-        'pxl-docs-header sticky top-0 z-30 [grid-area:header] w-full pixel-border-dashed-b',
+        'pxl-docs-header sticky top-0 z-50 [grid-area:header] w-full pixel-border-dashed-b bg-[#1a1a1a]/95 backdrop-blur-md px-6 lg:px-10 py-5 pb-6',
         props.className,
       )}
     >
-      <Row justify="between" align="center" className="h-full w-full">
+      <Row justify="between" align="start" className="pxl-shell-inner h-full w-full">
         <div className="flex min-w-0 items-center gap-6">
           {slots.navTitle && (
             <slots.navTitle className="pxl-brand inline-flex items-center font-block text-2xl font-bold text-white" />
           )}
-          <span className="hidden border-1 border-[#404040] bg-[#242424] px-3 py-1 font-block text-xs tracking-pixel text-[#a3a3a3] sm:inline-flex">
-            DOCS
-          </span>
           {nav?.children}
         </div>
 
-        <nav aria-label="Primary" className="flex items-center gap-5">
+        <nav aria-label="Primary" className="mt-2 flex items-center gap-6 lg:gap-7">
           <Link
             href="/docs"
             className="hidden font-block text-sm font-bold text-white transition-colors hover:text-white sm:inline-flex"

@@ -11,6 +11,12 @@
   --pxl-line: #404040;
   --pxl-muted: #888888;
   --pxl-copy: #e5e5e5;
+  /* One shared envelope keeps the header and both documentation rails on
+   * the same pixel-grid width at wide viewports. */
+  --pxl-shell-max-width: calc(800 * var(--pixel));
+  /* Fumadocs' stock controls are too small once spacing is measured in vp;
+   * 16vp is the intentional 2x correction used by every shared control. */
+  --pxl-control-icon-size: calc(12 * var(--pixel));
 }
 
 html {
@@ -50,10 +56,22 @@ a {
 
 .pxl-docs-header {
   height: var(--fd-header-height);
-  padding: calc(10 * var(--pixel)) calc(24 * var(--pixel));
+  padding: calc(5 * var(--pixel)) calc(24 * var(--pixel)) calc(6 * var(--pixel));
   background: rgb(26 26 26 / 95%);
   backdrop-filter: blur(calc(8 * var(--pixel)));
   --pixel-dash-color: #444444;
+}
+
+.pxl-shell-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--pxl-shell-max-width);
+  margin-inline: auto;
+}
+
+.pxl-docs-layout {
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .pxl-brand {
@@ -69,7 +87,10 @@ a {
   padding: calc(4 * var(--pixel)) calc(6 * var(--pixel));
   color: #a3a3a3;
   font-family: 'BlockFont', monospace;
-  font-size: calc(9 * var(--pixel));
+  font-size: calc(10 * var(--pixel));
+  line-height: calc(12 * var(--pixel));
+  letter-spacing: 0;
+  gap: calc(3 * var(--pixel));
 }
 
 .pxl-search-trigger:hover,
@@ -82,7 +103,14 @@ a {
   border: var(--pixel) solid var(--pxl-line);
   border-radius: 0;
   background: var(--pxl-surface-deep);
-  padding-inline: calc(2 * var(--pixel));
+  min-width: calc(8 * var(--pixel));
+  min-height: calc(10 * var(--pixel));
+  align-items: center;
+  justify-content: center;
+  padding: calc(1 * var(--pixel)) calc(3 * var(--pixel));
+  font-family: 'BlockFont', monospace;
+  font-size: calc(9 * var(--pixel));
+  line-height: calc(10 * var(--pixel));
 }
 
 .pxl-icon-button {
@@ -95,8 +123,8 @@ a {
 }
 
 .pxl-icon-button svg {
-  width: calc(8 * var(--pixel));
-  height: calc(8 * var(--pixel));
+  width: var(--pxl-control-icon-size);
+  height: var(--pxl-control-icon-size);
 }
 
 .pxl-theme-switch {
@@ -115,31 +143,46 @@ a {
 .pxl-sidebar-shell {
   background: transparent;
   border: 0;
+  inset-block-end: auto !important;
+  height: fit-content !important;
+  max-height: calc(100dvh - var(--fd-docs-row-2) - calc(16 * var(--pixel)));
 }
 
 .pxl-sidebar-card {
-  width: calc(168 * var(--pixel)) !important;
-  height: calc(100% - 16 * var(--pixel));
-  margin-top: calc(8 * var(--pixel));
-  margin-inline-end: calc(8 * var(--pixel));
+  width: calc(160 * var(--pixel)) !important;
+  height: fit-content;
+  max-height: inherit;
+  margin-block-start: calc(8 * var(--pixel));
+  margin-block-end: calc(8 * var(--pixel));
+  margin-inline-start: calc(6 * var(--pixel));
+  margin-inline-end: calc(12 * var(--pixel));
 }
 
 .pxl-sidebar-card > .pixel-block-card__face {
   display: flex;
   min-height: 0;
   flex: 1;
+  max-height: inherit;
   overflow: hidden;
 }
 
 .pxl-sidebar-card-content {
   width: 100%;
+  max-height: inherit;
 }
 
 .pxl-sidebar-viewport {
   padding: calc(5 * var(--pixel));
 }
 
-#nd-sidebar [data-search-full] {
+.pxl-sidebar-scroll {
+  flex: 0 1 auto !important;
+  min-height: 0;
+  max-height: calc(100dvh - var(--fd-docs-row-2) - calc(16 * var(--pixel)));
+}
+
+#nd-sidebar [data-search-full],
+#nd-sidebar-mobile [data-search-full] {
   min-height: calc(22 * var(--pixel));
   border: var(--pixel) solid var(--pxl-line);
   border-radius: 0;
@@ -147,32 +190,35 @@ a {
   padding: calc(4 * var(--pixel)) calc(5 * var(--pixel));
   color: #888888;
   font-family: 'BlockFont', monospace;
-  font-size: calc(9 * var(--pixel));
+  font-size: calc(10 * var(--pixel));
+  line-height: calc(12 * var(--pixel));
+  letter-spacing: 0;
+  gap: calc(3 * var(--pixel));
 }
 
 #nd-sidebar [data-search-full] kbd,
+#nd-sidebar-mobile [data-search-full] kbd,
 #nd-sidebar [data-theme-toggle] {
   border-radius: 0;
 }
 
-.pxl-docs-layout [data-sidebar-panel] {
+#nd-sidebar [data-search-full] > div,
+#nd-sidebar-mobile [data-search-full] > div {
   gap: calc(2 * var(--pixel));
-  border: var(--pixel) solid #404040;
-  border-radius: 0;
-  background: #292929;
-  padding: calc(2 * var(--pixel));
-  box-shadow: calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0 #111111;
 }
 
-.pxl-docs-layout [data-sidebar-panel] button {
-  width: calc(20 * var(--pixel));
-  height: calc(20 * var(--pixel));
-  border-radius: 0;
-}
-
-.pxl-docs-layout [data-sidebar-panel] svg {
-  width: calc(8 * var(--pixel));
-  height: calc(8 * var(--pixel));
+#nd-sidebar [data-search-full] kbd,
+#nd-sidebar-mobile [data-search-full] kbd {
+  display: inline-flex;
+  min-width: calc(8 * var(--pixel));
+  min-height: calc(10 * var(--pixel));
+  align-items: center;
+  justify-content: center;
+  border: var(--pixel) solid var(--pxl-line);
+  padding: calc(1 * var(--pixel)) calc(3 * var(--pixel));
+  font-family: 'BlockFont', monospace;
+  font-size: calc(9 * var(--pixel));
+  line-height: calc(10 * var(--pixel));
 }
 
 #nd-sidebar-mobile {
@@ -352,6 +398,16 @@ a {
 
 /* Fumadocs overlays keep their behavior, with square OreUI surfaces. */
 
+/* Keep the correction at the shared control boundary: 16vp doubles the
+ * previous 8vp override for every dialog, menu, and icon-only button without
+ * touching individual icon call sites. */
+.pxl-docs-layout button > svg,
+[role='dialog'] svg,
+#fd-search-dialog-content svg {
+  width: var(--pxl-control-icon-size);
+  height: var(--pxl-control-icon-size);
+}
+
 [role='dialog'],
 [data-popup-open],
 [data-radix-popper-content-wrapper] > * {
@@ -371,7 +427,7 @@ a {
 @media (max-width: 767px) {
   .pxl-docs-layout {
     --fd-sidebar-width: 0px !important;
-    --fd-header-height: calc(44 * var(--pixel)) !important;
+    --fd-header-height: calc(36 * var(--pixel)) !important;
     grid-template-columns: 0 0 minmax(0, 100%) 0 0 !important;
   }
 

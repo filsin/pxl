@@ -198,11 +198,20 @@ function getVirtualPixel(element?: HTMLElement | null): number {
 function getPixelGridOrigin(element: HTMLElement | null, pixelRatio: number): THREE.Vector2 {
   if (typeof window === 'undefined' || !element) return new THREE.Vector2(0, 0);
 
+  const elementRect = element.getBoundingClientRect();
+
+  // A viewport-pinned effect must use the viewport as its grid origin. Using
+  // the scrolling PixelCanvas origin here would make the shader pattern drift
+  // every time the document scrolls, even though the canvas itself is fixed.
+  const position = window.getComputedStyle(element).position;
+  if (position === 'fixed' || position === 'sticky') {
+    return new THREE.Vector2(elementRect.left * pixelRatio, elementRect.top * pixelRatio);
+  }
+
   const source = element.closest<HTMLElement>('[data-pixel-canvas="true"]');
   if (!source) return new THREE.Vector2(0, 0);
 
   const sourceRect = source.getBoundingClientRect();
-  const elementRect = element.getBoundingClientRect();
 
   return new THREE.Vector2(
     (elementRect.left - sourceRect.left) * pixelRatio,
