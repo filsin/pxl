@@ -20,6 +20,7 @@ export { Divider, type DividerProps } from './react/Divider'
 export { Icon, type IconProps } from './react/Icon'
 export { Input, type InputProps } from './react/Input'
 export { PixelBlast, type PixelBlastProps, type PixelBlastVariant } from './react/PixelBlast'
+export { PixelFrame, type PixelFrameProps, type PixelRadius, type PixelBorderColor, type PixelBorderPreset } from './react/PixelFrame'
 
 export { cn } from './utils/cn'
 

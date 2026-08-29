@@ -259,18 +259,805 @@
     row-gap: round(down, calc(--value(number) * var(--pixel)), var(--pixel));
 }
 
-@utility rounded {
-    border-radius: round(down, 0.25rem, var(--pixel));
+/* Pixel-art border radius via CSS masks (quantized stepped corners).
+ * Unlike standard border-radius which creates smooth anti-aliased curves,
+ * these masks cut crisp staircase/stepped corners aligned to the virtual pixel grid. */
+
+/* xs: 1 single virtual pixel notch (1P cut) */
+@utility pixel-rounded-xs {
+    mask-image:
+        linear-gradient(to bottom, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel))),
+        linear-gradient(to right, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel)));
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel))),
+        linear-gradient(to right, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel)));
+}
+
+/* sm: 2 virtual pixels notch (2P cut) */
+@utility pixel-rounded-sm {
+    mask-image:
+        linear-gradient(to bottom, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel))),
+        linear-gradient(to right, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel)));
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel))),
+        linear-gradient(to right, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel)));
+}
+
+@utility pixel-rounded {
+    mask-image:
+        linear-gradient(to bottom, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel))),
+        linear-gradient(to right, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel)));
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel))),
+        linear-gradient(to right, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel)));
+}
+
+/* md: 4P radius (2-step stairs) */
+@utility pixel-rounded-md {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+/* lg: 6P radius (3-step stairs) */
+@utility pixel-rounded-lg {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+/* xl: 10P radius (4-step stairs) */
+@utility pixel-rounded-xl {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 20 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 8 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 20 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 8 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+/* 2xl: 16P radius (5-step wide curve) */
+@utility pixel-rounded-2xl {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 32 * var(--pixel)),
+        calc(100% - 32 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 20 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 8 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 32 * var(--pixel)),
+        calc(100% - 32 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 20 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 8 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.pixel-rounded-xs {
+    mask-image:
+        linear-gradient(to bottom, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel))),
+        linear-gradient(to right, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel)));
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel))),
+        linear-gradient(to right, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel)));
+}
+
+.pixel-rounded-sm {
+    mask-image:
+        linear-gradient(to bottom, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel))),
+        linear-gradient(to right, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel)));
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel))),
+        linear-gradient(to right, transparent calc(2 * var(--pixel)), #000 calc(2 * var(--pixel)) calc(100% - 2 * var(--pixel)), transparent calc(100% - 2 * var(--pixel)));
+}
+
+.pixel-rounded,
+.pixel-rounded-md {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.pixel-rounded-lg {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.pixel-rounded-xl {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 20 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 8 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 20 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 8 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.pixel-rounded-2xl {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 32 * var(--pixel)),
+        calc(100% - 32 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 20 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 8 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 32 * var(--pixel)),
+        calc(100% - 32 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 20 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 8 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+/* ==========================================================================
+ * Pixel Frame (Pure 1-pixel thin diagonal border without corner elbows)
+ *
+ * In pixel art, a true 1-pixel border forms a strict 1-pixel diagonal line:
+ *
+ *   OOOXO
+ *   OOXOO
+ *   OXOOO
+ *   XOOOO
+ *
+ * This is achieved via an outer mask on the frame container (background: border color)
+ * and an inner mask on the content with padding: var(--pixel).
+ * ========================================================================== */
+
+/* --- Outer Frame Masks --- */
+.pixel-frame-xs {
+    mask-image:
+        linear-gradient(to bottom, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel))),
+        linear-gradient(to right, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel)));
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel))),
+        linear-gradient(to right, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel)));
+}
+
+.pixel-frame-sm {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) 100%,
+        calc(100% - 2 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) 100%,
+        calc(100% - 2 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.pixel-frame-md {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 6 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 6 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.pixel-frame-lg {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) 100%,
+        calc(100% - 6 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 6 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) 100%,
+        calc(100% - 6 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 6 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.pixel-frame-xl {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        calc(100% - 20 * var(--pixel)) 100%,
+        100% calc(100% - 20 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) calc(100% - 6 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 10 * var(--pixel)),
+        calc(100% - 10 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 14 * var(--pixel)),
+        calc(100% - 14 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 16 * var(--pixel)),
+        calc(100% - 16 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 18 * var(--pixel)),
+        calc(100% - 18 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    -webkit-mask-size:
+        calc(100% - 20 * var(--pixel)) 100%,
+        100% calc(100% - 20 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) calc(100% - 6 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 10 * var(--pixel)),
+        calc(100% - 10 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 14 * var(--pixel)),
+        calc(100% - 14 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 16 * var(--pixel)),
+        calc(100% - 16 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 18 * var(--pixel)),
+        calc(100% - 18 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.pixel-frame-2xl {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        calc(100% - 32 * var(--pixel)) 100%,
+        100% calc(100% - 32 * var(--pixel)),
+        calc(100% - 22 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 22 * var(--pixel)),
+        calc(100% - 16 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 16 * var(--pixel)),
+        calc(100% - 14 * var(--pixel)) calc(100% - 6 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) calc(100% - 14 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 10 * var(--pixel)) calc(100% - 10 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 18 * var(--pixel)),
+        calc(100% - 18 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 20 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 24 * var(--pixel)),
+        calc(100% - 24 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 26 * var(--pixel)),
+        calc(100% - 26 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 28 * var(--pixel)),
+        calc(100% - 28 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 30 * var(--pixel)),
+        calc(100% - 30 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    -webkit-mask-size:
+        calc(100% - 32 * var(--pixel)) 100%,
+        100% calc(100% - 32 * var(--pixel)),
+        calc(100% - 22 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 22 * var(--pixel)),
+        calc(100% - 16 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 16 * var(--pixel)),
+        calc(100% - 14 * var(--pixel)) calc(100% - 6 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) calc(100% - 14 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 10 * var(--pixel)) calc(100% - 10 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 18 * var(--pixel)),
+        calc(100% - 18 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 20 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 24 * var(--pixel)),
+        calc(100% - 24 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 26 * var(--pixel)),
+        calc(100% - 26 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 28 * var(--pixel)),
+        calc(100% - 28 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 30 * var(--pixel)),
+        calc(100% - 30 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+/* --- Inner Content Masks (offset by 1P) --- */
+.pixel-frame-content-xs {
+    /* Square content, outer cuts 1P corner */
+}
+
+.pixel-frame-content-sm {
+    mask-image:
+        linear-gradient(to bottom, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel))),
+        linear-gradient(to right, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel)));
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel))),
+        linear-gradient(to right, transparent var(--pixel), #000 var(--pixel) calc(100% - var(--pixel)), transparent calc(100% - var(--pixel)));
+}
+
+.pixel-frame-content-md {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) 100%,
+        calc(100% - 2 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) 100%,
+        calc(100% - 2 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.pixel-frame-content-lg {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        100% calc(100% - 6 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    -webkit-mask-size:
+        100% calc(100% - 6 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) 100%,
+        calc(100% - 4 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 4 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.pixel-frame-content-xl {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        calc(100% - 18 * var(--pixel)) 100%,
+        100% calc(100% - 18 * var(--pixel)),
+        calc(100% - 10 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 10 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 6 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 14 * var(--pixel)),
+        calc(100% - 14 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 16 * var(--pixel)),
+        calc(100% - 16 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    -webkit-mask-size:
+        calc(100% - 18 * var(--pixel)) 100%,
+        100% calc(100% - 18 * var(--pixel)),
+        calc(100% - 10 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 10 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 6 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 14 * var(--pixel)),
+        calc(100% - 14 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 16 * var(--pixel)),
+        calc(100% - 16 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.pixel-frame-content-2xl {
+    mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    -webkit-mask-image:
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000),
+        linear-gradient(#000, #000);
+    mask-size:
+        calc(100% - 30 * var(--pixel)) 100%,
+        100% calc(100% - 30 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 20 * var(--pixel)),
+        calc(100% - 14 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 14 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 6 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 10 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 10 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 16 * var(--pixel)),
+        calc(100% - 16 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 18 * var(--pixel)),
+        calc(100% - 18 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 22 * var(--pixel)),
+        calc(100% - 22 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 24 * var(--pixel)),
+        calc(100% - 24 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 26 * var(--pixel)),
+        calc(100% - 26 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 28 * var(--pixel)),
+        calc(100% - 28 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    -webkit-mask-size:
+        calc(100% - 30 * var(--pixel)) 100%,
+        100% calc(100% - 30 * var(--pixel)),
+        calc(100% - 20 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 20 * var(--pixel)),
+        calc(100% - 14 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 14 * var(--pixel)),
+        calc(100% - 12 * var(--pixel)) calc(100% - 6 * var(--pixel)),
+        calc(100% - 6 * var(--pixel)) calc(100% - 12 * var(--pixel)),
+        calc(100% - 10 * var(--pixel)) calc(100% - 8 * var(--pixel)),
+        calc(100% - 8 * var(--pixel)) calc(100% - 10 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 16 * var(--pixel)),
+        calc(100% - 16 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 4 * var(--pixel)) calc(100% - 18 * var(--pixel)),
+        calc(100% - 18 * var(--pixel)) calc(100% - 4 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 22 * var(--pixel)),
+        calc(100% - 22 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 24 * var(--pixel)),
+        calc(100% - 24 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 26 * var(--pixel)),
+        calc(100% - 26 * var(--pixel)) calc(100% - 2 * var(--pixel)),
+        calc(100% - 2 * var(--pixel)) calc(100% - 28 * var(--pixel)),
+        calc(100% - 28 * var(--pixel)) calc(100% - 2 * var(--pixel));
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
 }
 
 @utility outline-1 {
     outline-width: var(--pixel);
-}
-
-/* Tailwind emits the built-in rounded value after custom utilities. Keep the
- * public `rounded` class on the same grid without affecting rounded-lg/etc. */
-.rounded {
-    border-radius: round(down, 0.25rem, var(--pixel));
 }
 
 /* Tailwind has no side-specific border-style utility in this form. */

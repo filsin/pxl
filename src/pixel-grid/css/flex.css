@@ -34,43 +34,25 @@
  */
 [data-pixel-distribute="true"][data-pixel-axis="row"] {
   display: grid;
-  grid-template-columns: repeat(
-    var(--pixel-item-count),
-    minmax(
-      0,
-      round(
-        down,
-        calc(
-          (100% - ((var(--pixel-item-count) - 1) * var(--pixel-gap))) /
-            var(--pixel-item-count)
-        ),
-        var(--pixel)
-      )
-    )
-  );
+  grid-template-columns: repeat(var(--pixel-item-count),
+      minmax(0,
+        round(down,
+          calc((100% - ((var(--pixel-item-count) - 1) * var(--pixel-gap))) / var(--pixel-item-count)),
+          var(--pixel))));
   justify-content: start;
 }
 
 [data-pixel-distribute="true"][data-pixel-axis="column"] {
   display: grid;
-  grid-template-rows: repeat(
-    var(--pixel-item-count),
-    minmax(
-      0,
-      round(
-        down,
-        calc(
-          (100% - ((var(--pixel-item-count) - 1) * var(--pixel-gap))) /
-            var(--pixel-item-count)
-        ),
-        var(--pixel)
-      )
-    )
-  );
+  grid-template-rows: repeat(var(--pixel-item-count),
+      minmax(0,
+        round(down,
+          calc((100% - ((var(--pixel-item-count) - 1) * var(--pixel-gap))) / var(--pixel-item-count)),
+          var(--pixel))));
   align-content: start;
 }
 
-[data-pixel-distribute="true"] > * {
+[data-pixel-distribute="true"]>* {
   min-width: 0;
   min-height: 0;
 }
@@ -81,7 +63,7 @@
   flex-direction: column;
 }
 
-.pixel-block-button > button:active {
+.pixel-block-button>button:active {
   transform: translateY(calc(2 * var(--pixel)));
 }
 
@@ -91,7 +73,7 @@
   display: block;
 }
 
-.pixel-block-button > button:active .pixel-block-button__extrusion {
+.pixel-block-button>button:active .pixel-block-button__extrusion {
   height: calc(1 * var(--pixel));
 }
 

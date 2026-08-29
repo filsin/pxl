@@ -15,6 +15,7 @@ import {
   Code,
   Divider,
   PixelBlast,
+  PixelFrame,
 } from '../pixel-grid'
 
 export const Route = createFileRoute('/')({ component: Home })
@@ -261,11 +262,13 @@ function Home() {
             </BlockCard>
           </section>
 
-          <img
-            src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
-            alt="Random Unsplash"
-            className="w-full h-auto rounded my-4"
-          />
+          <PixelFrame radius="xs" borderColor="white" className="my-4">
+            <img
+              src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
+              alt="Random Unsplash"
+              className="w-full h-auto block"
+            />
+          </PixelFrame>
 
           <Divider dashed />
 
