@@ -100,7 +100,7 @@ const defaultTransform: GetLayoutTabsOptions['transform'] = (option, node) => {
   return {
     ...option,
     icon: (
-      <div className="size-full [&_svg]:size-full max-md:p-1.5 max-md:rounded-md max-md:border max-md:bg-fd-secondary">
+      <div className="size-full [&_svg]:size-full max-md:rounded-md max-md:border max-md:border-teal-900/28 max-md:bg-teal-900/8 dark:max-md:border-[#404040] dark:max-md:bg-[#222222] max-md:p-1.5">
         {node.icon}
       </div>
     ),

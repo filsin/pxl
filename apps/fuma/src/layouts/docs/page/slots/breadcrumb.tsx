@@ -30,17 +30,17 @@ export function Breadcrumb({
   return (
     <div
       {...props}
-      className={cn('flex items-center gap-2 font-block text-xs text-[var(--pxl-muted)]', props.className)}
+      className={cn('flex items-center gap-2 font-block text-xs text-teal-900/72 dark:text-[#888888]', props.className)}
     >
       {items.map((item, i) => {
         const className = cn(
           'truncate',
-          i === items.length - 1 && 'font-bold text-[var(--pxl-copy)]',
+          i === items.length - 1 && 'font-bold text-teal-900 dark:text-white',
         );
 
         return (
           <Fragment key={i}>
-            {i !== 0 && <ChevronRight className="size-6 shrink-0 text-[var(--pxl-line)]" />}
+            {i !== 0 && <ChevronRight className="size-6 shrink-0 text-teal-900/35 dark:text-[#404040]" />}
             {item.url ? (
               <Link
                 href={item.url}

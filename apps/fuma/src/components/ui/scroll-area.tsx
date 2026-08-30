@@ -51,7 +51,7 @@ export function ScrollBar({
       }
       {...props}
     >
-      <Primitive.Thumb className="relative flex-1 rounded-full bg-fd-border" />
+      <Primitive.Thumb className="relative flex-1 rounded-full bg-teal-900/28 dark:bg-white/16" />
     </Primitive.Scrollbar>
   );
 }

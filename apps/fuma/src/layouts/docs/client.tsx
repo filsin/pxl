@@ -122,7 +122,7 @@ export function LayoutBody(
             {tabMode === 'top' && tabs.length > 0 && (
               <LayoutTabs
                 tabs={tabs}
-                className="z-10 bg-fd-background border-b px-6 pt-3 xl:px-8 max-md:hidden"
+                className="z-10 border-b border-teal-900/28 bg-[#F1FDFA] px-6 pt-3 max-md:hidden dark:border-[#404040] dark:bg-[#1a1a1a] xl:px-8"
               />
             )}
             {children}
@@ -158,9 +158,9 @@ function LayoutTabs({
           key={i}
           href={tab.url}
           className={cn(
-            'inline-flex border-b-2 border-transparent transition-colors items-center pb-1.5 font-medium gap-2 text-fd-muted-foreground text-sm text-nowrap hover:text-fd-accent-foreground',
+            'inline-flex border-b-2 border-transparent transition-colors items-center pb-1.5 font-medium gap-2 text-teal-900/72 text-sm text-nowrap hover:text-teal-900 dark:text-[#888888] dark:hover:text-white',
             tab.unlisted && selected !== tab && 'hidden',
-            selected === tab && 'border-fd-primary text-fd-primary',
+            selected === tab && 'border-teal-900 text-teal-900 dark:border-white dark:text-white',
           )}
         >
           {tab.title}

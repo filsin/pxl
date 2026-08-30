@@ -21,13 +21,13 @@ import { BlockCard } from '@pxl/pixel-grid';
 import { useTheme } from 'next-themes';
 
 const itemVariants = cva(
-  'relative flex flex-row items-center gap-4 border-l-2 border-solid border-transparent px-3 py-2 font-block text-sm text-start text-[var(--pxl-muted)] wrap-anywhere [&_svg]:ml-4 [&_svg]:size-10.5 [&_svg]:shrink-0',
+  'relative flex flex-row items-center gap-4 border-l-2 border-solid border-transparent px-3 py-2 font-block text-sm text-start text-teal-900/72 dark:text-[#a3a3a3] wrap-anywhere [&_svg]:ml-4 [&_svg]:size-10.5 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        link: 'transition-colors hover:bg-[var(--pxl-hover)] hover:text-[var(--pxl-heading)] data-[active=true]:bg-emerald-300/10 data-[active=true]:font-bold data-[active=true]:text-emerald-300',
+        link: 'transition-colors hover:bg-teal-900/12 hover:text-teal-900 dark:hover:bg-[#222222] dark:hover:text-white data-[active=true]:bg-emerald-300/10 data-[active=true]:font-bold data-[active=true]:text-emerald-300',
         button:
-          'font-bold text-[var(--pxl-heading)] transition-colors hover:bg-[var(--pxl-hover)]',
+          'font-bold text-teal-900 dark:text-white transition-colors hover:bg-teal-900/12 dark:hover:bg-[#222222]',
       },
       highlight: {
         true: '',
@@ -103,7 +103,7 @@ export function Sidebar({
             {slots.languageSelect && (
               <slots.languageSelect.root
                 variant="secondary"
-                className="text-fd-muted-foreground text-start justify-start bg-fd-secondary/50 mb-2"
+                className="text-teal-900/72 text-start justify-start bg-teal-900/8 dark:text-[#888888] dark:bg-[#222222] mb-2"
               >
                 <Languages className="size-4.5" />
                 <slots.languageSelect.text />
@@ -116,7 +116,7 @@ export function Sidebar({
       </SidebarContent>
       <SidebarDrawer>
         <div className="flex flex-col gap-3 p-4 pb-2">
-          <div className="flex items-center justify-end gap-1.5 text-fd-muted-foreground">
+          <div className="flex items-center justify-end gap-1.5 text-teal-900/72 dark:text-[#888888]">
             {slots.languageSelect && (
               <slots.languageSelect.root>
                 <Languages className="size-4.5" />
@@ -139,7 +139,7 @@ export function Sidebar({
           {banner}
         </div>
         {viewport}
-        <div className="flex flex-col border-t p-4 pt-2 empty:hidden">{footer}</div>
+        <div className="flex flex-col border-t border-teal-900/28 p-4 pt-2 empty:hidden dark:border-[#404040]">{footer}</div>
       </SidebarDrawer>
     </>
   );
@@ -215,7 +215,7 @@ function SidebarDrawer({
       <Base.SidebarDrawerOverlay className="fixed z-40 inset-0 backdrop-blur-xs data-[state=open]:animate-fd-fade-in data-[state=closed]:animate-fd-fade-out" />
       <Base.SidebarDrawerContent
         className={cn(
-          'fixed text-[0.9375rem] flex flex-col shadow-lg border-s inset-e-0 inset-y-0 w-[85%] max-w-[380px] z-40 bg-fd-background data-[state=open]:animate-fd-sidebar-in data-[state=closed]:animate-fd-sidebar-out',
+          'fixed text-[0.9375rem] flex flex-col shadow-lg border-s border-teal-900/28 inset-e-0 inset-y-0 w-[85%] max-w-[380px] z-40 bg-[#F1FDFA] text-teal-900 data-[state=open]:animate-fd-sidebar-in data-[state=closed]:animate-fd-sidebar-out dark:border-[#404040] dark:bg-[#1a1a1a] dark:text-white',
           className,
         )}
         {...props}
@@ -232,7 +232,7 @@ function SidebarSeparator({ className, style, children, ...props }: ComponentPro
   return (
     <Base.SidebarSeparator
       className={cn(
-        'pixel-border-dashed-b [--pixel-dash-color:var(--pxl-dash)] mb-3 mt-8 inline-flex items-center gap-2 px-3 pb-3 font-block text-sm font-bold leading-12 tracking-pixel text-[var(--pxl-heading)] empty:mb-0 [&_svg]:size-7 [&_svg]:shrink-0',
+        'pixel-border-dashed-b [--pixel-dash-color:color-mix(in_srgb,var(--color-teal-900)_48%,transparent)] dark:[--pixel-dash-color:#444444] mb-3 mt-8 inline-flex items-center gap-2 px-3 pb-3 font-block text-sm font-bold leading-12 tracking-pixel text-teal-900 dark:text-white empty:mb-0 [&_svg]:size-7 [&_svg]:shrink-0',
         depth === 0 && 'first:mt-0',
         className,
       )}
@@ -367,7 +367,7 @@ function SidebarTabsDropdown({
       <div className="size-9 shrink-0 empty:hidden md:size-5">{selected.icon}</div>
       <div>
         <p className="text-sm font-medium">{selected.title}</p>
-        <p className="text-sm text-fd-muted-foreground empty:hidden md:hidden">
+        <p className="text-sm text-teal-900/72 empty:hidden md:hidden dark:text-[#888888]">
           {selected.description}
         </p>
       </div>
@@ -382,12 +382,12 @@ function SidebarTabsDropdown({
         <PopoverTrigger
           {...props}
           className={cn(
-            'flex items-center gap-2 rounded-lg p-2 border bg-fd-secondary/50 text-start text-fd-secondary-foreground transition-colors hover:bg-fd-accent data-[popup-open]:bg-fd-accent data-[popup-open]:text-fd-accent-foreground',
+            'flex items-center gap-2 rounded-lg border border-teal-900/28 bg-teal-900/8 p-2 text-start text-teal-900 transition-colors hover:bg-teal-900/14 data-[popup-open]:bg-teal-900/14 data-[popup-open]:text-teal-900 dark:border-[#404040] dark:bg-[#222222]/50 dark:text-white dark:hover:bg-[#303030] dark:data-[popup-open]:bg-[#303030] dark:data-[popup-open]:text-white',
             props.className,
           )}
         >
           {item}
-          <ChevronsUpDown className="shrink-0 ms-auto size-4 text-fd-muted-foreground" />
+          <ChevronsUpDown className="shrink-0 ms-auto size-4 text-teal-900/72 dark:text-[#888888]" />
         </PopoverTrigger>
       )}
       <PopoverContent className="flex flex-col gap-1 w-(--anchor-width) p-1 fd-scroll-container">
@@ -402,21 +402,21 @@ function SidebarTabsDropdown({
               onClick={onClick}
               {...item.props}
               className={cn(
-                'flex items-center gap-2 rounded-lg p-1.5 hover:bg-fd-accent hover:text-fd-accent-foreground',
+                'flex items-center gap-2 rounded-lg p-1.5 text-teal-900 hover:bg-teal-900/14 hover:text-teal-900 dark:text-white dark:hover:bg-[#303030] dark:hover:text-white',
                 item.props?.className,
               )}
             >
               <div className="shrink-0 size-9 md:mb-auto md:size-5 empty:hidden">{item.icon}</div>
               <div>
                 <p className="text-sm font-medium leading-none">{item.title}</p>
-                <p className="text-[0.8125rem] text-fd-muted-foreground mt-1 empty:hidden">
+                <p className="text-[0.8125rem] text-teal-900/72 mt-1 empty:hidden dark:text-[#888888]">
                   {item.description}
                 </p>
               </div>
 
               <Check
                 className={cn(
-                  'shrink-0 ms-auto size-3.5 text-fd-primary',
+                  'shrink-0 ms-auto size-3.5 text-teal-900 dark:text-white',
                   !isActive && 'invisible',
                 )}
               />

@@ -67,14 +67,14 @@ export function TOCItems({ ref, className, children, ...props }: TOCItemsProps) 
       if (item._step !== undefined) {
         output.push(
           <g key={i} transform={`translate(${x}, ${(top + bottom) / 2})`}>
-            <circle cx="0" cy="0" r="8" className="fill-fd-primary" />
+            <circle cx="0" cy="0" r="8" className="fill-teal-900 dark:fill-white" />
             <text
               cx="0"
               cy="0"
               textAnchor="middle"
               alignmentBaseline="central"
               dominantBaseline="middle"
-              className="fill-fd-primary-foreground font-medium text-xs leading-none font-mono rtl:-scale-x-100"
+              className="fill-white font-medium text-xs leading-none font-mono rtl:-scale-x-100 dark:fill-black"
             >
               {item._step}
             </text>
@@ -86,7 +86,7 @@ export function TOCItems({ ref, className, children, ...props }: TOCItemsProps) 
     }
 
     output.unshift(
-      <path key="path" d={d} className="stroke-fd-primary" strokeWidth="1" fill="none" />,
+      <path key="path" d={d} className="stroke-teal-900 dark:stroke-white" strokeWidth="1" fill="none" />,
     );
 
     const itemLineLengths: [top: number, bottom: number][] = [];
@@ -129,7 +129,7 @@ export function TOCEmpty() {
   const t = useTranslations({ note: 'table of contents' });
 
   return (
-    <div className="rounded-lg border bg-fd-card p-3 text-xs text-fd-muted-foreground">
+    <div className="rounded-lg border border-teal-900/28 bg-teal-900/10 p-3 text-xs text-teal-900/72 dark:border-[#404040] dark:bg-[#202020] dark:text-[#888888]">
       {t('No Headings')}
     </div>
   );
@@ -229,10 +229,10 @@ export function TOCItem({
           {l0 !== l1 && (
             <path
               d={`M ${l0 + 0.5} 0 L ${l0 + 0.5} 0 ${l1 + 0.5} 12`}
-              stroke="black"
+              stroke="currentColor"
               strokeWidth="1"
               fill="none"
-              className="stroke-fd-foreground/10"
+              className="stroke-teal-900/10 dark:stroke-white/10"
             />
           )}
           <line
@@ -241,18 +241,18 @@ export function TOCItem({
             x2={l1 + 0.5}
             y2="100%"
             strokeWidth="1"
-            className="stroke-fd-foreground/10"
+            className="stroke-teal-900/10 dark:stroke-white/10"
           />
           {item._step !== undefined && (
             <g transform={`translate(${l1 + 0.5}, ${l1 === l2 ? '3' : '6'})`}>
-              <circle cx="0" cy="50%" r="8" className="fill-fd-muted" />
+              <circle cx="0" cy="50%" r="8" className="fill-teal-900/8 dark:fill-[#242424]" />
               <text
                 x="0"
                 y="50%"
                 textAnchor="middle"
                 alignmentBaseline="central"
                 dominantBaseline="middle"
-                className="fill-fd-muted-foreground font-medium text-xs leading-none font-mono rtl:-scale-x-100"
+                className="fill-teal-900/68 font-medium text-xs leading-none font-mono rtl:-scale-x-100 dark:fill-[#a3a3a3]"
               >
                 {item._step}
               </text>
@@ -268,7 +268,7 @@ export function TOCItem({
       href={item.url}
       {...props}
       className={cn(
-        'prose relative py-1.5 text-sm scroll-m-4 text-fd-muted-foreground hover:text-fd-accent-foreground transition-colors wrap-anywhere data-[active=true]:text-fd-primary',
+        'prose relative py-1.5 text-sm scroll-m-4 text-teal-900/72 hover:text-teal-900 transition-colors wrap-anywhere data-[active=true]:text-teal-900 dark:text-[#888888] dark:hover:text-white dark:data-[active=true]:text-white',
         isFirst && 'pt-0',
         isLast && 'pb-0',
         props.className,

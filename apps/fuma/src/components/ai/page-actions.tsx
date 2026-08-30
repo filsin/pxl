@@ -52,7 +52,7 @@ export function MarkdownCopyButton({
         buttonVariants({
           color: 'secondary',
           size: 'sm',
-          className: 'gap-2 [&_svg]:size-16 [&_svg]:text-fd-muted-foreground',
+          className: 'gap-2 [&_svg]:size-16 [&_svg]:text-teal-900/72 dark:[&_svg]:text-[#888888]',
         }),
         props.className,
       )}
@@ -234,13 +234,13 @@ export function ViewOptionsPopover({
               color: 'secondary',
               size: 'sm',
             }),
-            'gap-2 data-[popup-open]:bg-fd-accent data-[popup-open]:text-fd-accent-foreground',
+            'gap-2 data-[popup-open]:bg-teal-900/14 data-[popup-open]:text-teal-900 dark:data-[popup-open]:bg-[#303030] dark:data-[popup-open]:text-white',
             typeof props.className === 'function' ? props.className(state) : props.className,
           )
         }
       >
         {props.children ?? t('Open')}
-        <ChevronDown className="size-16 text-fd-muted-foreground" />
+        <ChevronDown className="size-16 text-teal-900/72 dark:text-[#888888]" />
       </PopoverTrigger>
       <PopoverContent className="flex flex-col">
         {items.map((item) => (
@@ -249,11 +249,11 @@ export function ViewOptionsPopover({
             href={item.href}
             rel="noreferrer noopener"
             target="_blank"
-            className="text-sm p-2 rounded-lg inline-flex items-center gap-2 hover:text-fd-accent-foreground hover:bg-fd-accent [&_svg]:size-16"
+            className="text-sm p-2 rounded-lg inline-flex items-center gap-2 text-teal-900 hover:text-teal-900 hover:bg-teal-900/14 dark:text-white dark:hover:text-white dark:hover:bg-[#303030] [&_svg]:size-16"
           >
             {item.icon}
             {item.title}
-            <ExternalLinkIcon className="text-fd-muted-foreground size-16 ms-auto" />
+            <ExternalLinkIcon className="text-teal-900/72 dark:text-[#888888] size-16 ms-auto" />
           </a>
         ))}
       </PopoverContent>

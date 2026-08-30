@@ -5,45 +5,6 @@
 
 :root {
   color-scheme: light;
-  --pxl-bg: #F1FDFA;
-  --pxl-surface: #d1d2d4;
-  --pxl-surface-deep: #f2f2f2;
-  --pxl-line: #b6b7b9;
-  --pxl-muted: #5f6062;
-  --pxl-copy: #171717;
-  --pxl-heading: #000000;
-  --pxl-hover: #e6e6e7;
-  --pxl-header-bg: rgb(255 255 255 / 95%);
-  --pxl-dash: #9a9b9d;
-  --pxl-toc-track: #a6a7a9;
-  --pxl-toc-active: #171717;
-  --pxl-toc-step-bg: #f1f1f1;
-  --pxl-toc-step-text: #5f6062;
-  --pxl-toc-step-active-bg: #171717;
-  --pxl-toc-step-active-text: #ffffff;
-  --pxl-prose-code-bg: #f1f1f1;
-  --pxl-prose-code-border: #b6b7b9;
-  --pxl-prose-shadow: #b6b7b9;
-  --pxl-prose-body: #252525;
-  --pxl-prose-link: #0f766e;
-
-  /* Keep Fumadocs' semantic utilities on the same white pixel-art canvas. */
-  --color-fd-background: var(--pxl-bg);
-  --color-fd-foreground: var(--pxl-copy);
-  --color-fd-muted: #f1f1f1;
-  --color-fd-muted-foreground: var(--pxl-muted);
-  --color-fd-popover: #ffffff;
-  --color-fd-popover-foreground: var(--pxl-copy);
-  --color-fd-card: #f3f3f3;
-  --color-fd-card-foreground: var(--pxl-copy);
-  --color-fd-border: rgb(0 0 0 / 22%);
-  --color-fd-primary: #0f766e;
-  --color-fd-primary-foreground: #ffffff;
-  --color-fd-secondary: #eeeeef;
-  --color-fd-secondary-foreground: var(--pxl-copy);
-  --color-fd-accent: #e4e4e5;
-  --color-fd-accent-foreground: var(--pxl-copy);
-  --color-fd-ring: #6b6c6e;
 
   /* One shared envelope keeps the header and both documentation rails on
    * the same pixel-grid width at wide viewports. */
@@ -55,49 +16,10 @@
 
 .dark {
   color-scheme: dark;
-  --pxl-bg: #1a1a1a;
-  --pxl-surface: #292929;
-  --pxl-surface-deep: #181818;
-  --pxl-line: #404040;
-  --pxl-muted: #888888;
-  --pxl-copy: #e5e5e5;
-  --pxl-heading: #ffffff;
-  --pxl-hover: #303030;
-  --pxl-header-bg: rgb(26 26 26 / 95%);
-  --pxl-dash: #444444;
-  --pxl-toc-track: #444444;
-  --pxl-toc-active: #ffffff;
-  --pxl-toc-step-bg: #242424;
-  --pxl-toc-step-text: #a3a3a3;
-  --pxl-toc-step-active-bg: #ffffff;
-  --pxl-toc-step-active-text: #000000;
-  --pxl-prose-code-bg: #181818;
-  --pxl-prose-code-border: #404040;
-  --pxl-prose-shadow: #0f0f0f;
-  --pxl-prose-body: #d4d4d8;
-  --pxl-prose-link: #e5e5e5;
-
-  --color-fd-background: var(--pxl-bg);
-  --color-fd-foreground: var(--pxl-copy);
-  --color-fd-muted: #212121;
-  --color-fd-muted-foreground: var(--pxl-muted);
-  --color-fd-popover: #202020;
-  --color-fd-popover-foreground: var(--pxl-copy);
-  --color-fd-card: #202020;
-  --color-fd-card-foreground: var(--pxl-copy);
-  --color-fd-border: rgb(255 255 255 / 16%);
-  --color-fd-primary: #f5f5f5;
-  --color-fd-primary-foreground: #171717;
-  --color-fd-secondary: #222222;
-  --color-fd-secondary-foreground: var(--pxl-copy);
-  --color-fd-accent: #303030;
-  --color-fd-accent-foreground: #ffffff;
-  --color-fd-ring: #8a8a8a;
 }
 
 html {
   scrollbar-gutter: stable;
-  background: var(--pxl-bg);
 }
 
 html>body[data-scroll-locked] {
@@ -108,8 +30,6 @@ html>body[data-scroll-locked] {
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--pxl-bg);
-  color: var(--pxl-copy);
   font-family: 'Space Grotesk', sans-serif;
 }
 
@@ -133,9 +53,7 @@ a {
 .pxl-docs-header {
   height: var(--fd-header-height);
   padding: calc(5 * var(--pixel)) 0 calc(6 * var(--pixel));
-  background-color: var(--pxl-header-bg);
   backdrop-filter: blur(calc(8 * var(--pixel)));
-  --pixel-dash-color: var(--pxl-dash);
 }
 
 .pxl-shell-inner {
@@ -160,22 +78,13 @@ a {
   width: auto;
   height: calc(20 * var(--pixel));
   min-height: calc(20 * var(--pixel));
-  border: var(--pixel) solid var(--pxl-line);
   border-radius: 0;
-  background: var(--pxl-surface-deep);
   padding: calc(2 * var(--pixel)) calc(6 * var(--pixel));
-  color: var(--pxl-muted);
   font-family: 'BlockFont', monospace;
   font-size: calc(10 * var(--pixel));
   line-height: calc(12 * var(--pixel));
   letter-spacing: 0;
   gap: calc(3 * var(--pixel));
-}
-
-.pxl-search-trigger:hover,
-.pxl-icon-button:hover {
-  background: var(--pxl-hover);
-  color: var(--pxl-heading);
 }
 
 .pxl-search-trigger kbd,
@@ -190,9 +99,7 @@ a {
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border: var(--pixel) solid var(--pxl-line);
   border-radius: 0;
-  background: var(--pxl-surface-deep);
   padding: calc(1 * var(--pixel));
   text-align: center;
   vertical-align: middle;
@@ -205,10 +112,7 @@ a {
 .pxl-icon-button {
   width: calc(22 * var(--pixel));
   height: calc(22 * var(--pixel));
-  border: var(--pixel) solid var(--pxl-line);
   border-radius: 0;
-  background: var(--pxl-surface-deep);
-  color: var(--pxl-muted);
 }
 
 .pxl-icon-button svg {
@@ -226,19 +130,11 @@ a {
   border-radius: 0;
   background: transparent;
   padding: 0;
-  color: var(--pxl-muted);
-}
-
-.pxl-theme-switch:hover {
-  background: transparent;
-  color: var(--pxl-heading);
 }
 
 /* Left page tree ----------------------------------------------------------- */
 
 .pxl-sidebar-shell {
-  background: transparent;
-  border: 0;
   inset-block-end: auto !important;
   height: fit-content !important;
   max-height: calc(100dvh - var(--fd-docs-row-2) - calc(24 * var(--pixel)));
@@ -286,11 +182,8 @@ a {
 #nd-sidebar [data-search-full],
 #nd-sidebar-mobile [data-search-full] {
   min-height: calc(22 * var(--pixel));
-  border: var(--pixel) solid var(--pxl-line);
   border-radius: 0;
-  background: var(--pxl-surface-deep);
   padding: calc(4 * var(--pixel)) calc(5 * var(--pixel));
-  color: var(--pxl-muted);
   font-family: 'BlockFont', monospace;
   font-size: calc(10 * var(--pixel));
   line-height: calc(12 * var(--pixel));
@@ -305,12 +198,6 @@ a {
 #nd-sidebar [data-search-full]>div,
 #nd-sidebar-mobile [data-search-full]>div {
   gap: calc(2 * var(--pixel));
-}
-
-#nd-sidebar-mobile {
-  border-inline-start: var(--pixel) solid var(--pxl-line);
-  background: var(--pxl-bg);
-  color: var(--pxl-copy);
 }
 
 #nd-sidebar-mobile [data-search-full] {
@@ -339,15 +226,12 @@ a {
 }
 
 [data-toc-popover]>header {
-  border-bottom: var(--pixel) solid var(--pxl-line);
   border-radius: 0;
-  background-color: var(--pxl-header-bg);
 }
 
 [data-toc-popover-trigger] {
   height: calc(28 * var(--pixel));
   padding: calc(6 * var(--pixel)) calc(10 * var(--pixel));
-  color: var(--pxl-muted);
   font-family: 'BlockFont', monospace;
   font-size: calc(9 * var(--pixel));
 }
@@ -364,8 +248,6 @@ a {
 
 #nd-page>div>button {
   min-height: calc(20 * var(--pixel));
-  border: var(--pixel) solid var(--pxl-line);
-  background: var(--pxl-surface-deep);
   padding: calc(3 * var(--pixel)) calc(5 * var(--pixel));
   font-family: 'BlockFont', monospace;
   font-size: calc(9 * var(--pixel));
@@ -373,29 +255,29 @@ a {
 
 .pxl-prose {
   max-width: none;
-  color: var(--pxl-copy);
+  color: var(--color-teal-900);
   font-size: calc(11 * var(--pixel));
   line-height: calc(18 * var(--pixel));
 }
 
 .pxl-prose :where(p, li) {
-  color: var(--pxl-prose-body);
+  color: color-mix(in srgb, var(--color-teal-900) 90%, transparent);
   font-size: calc(11 * var(--pixel));
   line-height: calc(18 * var(--pixel));
 }
 
 .pxl-prose :where(h1) {
-  color: var(--pxl-heading);
+  color: var(--color-teal-900);
   font-family: 'BlockFont', monospace;
   font-weight: 400;
 }
 
 .pxl-prose :where(a:not(:has(> h3))) {
-  color: var(--pxl-prose-link);
+  color: var(--color-teal-900);
 }
 
 .pxl-prose :where(a:not(:has(> h3))):hover {
-  color: var(--pxl-heading);
+  color: var(--color-teal-900);
 }
 
 .pxl-prose :where(h1, h2, h3, h4, h5, h6)>a {
@@ -403,41 +285,41 @@ a {
 }
 
 .pxl-prose :where(strong, b) {
-  color: var(--pxl-heading);
+  color: var(--color-teal-900);
 }
 
 .pxl-prose :where(blockquote) {
-  border-inline-start: calc(2 * var(--pixel)) solid var(--pxl-prose-code-border);
-  color: var(--pxl-prose-body);
+  border-inline-start: calc(2 * var(--pixel)) solid color-mix(in srgb, var(--color-teal-900) 35%, transparent);
+  color: color-mix(in srgb, var(--color-teal-900) 90%, transparent);
 }
 
 .pxl-prose :where(hr) {
-  border-color: var(--pxl-prose-code-border);
+  border-color: color-mix(in srgb, var(--color-teal-900) 35%, transparent);
 }
 
 .pxl-prose :where(ul, ol) {
-  color: var(--pxl-prose-body);
+  color: color-mix(in srgb, var(--color-teal-900) 90%, transparent);
 }
 
 .pxl-prose :where(li)::marker {
-  color: var(--pxl-muted);
+  color: color-mix(in srgb, var(--color-teal-900) 72%, transparent);
 }
 
 .pxl-prose :where(mark) {
-  background: var(--pxl-hover);
-  color: var(--pxl-heading);
+  background: color-mix(in srgb, var(--color-teal-900) 12%, transparent);
+  color: var(--color-teal-900);
 }
 
 .pxl-prose :where(kbd) {
-  border: var(--pixel) solid var(--pxl-prose-code-border);
+  border: var(--pixel) solid color-mix(in srgb, var(--color-teal-900) 35%, transparent);
   border-radius: 0;
-  background: var(--pxl-prose-code-bg);
-  color: var(--pxl-copy);
+  background: color-mix(in srgb, var(--color-teal-900) 8%, transparent);
+  color: var(--color-teal-900);
   font-family: 'BlockFont', monospace;
 }
 
 .pxl-prose :where(h2, h3, h4, h5, h6) {
-  color: var(--pxl-heading);
+  color: var(--color-teal-900);
   font-family: 'BlockFont', monospace;
   font-weight: 400;
   letter-spacing: 0;
@@ -449,8 +331,8 @@ a {
   padding-top: calc(18 * var(--pixel));
   border-top: var(--pixel) solid transparent;
   background-image: repeating-linear-gradient(to right,
-      var(--pxl-dash) 0,
-      var(--pxl-dash) calc(5 * var(--pixel)),
+      color-mix(in srgb, var(--color-teal-900) 48%, transparent) 0,
+      color-mix(in srgb, var(--color-teal-900) 48%, transparent) calc(5 * var(--pixel)),
       transparent calc(5 * var(--pixel)),
       transparent calc(8 * var(--pixel)));
   background-position: top left;
@@ -472,36 +354,36 @@ a {
 }
 
 .pxl-prose :where(code):not(pre code) {
-  border: var(--pixel) solid var(--pxl-prose-code-border);
+  border: var(--pixel) solid color-mix(in srgb, var(--color-teal-900) 35%, transparent);
   border-radius: 0;
-  background: var(--pxl-prose-code-bg);
+  background: color-mix(in srgb, var(--color-teal-900) 8%, transparent);
   padding: calc(1 * var(--pixel)) calc(2 * var(--pixel));
-  color: var(--pxl-copy);
+  color: var(--color-teal-900);
   font-family: 'BlockFont', monospace;
   font-size: calc(9 * var(--pixel));
 }
 
 .pxl-prose figure,
 .pxl-prose pre {
-  border: var(--pixel) solid var(--pxl-prose-code-border);
+  border: var(--pixel) solid color-mix(in srgb, var(--color-teal-900) 35%, transparent);
   border-radius: 0;
-  background: var(--pxl-prose-code-bg);
-  box-shadow: calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0 var(--pxl-prose-shadow);
+  background: color-mix(in srgb, var(--color-teal-900) 8%, transparent);
+  box-shadow: calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0 color-mix(in srgb, var(--color-teal-900) 24%, transparent);
 }
 
 .pxl-prose pre code {
-  color: var(--pxl-copy);
+  color: var(--color-teal-900);
   background: transparent;
 }
 
 .pxl-prose figcaption {
-  color: var(--pxl-muted);
+  color: color-mix(in srgb, var(--color-teal-900) 72%, transparent);
 }
 
 .pxl-prose :where(input, textarea, select) {
-  border-color: var(--pxl-prose-code-border);
-  background: var(--pxl-prose-code-bg);
-  color: var(--pxl-copy);
+  border-color: color-mix(in srgb, var(--color-teal-900) 35%, transparent);
+  background: color-mix(in srgb, var(--color-teal-900) 8%, transparent);
+  color: var(--color-teal-900);
 }
 
 .pxl-prose figure button {
@@ -509,21 +391,21 @@ a {
 }
 
 .pxl-prose :where(table) {
-  border: var(--pixel) solid var(--pxl-prose-code-border);
+  border: var(--pixel) solid color-mix(in srgb, var(--color-teal-900) 35%, transparent);
   border-collapse: separate;
   border-spacing: 0;
   font-size: calc(9 * var(--pixel));
 }
 
 .pxl-prose :where(th) {
-  background: var(--pxl-surface-deep);
-  color: var(--pxl-heading);
+  background: color-mix(in srgb, var(--color-teal-900) 8%, transparent);
+  color: var(--color-teal-900);
   font-family: 'BlockFont', monospace;
 }
 
 .pxl-prose :where(th, td) {
-  border-bottom: var(--pixel) solid var(--pxl-prose-code-border);
-  border-inline-end: var(--pixel) solid var(--pxl-prose-code-border);
+  border-bottom: var(--pixel) solid color-mix(in srgb, var(--color-teal-900) 35%, transparent);
+  border-inline-end: var(--pixel) solid color-mix(in srgb, var(--color-teal-900) 35%, transparent);
   padding: calc(5 * var(--pixel));
 }
 
@@ -536,15 +418,97 @@ a {
 }
 
 .pxl-prose>a:has(> h3) {
-  border: var(--pixel) solid var(--pxl-prose-code-border);
+  border: var(--pixel) solid color-mix(in srgb, var(--color-teal-900) 35%, transparent);
   border-radius: 0;
-  background: var(--pxl-surface);
-  box-shadow: calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0 var(--pxl-prose-shadow);
+  background: color-mix(in srgb, var(--color-teal-900) 16%, transparent);
+  box-shadow: calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0 color-mix(in srgb, var(--color-teal-900) 24%, transparent);
 }
 
 .pxl-prose>a:has(> h3):hover {
-  background: var(--pxl-hover);
-  color: var(--pxl-heading);
+  background: color-mix(in srgb, var(--color-teal-900) 12%, transparent);
+  color: var(--color-teal-900);
+}
+
+/* Dark mode remains an explicit Tailwind variant instead of a second set of
+ * mutable semantic variables. */
+@variant dark {
+  .pxl-prose {
+    color: #e5e5e5;
+  }
+
+  .pxl-prose :where(p, li) {
+    color: #d4d4d8;
+  }
+
+  .pxl-prose :where(h1, h2, h3, h4, h5, h6),
+  .pxl-prose :where(strong, b),
+  .pxl-prose :where(a:not(:has(> h3))),
+  .pxl-prose :where(a:not(:has(> h3))):hover,
+  .pxl-prose :where(mark),
+  .pxl-prose>a:has(> h3):hover {
+    color: #ffffff;
+  }
+
+  .pxl-prose :where(blockquote) {
+    border-inline-start-color: #404040;
+    color: #d4d4d8;
+  }
+
+  .pxl-prose :where(hr),
+  .pxl-prose :where(th, td) {
+    border-color: #404040;
+  }
+
+  .pxl-prose :where(ul, ol) {
+    color: #d4d4d8;
+  }
+
+  .pxl-prose :where(li)::marker,
+  .pxl-prose figcaption {
+    color: #888888;
+  }
+
+  .pxl-prose :where(mark) {
+    background: #303030;
+  }
+
+  .pxl-prose :where(kbd),
+  .pxl-prose :where(code):not(pre code),
+  .pxl-prose figure,
+  .pxl-prose pre,
+  .pxl-prose :where(input, textarea, select) {
+    border-color: #404040;
+    background: #181818;
+    color: #e5e5e5;
+  }
+
+  .pxl-prose figure,
+  .pxl-prose pre {
+    box-shadow: calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0 #0f0f0f;
+  }
+
+  .pxl-prose :where(th) {
+    background: #181818;
+    color: #ffffff;
+  }
+
+  .pxl-prose>a:has(> h3) {
+    border-color: #404040;
+    background: #292929;
+    box-shadow: calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0 #0f0f0f;
+  }
+
+  .pxl-prose>a:has(> h3):hover {
+    background: #303030;
+  }
+
+  .pxl-prose>h2 {
+    background-image: repeating-linear-gradient(to right,
+        #444444 0,
+        #444444 calc(5 * var(--pixel)),
+        transparent calc(5 * var(--pixel)),
+        transparent calc(8 * var(--pixel)));
+  }
 }
 
 /* Fumadocs overlays keep their behavior, with square OreUI surfaces. */

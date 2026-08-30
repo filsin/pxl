@@ -121,14 +121,14 @@ export function TOCItems({ ref, className, thumbBox = true, children, ...props }
       if (item._step !== undefined) {
         output.push(
           <g key={i} transform={`translate(${x}, ${(top + bottom) / 2})`}>
-            <circle cx="0" cy="0" r="8" className="fill-[var(--pxl-toc-step-active-bg)]" />
+            <circle cx="0" cy="0" r="8" className="fill-teal-900 dark:fill-white" />
             <text
               cx="0"
               cy="0"
               textAnchor="middle"
               alignmentBaseline="central"
               dominantBaseline="middle"
-              className="fill-[var(--pxl-toc-step-active-text)] font-block text-xs leading-none rtl:-scale-x-100"
+              className="fill-white font-block text-xs leading-none rtl:-scale-x-100 dark:fill-black"
             >
               {item._step}
             </text>
@@ -178,7 +178,7 @@ export function TOCEmpty() {
   const t = useTranslations({ note: 'table of contents' });
 
   return (
-    <div className="rounded-lg border bg-fd-card p-3 text-xs text-fd-muted-foreground">
+    <div className="rounded-lg border border-teal-900/28 bg-teal-900/10 p-3 text-xs text-teal-900/72 dark:border-[#404040] dark:bg-[#202020] dark:text-[#888888]">
       {t('No Headings')}
     </div>
   );
@@ -260,7 +260,7 @@ function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: b
       >
         <path
           d={computed.d}
-          className="stroke-[var(--pxl-toc-track)]"
+          className="stroke-teal-900/32 dark:stroke-[#444444]"
           strokeWidth="1.5"
           strokeLinecap="square"
           strokeLinejoin="miter"
@@ -279,7 +279,7 @@ function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: b
       >
         <path
           d={computed.d}
-          className="stroke-[var(--pxl-toc-active)]"
+          className="stroke-teal-900 dark:stroke-white"
           strokeWidth="1.5"
           strokeLinecap="square"
           strokeLinejoin="miter"
@@ -289,7 +289,7 @@ function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: b
       </svg>
       {thumbBox && (
         <div
-          className="absolute left-0 size-3 rounded-none bg-[var(--pxl-toc-active)] [offset-distance:var(--offset-distance,0)] opacity-(--opacity,0) transition-[opacity,offset-distance]"
+          className="absolute left-0 size-3 rounded-none bg-teal-900 dark:bg-white [offset-distance:var(--offset-distance,0)] opacity-(--opacity,0) transition-[opacity,offset-distance]"
           style={{
             offsetPath: `path("${computed.d}")`,
           }}
@@ -341,14 +341,14 @@ export function TOCItem({
         >
           {item._step !== undefined && (
             <g transform={`translate(${l1 + 0.5}, ${l1 === l2 ? '3' : '6'})`}>
-              <circle cx="0" cy="50%" r="8" className="fill-[var(--pxl-toc-step-bg)]" />
+              <circle cx="0" cy="50%" r="8" className="fill-teal-900/8 dark:fill-[#242424]" />
               <text
                 x="0"
                 y="50%"
                 textAnchor="middle"
                 alignmentBaseline="central"
                 dominantBaseline="middle"
-                className="fill-[var(--pxl-toc-step-text)] font-block text-xs leading-none rtl:-scale-x-100"
+                className="fill-teal-900/68 font-block text-xs leading-none rtl:-scale-x-100 dark:fill-[#a3a3a3]"
               >
                 {item._step}
               </text>
@@ -364,7 +364,7 @@ export function TOCItem({
       href={item.url}
       {...props}
       className={cn(
-        'relative scroll-m-4 py-2 font-block text-sm text-[var(--pxl-muted)] transition-colors wrap-anywhere hover:text-[var(--pxl-heading)] data-[active=true]:font-bold data-[active=true]:text-[var(--pxl-heading)]',
+        'relative scroll-m-4 py-2 font-block text-sm text-teal-900/72 transition-colors wrap-anywhere hover:text-teal-900 data-[active=true]:font-bold data-[active=true]:text-teal-900 dark:text-[#888888] dark:hover:text-white dark:data-[active=true]:text-white',
         isFirst && 'pt-0',
         isLast && 'pb-0',
         props.className,

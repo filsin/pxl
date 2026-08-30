@@ -16,7 +16,7 @@ function Home() {
           params={{
             _splat: '',
           }}
-          className="px-3 py-2 rounded-lg bg-fd-primary text-fd-primary-foreground font-medium text-sm mx-auto"
+          className="mx-auto rounded-lg bg-teal-900 px-3 py-2 text-sm font-medium text-white dark:bg-white dark:text-[#171717]"
         >
           Open Docs
         </Link>

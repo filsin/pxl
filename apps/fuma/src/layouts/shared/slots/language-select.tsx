@@ -28,14 +28,19 @@ export function LanguageSelect({
       <PopoverTrigger
         aria-label={t('Choose a language', { note: 'aria-label' })}
         className={(s) =>
-          cn(buttonVariants({ variant }), 'gap-1.5 p-1.5', s.open && 'bg-fd-accent', className)
+          cn(
+            buttonVariants({ variant }),
+            'gap-1.5 p-1.5 text-teal-900/72 dark:text-[#888888]',
+            s.open && 'bg-teal-900/14 text-teal-900 dark:bg-[#303030] dark:text-white',
+            className,
+          )
         }
         {...rest}
       >
         {children}
       </PopoverTrigger>
       <PopoverContent className="flex flex-col gap-0.5 p-1">
-        <p className="p-2 text-xs font-medium text-fd-muted-foreground">{chooseLanguage}</p>
+        <p className="p-2 text-xs font-medium text-teal-900/72 dark:text-[#888888]">{chooseLanguage}</p>
         {context.locales.map((item) => (
           <button
             key={item.locale}
@@ -43,8 +48,8 @@ export function LanguageSelect({
             className={cn(
               'px-2 py-1.5 text-start text-sm rounded-lg transition-colors',
               item.locale === context.locale
-                ? 'bg-fd-primary/10 text-fd-primary'
-                : 'text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-accent-foreground',
+                ? 'bg-teal-900/10 text-teal-900 dark:bg-white/10 dark:text-white'
+                : 'text-teal-900/72 hover:bg-teal-900/14 hover:text-teal-900 dark:text-[#888888] dark:hover:bg-[#303030] dark:hover:text-white',
             )}
             onClick={() => {
               context.onChange?.(item.locale);

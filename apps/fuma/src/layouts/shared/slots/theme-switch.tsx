@@ -7,11 +7,11 @@ import { flushSync } from 'react-dom';
 import { cn } from '../../../lib/cn';
 import { useTranslations } from '@fuma-translate/react';
 
-const itemVariants = cva('size-6.5 p-1.5 text-fd-muted-foreground', {
+const itemVariants = cva('size-6.5 p-1.5 text-teal-900/72 dark:text-[#888888]', {
   variants: {
     active: {
-      true: 'bg-fd-accent text-fd-accent-foreground',
-      false: 'text-fd-muted-foreground',
+      true: 'bg-teal-900/14 text-teal-900 dark:bg-[#303030] dark:text-white',
+      false: 'text-teal-900/72 dark:text-[#888888]',
     },
   },
 });
@@ -51,7 +51,7 @@ export function ThemeSwitch({ className, mode = 'light-dark', ...props }: ThemeS
     return (
       <button
         className={cn(
-          'inline-flex size-20 items-center justify-center p-0 text-fd-muted-foreground transition-colors hover:text-fd-accent-foreground',
+          'inline-flex size-20 items-center justify-center p-0 text-teal-900/72 transition-colors hover:text-teal-900 dark:text-[#888888] dark:hover:text-white',
           className,
         )}
         aria-label={t('Toggle Theme', { note: 'aria-label' })}

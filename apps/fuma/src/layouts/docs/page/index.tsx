@@ -158,7 +158,7 @@ export function EditOnGitHub(props: ComponentProps<'a'>) {
           color: 'secondary',
           size: 'sm',
         }),
-        'gap-1.5 not-prose',
+        'gap-1.5 not-prose text-teal-900 dark:text-white',
         props.className,
       )}
     >
@@ -188,7 +188,7 @@ export function DocsDescription({ children, className, ...props }: ComponentProp
   if (children === undefined) return null;
 
   return (
-    <p {...props} className={cn('mb-6 text-base leading-18 text-[var(--pxl-muted)]', className)}>
+    <p {...props} className={cn('mb-6 text-base leading-18 text-teal-900/72 dark:text-[#888888]', className)}>
       {children}
     </p>
   );
@@ -198,7 +198,7 @@ export function DocsTitle({ children, className, ...props }: ComponentProps<'h1'
   return (
     <h1
       {...props}
-      className={cn('font-block text-3xl font-normal tracking-normal text-[var(--pxl-heading)]', className)}
+      className={cn('font-block text-3xl font-normal tracking-normal text-teal-900 dark:text-white', className)}
     >
       {children}
     </h1>
@@ -218,7 +218,7 @@ export function PageLastUpdate({
   }, [value]);
 
   return (
-    <p {...props} className={cn('text-sm text-fd-muted-foreground', props.className)}>
+    <p {...props} className={cn('text-sm text-teal-900/72 dark:text-[#888888]', props.className)}>
       {t('Last updated on')} {date}
     </p>
   );

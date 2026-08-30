@@ -74,19 +74,19 @@ function FooterItem({ item, index }: { item: Item; index: 0 | 1 }) {
         side={index === 0 ? 'left' : 'right'}
         variant={resolvedTheme === 'light' ? 'white' : 'dark'}
         padding="p-5"
-        className="h-full transition-colors group-hover:[&_.pixel-block-card__face]:bg-[var(--pxl-hover)]"
+        className="h-full transition-colors group-hover:[&_.pixel-block-card__face]:bg-teal-900/12 dark:group-hover:[&_.pixel-block-card__face]:bg-[#303030]"
       >
         <div className="flex flex-col gap-2">
           <div
             className={cn(
-              'inline-flex items-center gap-2 font-block font-bold text-[var(--pxl-heading)]',
+              'inline-flex items-center gap-2 font-block font-bold text-teal-900 dark:text-white',
               index === 1 && 'flex-row-reverse',
             )}
           >
             <Icon className="size-7 shrink-0 rtl:rotate-180" />
             <p>{item.name}</p>
           </div>
-          <p className="truncate text-xs text-[var(--pxl-muted)]">
+          <p className="truncate text-xs text-teal-900/72 dark:text-[#888888]">
             {item.description ?? (index === 0 ? t('Previous Page') : t('Next Page'))}
           </p>
         </div>

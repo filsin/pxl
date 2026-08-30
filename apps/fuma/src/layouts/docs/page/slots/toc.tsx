@@ -82,7 +82,7 @@ export function TOC({ container, header, footer, style = 'normal', list }: TOCPr
             id="toc-title"
             size="sm"
             bold
-            className="pixel-border-dashed-b [--pixel-dash-color:var(--pxl-dash)] mb-4 inline-flex items-center gap-2 pb-3 leading-12 tracking-pixel text-[var(--pxl-heading)]"
+            className="pixel-border-dashed-b [--pixel-dash-color:color-mix(in_srgb,var(--color-teal-900)_48%,transparent)] dark:[--pixel-dash-color:#444444] mb-4 inline-flex items-center gap-2 pb-3 leading-12 tracking-pixel text-teal-900 dark:text-white"
           >
             <Text className="size-9" />
             {t('On this page')}
@@ -188,8 +188,8 @@ export function TOCPopover({
         <header
           ref={ref}
           className={cn(
-            'border-b backdrop-blur-sm transition-colors',
-            (!isNavTransparent || open) && 'bg-fd-background/80',
+            'border-b border-teal-900/28 backdrop-blur-sm transition-colors dark:border-[#404040]',
+            (!isNavTransparent || open) && 'bg-[#F1FDFA]/80 dark:bg-[#1a1a1a]/80',
             open && 'shadow-lg',
           )}
         >
@@ -223,7 +223,7 @@ function PageTOCPopoverTrigger({ className, ...props }: ComponentProps<'button'>
   return (
     <CollapsibleTrigger
       className={cn(
-        'flex w-full h-10 items-center text-sm text-fd-muted-foreground gap-2.5 px-4 py-2.5 text-start focus-visible:outline-none [&_svg]:size-4 md:px-6',
+        'flex w-full h-10 items-center text-sm text-teal-900/72 gap-2.5 px-4 py-2.5 text-start focus-visible:outline-none [&_svg]:size-4 md:px-6 dark:text-[#888888]',
         className,
       )}
       data-toc-popover-trigger=""
@@ -232,13 +232,13 @@ function PageTOCPopoverTrigger({ className, ...props }: ComponentProps<'button'>
       <ProgressCircle
         value={(items.findLastIndex((item) => item.active) + 1) / Math.max(1, items.length)}
         max={1}
-        className={cn('shrink-0', open && 'text-fd-primary')}
+        className={cn('shrink-0', open && 'text-teal-900 dark:text-white')}
       />
       <span className="grid flex-1 *:my-auto *:row-start-1 *:col-start-1">
         <span
           className={cn(
             'truncate transition-[opacity,translate,color]',
-            open && 'text-fd-foreground',
+            open && 'text-teal-900 dark:text-white',
             showItem && 'opacity-0 -translate-y-full pointer-events-none',
           )}
         >

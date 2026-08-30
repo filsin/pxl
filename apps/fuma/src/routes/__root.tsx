@@ -39,12 +39,18 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <html suppressHydrationWarning>
+    <html
+      suppressHydrationWarning
+      className="bg-[#F1FDFA] text-teal-900 dark:bg-[#1a1a1a] dark:text-[#e5e5e5]"
+    >
       <head>
         <HeadContent />
       </head>
-      <body>
-        <PixelCanvas pixelSize={1.5} className="min-h-screen bg-[var(--pxl-bg)] text-[var(--pxl-copy)]">
+      <body className="min-h-screen bg-[#F1FDFA] text-teal-900 dark:bg-[#1a1a1a] dark:text-[#e5e5e5]">
+        <PixelCanvas
+          pixelSize={1.5}
+          className="min-h-screen bg-[#F1FDFA] text-teal-900 dark:bg-[#1a1a1a] dark:text-[#e5e5e5]"
+        >
           <RootProvider search={{ SearchDialog }}>
             <PixelBlastBackground />
             <Outlet />
@@ -62,11 +68,11 @@ function PixelBlastBackground() {
   return (
     <PixelBlast
       variant="square"
-      pixelSize={1}
+      pixelSize={2}
       color={resolvedTheme === 'light' ? '#009688' : '#444444'}
       patternScale={3}
       patternDensity={1.2}
-      speed={0}
+      speed={0.4}
       antialias={false}
       edgeFade={0}
       className="pxl-background-shader"

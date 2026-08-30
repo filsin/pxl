@@ -30,6 +30,7 @@ export function SearchTrigger({
           size,
           color,
         }),
+        'text-teal-900/72 dark:text-[#888888]',
         props.className,
       )}
       data-search=""
@@ -56,7 +57,7 @@ export function FullSearchTrigger({ hideIfDisabled, ...props }: FullSearchTrigge
       data-search-full=""
       {...props}
       className={cn(
-        'inline-flex items-center gap-2 rounded-lg border bg-fd-secondary/50 p-1.5 ps-2 text-sm text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground',
+        'inline-flex items-center gap-2 rounded-lg border border-teal-900/28 bg-teal-900/8 p-1.5 ps-2 text-sm text-teal-900/72 transition-colors hover:bg-teal-900/14 hover:text-teal-900 dark:border-[#404040] dark:bg-[#222222]/50 dark:text-[#888888] dark:hover:bg-[#303030] dark:hover:text-white',
         props.className,
       )}
     >
@@ -64,7 +65,10 @@ export function FullSearchTrigger({ hideIfDisabled, ...props }: FullSearchTrigge
       {t('Search')}
       <div className="ms-auto inline-flex gap-0.5">
         {hotKey.map((k, i) => (
-          <kbd key={i} className="rounded-md border bg-fd-background px-1.5">
+          <kbd
+            key={i}
+            className="rounded-md border border-teal-900/28 bg-[#F1FDFA] px-1.5 text-teal-900 dark:border-[#404040] dark:bg-[#1a1a1a] dark:text-white"
+          >
             {k.display}
           </kbd>
         ))}
